@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from voice_lab import background, error, join, levels, pitch, semitones, sentences
+from voice_lab import background, error, even, gaps, loudness, pitch, semitones, sentences, speed, to_level
 
 RATE = 24_000
 
@@ -31,16 +31,30 @@ class VoiceLab(unittest.TestCase):
             self.assertEqual("".join("".join(found).split()), "".join(text.split()))
 
     def test_pause_and_speed_follow_the_level_and_pitch_stays(self):
-        natural = join([tone(1), tone(1)], RATE, 1.0, 200)
-        slow = join([tone(1), tone(1)], RATE, 1.2, 500)
-        self.assertAlmostEqual(len(natural) / RATE, 2.2 + 0.12, delta=0.05)
-        self.assertAlmostEqual(len(slow) / RATE, 2.9 + 0.14, delta=0.08)
-        quiet = np.sum(levels(slow, RATE)[20:-20] < -40) / 100
-        self.assertAlmostEqual(quiet, 0.5 + 0.07, delta=0.05)
+        line = np.concatenate([tone(1), tone(1)])  # one 0.4 s pause between two sentences
+        natural = to_level(line, RATE, "One. Two.", 1.0, 0)
+        slow = to_level(line, RATE, "One. Two.", 1.2, 700)
+        self.assertAlmostEqual(len(natural) / RATE, 2.4 + 0.06, delta=0.05)
+        self.assertAlmostEqual(len(slow) / RATE, 2.4 + 0.7 + 0.07, delta=0.08)
+        self.assertEqual(len(gaps(slow, RATE)), 1)
+        start, end = gaps(slow, RATE)[0]
+        self.assertAlmostEqual((end - start) / RATE, 0.7, delta=0.05)
         self.assertLess(semitones(pitch(natural, RATE), pitch(slow, RATE)), 0.3)
 
+    def test_a_pause_inside_one_sentence_is_left_alone(self):
+        line = np.concatenate([tone(1), tone(1)])
+        self.assertEqual(len(to_level(line, RATE, "Only one sentence.", 1.0, 700)), len(to_level(line, RATE, "Only one sentence.", 1.0, 0)))
+
+    def test_speed_ignores_the_pauses(self):
+        self.assertAlmostEqual(speed(np.concatenate([tone(1), tone(1)]), RATE, "Ten letters."), 5, delta=0.1)
+
+    def test_quiet_lines_come_closer_but_stay_quieter(self):
+        loud, quiet = tone(1), tone(1) * 0.1  # 20 dB apart
+        self.assertAlmostEqual(loudness(even(loud)) - loudness(even(quiet)), 20 / 3, delta=0.1)
+        self.assertLessEqual(np.abs(even(loud * 100)).max(), 0.98)
+
     def test_hum_is_noticed(self):
-        line = join([tone(1), tone(1)], RATE, 1.0, 500)
+        line = np.concatenate([tone(1), tone(1)])
         hum = 0.1 * np.sin(2 * np.pi * 100 * np.arange(len(line)) / RATE)
         self.assertLess(background(line, RATE), -40)
         self.assertGreater(background(line + hum, RATE), -20)
@@ -49,6 +63,11 @@ class VoiceLab(unittest.TestCase):
         self.assertEqual(error("ما اسمك", "مَا اسْمُكَ؟"), 0)
         self.assertEqual(error("你是哪國人", "你是哪国人？"), 0)
         self.assertGreater(error("Wo ist der Hof", "Wo ist der Bahnhof?"), 0.2)
+
+    def test_our_names_are_free_but_other_words_are_not(self):
+        self.assertEqual(error("Booty is here now.", "Budi is here now."), 0)
+        self.assertEqual(error("不敌到了，课也开始了", "布迪到了，课也开始了。"), 0)
+        self.assertGreater(error("Booty was there then.", "Budi is here now."), 0.3)
 
 
 if __name__ == "__main__":

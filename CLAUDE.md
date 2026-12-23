@@ -43,5 +43,5 @@ Keselamatan dan kejujuran → mutu → laba → kecepatan.
 - Validasi isi: `cargo run -p cli -- validate content/a1-01`
 - Uji buta: `cargo run -p cli -- quiz content/a1-01 > quiz.json`, minta konteks baru menjawab ke `answers.json`, lalu `cargo run -p cli -- grade content/a1-01 answers.json`
 - Cek kamus: `python3 evals/check_sources.py content/a1-01 <folder kamus>`
-- Notebook suara: `python3 evals/build_voice_notebook.py`; tes alatnya: `python3 -m unittest discover evals`
+- Uji suara (sekitar 1 jam tanpa GPU, butuh memori 12 GB): `python3 evals/voice_test.py <folder model> <folder hasil>`; tes alatnya: `python3 -m unittest discover evals`
 - Halaman uji: `web/build.sh`, hasil di `web/dist`

@@ -129,19 +129,21 @@ Saat `safety_flag` menyala: latihan berhenti, layar bantuan dalam bahasa Indones
 ## 8. Suara
 
 - **Pelajaran:** audio dibuat sekali, disimpan sebagai berkas statis. Calon model: VoxCPM2, kode dan bobot Apache-2.0 menurut pembuatnya, emosi dan tempo bisa diarahkan. Data latihnya dirahasiakan, dan dialek Arab tidak disebut di dokumentasinya. Alasan meninggalkan OmniVoice ada di `docs/adr/0003-voice.md`.
-- **Tokoh:** dua per bahasa. Tokoh utama adalah lawan bicara; tokoh kedua membacakan bagian pelajar (Budi atau Dewi). Suaranya dirancang dari deskripsi, lalu satu klip acuan dipakai untuk semua audio. Dilarang meniru suara orang nyata tanpa izin tertulis.
-- **Ekspresi:** setiap baris dialog dan kalimat contoh punya satu `mood`. Kata yang berdiri sendiri dibaca netral dan jelas (`HIPOTESIS`; satu studi pada penutur asli dewasa menemukan emosi mengganggu belajar kata benda, dan itu bukan studi bahasa kedua).
+- **Tokoh:** dua per bahasa. Tokoh utama adalah lawan bicara; tokoh kedua membacakan bagian pelajar (Budi atau Dewi). Suaranya dirancang dari deskripsi, lalu satu klip acuan bernada datar dipakai untuk semua audio, karena emosi acuan terbawa ke semua rekaman. Dilarang meniru suara orang nyata tanpa izin tertulis.
+- **Ekspresi:** setiap baris dialog dan kalimat contoh punya satu `mood` yang sejalan dengan isinya. Model mengikuti isi kalimat lebih kuat daripada arahan gaya, jadi emosi yang berlawanan dengan kata-katanya tidak akan terdengar. Kata yang berdiri sendiri dibaca netral dan jelas (`HIPOTESIS`; satu studi pada penutur asli dewasa menemukan emosi mengganggu belajar kata benda, dan itu bukan studi bahasa kedua).
 - **Dialek yang gagal uji** ditunda. Tidak diganti suara Fusha.
 
 | Level | Emosi yang boleh muncul | Lama ucapan | Jeda antarkalimat |
 |---|---|---|---|
 | A1 | Ramah, senang, kaget, minta maaf | 1,2× | 500 ms |
 | A2 | Ditambah ragu, kecewa, antusias | 1,1× | 350 ms |
-| B1 | Ditambah menyindir, bercanda, sungkan | asli | 200 ms |
+| B1 | Ditambah menyindir, bercanda, sungkan | asli | asli |
 
-Angka tempo adalah `HIPOTESIS`. Satu studi pada pelajar menengah bawah di Jepang (2016) menemukan jeda 450 ms membantu pemahaman, sedangkan ucapan yang dipelankan belum tentu; baru ringkasannya yang dibaca (status A). Setiap kalimat direkam terpisah lalu disambung, jadi versi level dan tempo asli berasal dari rekaman yang sama. A1 dan A2 selalu punya tombol "Dengar tempo asli" (E13). Kalimat panjang di A2 butuh tanda batas frasa sebelum direkam.
+"Menyindir" di B1 justru berlawanan dengan kata-katanya, jadi kemungkinan besar gagal dengan model ini. Uji khusus dulu sebelum isi B1 dibuat.
 
-**Uji lulus:** pemilik menebak emosi 24 klip acak berkalimat sama; minimal 19 benar dan minimal 2 dari 3 di setiap ragam. Kecocokan kata, dengung, dan beda suara dua tokoh diukur otomatis.
+Angka tempo adalah `HIPOTESIS`. Satu studi pada pelajar menengah bawah di Jepang (2016) menemukan jeda 450 ms membantu pemahaman, sedangkan ucapan yang dipelankan belum tentu; baru ringkasannya yang dibaca (status A). Setiap baris direkam sekali, lalu dipanjangkan dan jedanya diperlebar, jadi versi level dan tempo asli berasal dari rekaman yang sama. A1 dan A2 selalu punya tombol "Dengar tempo asli" (E13). Kalimat panjang di A2 butuh tanda batas frasa sebelum direkam.
+
+**Uji lulus:** pemilik menebak emosi 24 klip acak; minimal 19 benar dan minimal 2 dari 3 di setiap ragam. Isi kalimatnya sejalan dengan emosinya, jadi hasil pada bahasa yang dipahami pemilik adalah bukti yang lebih lemah. Kecocokan kata, dengung, kemiripan suara tokoh dengan acuannya, dan beda suara dua tokoh diukur otomatis.
 - **Bicara:** pengguna merekam dan membandingkan sendiri. Rekaman tetap di perangkat. Tidak ada nilai pelafalan pada versi pertama. Setiap tugas bicara punya pilihan mengetik.
 
 ## 9. Arsitektur

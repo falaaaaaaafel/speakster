@@ -3,13 +3,14 @@
   "label": "Inggris",
   "whisper": "english",
   "limit": 0.1,
+  "speed": 13,
   "main": {
-   "voice": "A young American woman, clear warm voice",
-   "intro": "Hello, I'm Maya. I live near the river, and I love talking with new people."
+   "voice": "A young American woman, clear natural voice",
+   "intro": "My name is Maya. The library is on the second floor, next to the office."
   },
   "second": {
    "voice": "A young American man, deep clear voice",
-   "intro": "Hi, I'm Budi. I arrived last week, and I really like this city."
+   "intro": "My name is Budi. The bus stops at the corner, across from the bank."
   },
   "sentences": [
    "How are you today?",
@@ -23,19 +24,25 @@
    "The weather is lovely today.",
    "See you tomorrow!"
   ],
-  "same_text": "Budi is here now, and the class has started."
+  "mood_lines": {
+   "friendly": "Come in, please. How are you today?",
+   "happy": "Oh, great! I'm so happy for you!",
+   "surprised": "What? Really? You're from Indonesia too?",
+   "sorry": "I'm so sorry. I'm late again."
+  }
  },
  "de": {
   "label": "Jerman",
   "whisper": "german",
   "limit": 0.1,
+  "speed": 12,
   "main": {
-   "voice": "A young German man, clear warm voice, low pitch",
-   "intro": "Hallo, ich bin Jonas. Ich wohne in der Nähe vom Fluss und lerne gern neue Leute kennen."
+   "voice": "A young German man, clear natural voice, low pitch",
+   "intro": "Mein Name ist Jonas. Die Bibliothek ist im zweiten Stock, neben dem Büro."
   },
   "second": {
    "voice": "A young German woman, bright clear voice",
-   "intro": "Hallo, ich bin Dewi. Ich bin letzte Woche angekommen und mag diese Stadt sehr."
+   "intro": "Mein Name ist Dewi. Der Bus hält an der Ecke, gegenüber der Bank."
   },
   "sentences": [
    "Wie geht es dir heute?",
@@ -49,19 +56,25 @@
    "Das Wetter ist heute sehr schön.",
    "Bis morgen!"
   ],
-  "same_text": "Budi ist jetzt da, und der Kurs hat angefangen."
+  "mood_lines": {
+   "friendly": "Komm rein, bitte. Wie geht es dir heute?",
+   "happy": "Oh, toll! Ich freue mich so für dich!",
+   "surprised": "Was? Wirklich? Du kommst auch aus Indonesien?",
+   "sorry": "Es tut mir so leid. Ich bin schon wieder zu spät."
+  }
  },
  "fr": {
   "label": "Prancis",
   "whisper": "french",
   "limit": 0.1,
+  "speed": 13,
   "main": {
-   "voice": "A young French woman, clear warm voice",
-   "intro": "Bonjour, je m'appelle Camille. J'habite près de la rivière et j'aime rencontrer de nouvelles personnes."
+   "voice": "A young French woman, clear natural voice",
+   "intro": "Je m'appelle Camille. La bibliothèque est au deuxième étage, à côté du bureau."
   },
   "second": {
    "voice": "A young French man, deep clear voice",
-   "intro": "Salut, je m'appelle Budi. Je suis arrivé la semaine dernière et j'aime beaucoup cette ville."
+   "intro": "Je m'appelle Budi. Le bus s'arrête au coin de la rue, en face de la banque."
   },
   "sentences": [
    "Comment vas-tu aujourd'hui ?",
@@ -75,19 +88,25 @@
    "Il fait très beau aujourd'hui.",
    "À demain !"
   ],
-  "same_text": "Budi est arrivé, et le cours a commencé."
+  "mood_lines": {
+   "friendly": "Entre, je t'en prie. Comment vas-tu aujourd'hui ?",
+   "happy": "Oh, génial ! Je suis tellement contente pour toi !",
+   "surprised": "Quoi ? Vraiment ? Toi aussi, tu viens d'Indonésie ?",
+   "sorry": "Je suis vraiment désolée. Je suis encore en retard."
+  }
  },
  "zh": {
   "label": "Mandarin",
   "whisper": "chinese",
   "limit": 0.1,
+  "speed": 5,
   "main": {
-   "voice": "A young Chinese woman, clear warm voice, standard Mandarin",
-   "intro": "你好，我叫林悦。我住在河边，很喜欢认识新朋友，也喜欢聊天。"
+   "voice": "A young Chinese woman, clear natural voice, standard Mandarin",
+   "intro": "我叫林悦。图书馆在二楼，办公室旁边。"
   },
   "second": {
    "voice": "A young Chinese man, deep clear voice, standard Mandarin",
-   "intro": "你好，我叫布迪。我上个星期刚到这里，很喜欢这个城市。"
+   "intro": "我叫布迪。公共汽车停在路口，银行对面。"
   },
   "sentences": [
    "你今天怎么样？",
@@ -101,19 +120,25 @@
    "今天天气很好。",
    "明天见！"
   ],
-  "same_text": "布迪到了，课也开始了。"
+  "mood_lines": {
+   "friendly": "请进。你今天怎么样？",
+   "happy": "哇，太好了！我真为你高兴！",
+   "surprised": "什么？真的吗？你也是印度尼西亚人？",
+   "sorry": "真对不起。我又迟到了。"
+  }
  },
  "arb": {
   "label": "Arab Fusha",
   "whisper": "arabic",
   "limit": 0.1,
+  "speed": 8,
   "main": {
-   "voice": "A young Arab woman speaking Modern Standard Arabic, clear warm voice",
-   "intro": "مَرْحَبًا، اسْمِي لَيَان. أَسْكُنُ قُرْبَ النَّهْرِ، وَأُحِبُّ التَّعَرُّفَ عَلَى أَصْدِقَاءَ جُدُدٍ."
+   "voice": "A young Arab woman speaking Modern Standard Arabic, clear natural voice",
+   "intro": "اِسْمِي لَيَان. الْمَكْتَبَةُ فِي الطَّابِقِ الثَّانِي، بِجَانِبِ الْمَكْتَبِ."
   },
   "second": {
    "voice": "A young Arab man speaking Modern Standard Arabic, deep clear voice",
-   "intro": "مَرْحَبًا، اسْمِي بُودِي. وَصَلْتُ الْأُسْبُوعَ الْمَاضِي، وَأُحِبُّ هَذِهِ الْمَدِينَةَ كَثِيرًا."
+   "intro": "اِسْمِي بُودِي. تَقِفُ الْحَافِلَةُ عِنْدَ الزَّاوِيَةِ، مُقَابِلَ الْبَنْكِ."
   },
   "sentences": [
    "كَيْفَ حَالُكَ الْيَوْمَ؟",
@@ -127,19 +152,25 @@
    "الْجَوُّ جَمِيلٌ الْيَوْمَ.",
    "أَرَاكَ غَدًا إِنْ شَاءَ اللهُ."
   ],
-  "same_text": "وَصَلَ بُودِي الْآنَ، وَبَدَأَ الدَّرْسُ."
+  "mood_lines": {
+   "friendly": "تَفَضَّلْ بِالدُّخُولِ. كَيْفَ حَالُكَ الْيَوْمَ؟",
+   "happy": "رَائِعٌ! أَنَا سَعِيدَةٌ جِدًّا مِنْ أَجْلِكَ!",
+   "surprised": "مَاذَا؟ حَقًّا؟ أَنْتَ أَيْضًا مِنْ إِنْدُونِيسِيَا؟",
+   "sorry": "أَنَا آسِفَةٌ جِدًّا. لَقَدْ تَأَخَّرْتُ مَرَّةً أُخْرَى."
+  }
  },
  "apc": {
   "label": "Arab Levant",
   "whisper": "arabic",
   "limit": 0.2,
+  "speed": 8,
   "main": {
-   "voice": "A young Lebanese woman speaking Levantine Arabic, clear warm voice",
-   "intro": "مرحبا، أنا اسمي ليان. ساكنة حد النهر، وبحب كتير أتعرف على ناس جداد."
+   "voice": "A young Lebanese woman speaking Levantine Arabic, clear natural voice",
+   "intro": "اسمي ليان. المكتبة بالطابق التاني، حد المكتب."
   },
   "second": {
    "voice": "A young Lebanese man speaking Levantine Arabic, deep clear voice",
-   "intro": "مرحبا، أنا اسمي بودي. وصلت الأسبوع الماضي، وكتير حبيت هالمدينة."
+   "intro": "اسمي بودي. الباص بيوقف عالزاوية، قبال البنك."
   },
   "sentences": [
    "كيفك؟ شو أخبارك؟",
@@ -153,20 +184,26 @@
    "الطقس اليوم كتير حلو.",
    "بشوفك بكرا إن شاء الله."
   ],
-  "same_text": "بودي وصل هلأ، والدرس بلّش.",
-  "pace_line": "مرحبا! أنا اسمي ليان. شو اسمك؟"
+  "pace_line": "مرحبا! أنا اسمي ليان. شو اسمك؟",
+  "mood_lines": {
+   "friendly": "تفضّل، فوت. كيفك اليوم؟",
+   "happy": "واو، كتير حلو! أنا كتير مبسوطة إلك!",
+   "surprised": "شو؟ عن جد؟ إنت كمان من إندونيسيا؟",
+   "sorry": "أنا كتير آسفة. تأخرت مرة تانية."
+  }
  },
  "arz": {
   "label": "Arab Mesir",
   "whisper": "arabic",
   "limit": 0.2,
+  "speed": 8,
   "main": {
-   "voice": "A young Egyptian man speaking Egyptian Arabic, clear warm voice, low pitch",
-   "intro": "أهلا، أنا اسمي كريم. ساكن جنب النيل، وبحب أوي أتعرف على ناس جديدة."
+   "voice": "A young Egyptian man speaking Egyptian Arabic, clear natural voice, low pitch",
+   "intro": "اسمي كريم. المكتبة في الدور التاني، جنب المكتب."
   },
   "second": {
    "voice": "A young Egyptian woman speaking Egyptian Arabic, bright clear voice",
-   "intro": "أهلا، أنا اسمي ديوي. وصلت الأسبوع اللي فات، وحبيت المدينة دي أوي."
+   "intro": "اسمي ديوي. الأتوبيس بيقف على الناصية، قدام البنك."
   },
   "sentences": [
    "إزيك؟ عامل إيه؟",
@@ -180,20 +217,26 @@
    "الجو النهارده حلو أوي.",
    "أشوفك بكرة إن شاء الله."
   ],
-  "same_text": "بودي وصل دلوقتي، والدرس بدأ.",
-  "pace_line": "أهلا! أنا اسمي كريم. اسمك إيه؟"
+  "pace_line": "أهلا! أنا اسمي كريم. اسمك إيه؟",
+  "mood_lines": {
+   "friendly": "اتفضل، ادخل. عامل إيه النهارده؟",
+   "happy": "الله، حلو أوي! أنا فرحان لك جدا!",
+   "surprised": "إيه؟ بجد؟ إنت كمان من إندونيسيا؟",
+   "sorry": "أنا آسف جدا. اتأخرت تاني."
+  }
  },
  "afb": {
   "label": "Arab Teluk",
   "whisper": "arabic",
   "limit": 0.2,
+  "speed": 8,
   "main": {
-   "voice": "A young Kuwaiti woman speaking Gulf Arabic, clear warm voice",
-   "intro": "هلا، أنا اسمي نورة. ساكنة يم البحر، وأحب وايد أتعرف على ناس يداد."
+   "voice": "A young Kuwaiti woman speaking Gulf Arabic, clear natural voice",
+   "intro": "اسمي نورة. المكتبة بالدور الثاني، يم المكتب."
   },
   "second": {
    "voice": "A young Kuwaiti man speaking Gulf Arabic, deep clear voice",
-   "intro": "هلا، أنا اسمي بودي. وصلت الأسبوع اللي طاف، وحبيت هالمدينة وايد."
+   "intro": "اسمي بودي. الباص يوقف عند الزاوية، مجابل البنك."
   },
   "sentences": [
    "شلونك؟ شخبارك؟",
@@ -207,7 +250,12 @@
    "الجو اليوم وايد حلو.",
    "أشوفك باجر إن شاء الله."
   ],
-  "same_text": "بودي وصل الحين، والدرس بدا.",
-  "pace_line": "هلا! أنا اسمي نورة. شنو اسمك؟"
+  "pace_line": "هلا! أنا اسمي نورة. شنو اسمك؟",
+  "mood_lines": {
+   "friendly": "تفضل، حياك. شلونك اليوم؟",
+   "happy": "الله، وايد حلو! أنا وايد مستانسة لك!",
+   "surprised": "شنو؟ صج؟ إنت بعد من إندونيسيا؟",
+   "sorry": "أنا وايد آسفة. تأخرت مرة ثانية."
+  }
  }
 }

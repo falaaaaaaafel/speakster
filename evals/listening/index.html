@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Uji telinga Speakster</title>
+<meta name="claude:search" content="Uji mendengar untuk suara pelajaran bahasa buatan AI. Orang memutar satu klip per layar, menebak perasaan pembicara dari empat pilihan, lalu menilai apakah versi lambat masih terdengar wajar. Jawaban tersimpan sendiri dan skornya muncul di akhir. Tampil sebagai kuis dengan tombol putar besar di bidang biru kehijauan.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#fff, #0c1a1c); --ink: light-dark(#0d2326, #e8f3f2); --soft: light-dark(#40595c, #a9c3c3); --line: light-dark(#7b9294, #6f8c8d); --tint: light-dark(#e3f1f0, #12282b); --deep: light-dark(#0b4f55, #083a3f); --action: light-dark(#0b4f55, #8fd8d2); --on-action: light-dark(#fff, #06282b); --focus: light-dark(#b3341a, #ffb09c); }
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.5 "Source Sans 3", system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+h1, h2, p, ul { margin: 0; } ul { list-style: none; padding: 0; }
+.stage { background: var(--deep); color: #fff; padding: 20px max(16px, calc(50% - 340px)) 32px; text-align: center; }
+h1 { font-size: 1.0625rem; font-weight: 600; }
+.track { height: 6px; border-radius: 3px; background: #ffffff33; margin: 12px 0 28px; }
+.track div { height: 100%; width: 0; border-radius: 3px; background: #ff8d72; }
+h2 { font-size: 1.75rem; line-height: 1.2; text-wrap: balance; }
+.stage p { color: #d5e9e8; margin-top: 6px; }
+.plays { display: flex; justify-content: center; gap: 24px; margin-top: 24px; }
+.play { width: 112px; height: 112px; border-radius: 50%; border: 0; background: #ff8d72; color: #2b0f08; font: inherit; font-weight: 700; line-height: 1.15; cursor: pointer; padding: 8px; }
+.play.on { box-shadow: 0 0 0 8px #ff8d7255; }
+main { padding: 24px max(16px, calc(50% - 340px)) 40px; }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.choices button { display: flex; flex-direction: column; justify-content: center; min-height: 92px; padding: 12px; text-align: start; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; cursor: pointer; }
+.choices strong { display: block; font-size: 1.1875rem; line-height: 1.25; } .choices span { color: var(--soft); font-size: 0.9375rem; line-height: 1.3; }
+.choices button[aria-pressed="true"] { border-color: var(--action); box-shadow: inset 0 0 0 2px var(--action); background: var(--tint); }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 20px; min-height: 44px; color: var(--soft); font-size: 0.9375rem; }
+.plain { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); cursor: pointer; }
+.primary { background: var(--action); color: var(--on-action); border-color: var(--action); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } .stage :focus-visible { outline-color: #fff; }
+.next { background: var(--tint); border-radius: 10px; padding: 16px; margin-bottom: 24px; }
+.made { color: var(--soft); font-size: 0.9375rem; margin-top: 16px; }
+#rows li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); } #rows span { text-align: end; color: var(--soft); }
+</style>
+</head>
+<body>
+<header class="stage">
+  <h1>Uji telinga Speakster</h1>
+  <div class="track"><div id="bar"></div></div>
+  <div aria-live="polite"><h2 id="title">Memuat…</h2><p id="lead"></p></div>
+  <div class="plays" id="plays"></div>
+</header>
+<main>
+  <div id="quiz" hidden>
+    <div class="choices" id="choices"></div>
+    <div class="foot"><button class="plain" id="back" type="button">Kembali</button><span id="saved" role="status"></span></div>
+  </div>
+  <div id="end" hidden>
+    <p class="next" id="told"></p>
+    <button class="plain primary" id="copy" type="button" hidden>Salin hasil</button>
+    <ul id="rows"></ul>
+    <div class="foot"><button class="plain" id="again" type="button">Dengar ulang dari awal</button></div>
+  </div>
+  <p class="made">Semua suara di halaman ini buatan AI.</p>
+</main>
+<audio id="audio" preload="auto"></audio>
+<script>
+{
+  const $ = id => document.getElementById(id), KEY = "speakster-telinga-1";
+  const audio = $("audio");
+  let data, steps, at = 0, answers = {}, doc = null, busy = false, dirty = false;
+  try { answers = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+
+  const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const firstOpen = () => { const i = steps.findIndex(s => !answers[s.id]); return i < 0 ? steps.length : i; };
+
+  function play(src, button) {
+    document.querySelectorAll(".play").forEach(b => b.classList.remove("on"));
+    audio.src = src;
+    button.classList.add("on");
+    audio.play().catch(() => button.classList.remove("on"));
+  }
+  audio.addEventListener("ended", () => document.querySelectorAll(".play").forEach(b => b.classList.remove("on")));
+
+  function render(autoplay) {
+    audio.pause();
+    const step = steps[at];
+    $("bar").style.width = `${100 * Math.min(at, steps.length) / steps.length}%`;
+    $("quiz").hidden = !step; $("end").hidden = !!step; $("plays").hidden = !step;
+    if (!step) return finish();
+    $("title").textContent = step.title; $("lead").textContent = step.lead;
+    $("plays").replaceChildren(...step.sounds.map(([label, src]) => {
+      const b = make("button", label, "play"); b.type = "button"; b.onclick = () => play(src, b); return b;
+    }));
+    $("choices").replaceChildren(...step.choices.map(([name, hint]) => {
+      const b = make("button"); b.type = "button"; b.append(make("strong", name), make("span", hint));
+      b.setAttribute("aria-pressed", answers[step.id] === name);
+      b.onclick = () => { answers[step.id] = name; at += 1; keep(); render(true); };
+      return b;
+    }));
+    $("back").disabled = at === 0;
+    if (autoplay && step.sounds.length === 1) $("plays").firstChild.click();
+  }
+
+  function summary() {
+    const right = data.clips.filter(c => answers[c.id] === c.mood).length;
+    const rows = [...new Set(data.clips.map(c => c.variety))].map(v => {
+      const own = data.clips.filter(c => c.variety === v), wrong = own.filter(c => answers[c.id] !== c.mood);
+      const pace = data.pairs.find(p => p.variety === v);
+      return [v, `${own.length - wrong.length} dari ${own.length}` + wrong.map(c => `, ${c.mood} terdengar ${answers[c.id]}`).join("") + `, versi A1 ${answers[pace.id].toLowerCase()}`];
+    });
+    return { right, rows };
+  }
+
+  function finish() {
+    const { right, rows } = summary();
+    $("title").textContent = `${right} dari ${data.clips.length} tebakan benar`;
+    $("lead").textContent = `Batas lulusnya ${data.need} benar.`;
+    $("rows").replaceChildren(...rows.map(([v, text]) => { const li = make("li"); li.append(make("strong", v), make("span", text)); return li; }));
+    told();
+  }
+
+  function told() {
+    const ok = doc && !dirty && !busy;
+    $("told").textContent = ok ? "Selesai, jawabanmu sudah tersimpan. Kembali ke percakapan dan tulis: sudah."
+      : "Jawabanmu belum tersimpan di server. Tekan Salin hasil, lalu tempel di percakapan.";
+    $("copy").hidden = !!ok;
+    $("saved").textContent = ok ? "Tersimpan" : "";
+  }
+
+  async function keep() {
+    dirty = true;
+    try { localStorage.setItem(KEY, JSON.stringify(answers)); } catch {}
+    if (!doc || busy) return;
+    busy = true;
+    try {
+      while (dirty) { dirty = false; await doc.set({ answers: { ...answers }, done: firstOpen() === steps.length }); }
+    } catch { dirty = true; }
+    busy = false;
+    told();
+  }
+
+  async function connect() {
+    try {
+      const db = await window.claude?.use("db");
+      if (!db) return;
+      const ref = db.doc("hasil/uji1"), snap = await ref.get();
+      const stored = snap.exists ? snap.data().answers || {} : {};
+      const fresh = Object.keys(stored).some(k => !answers[k]);
+      answers = { ...stored, ...answers };
+      doc = ref;
+      if (fresh) { at = firstOpen(); render(false); }
+      if (Object.keys(answers).some(k => stored[k] !== answers[k])) await keep(); else { dirty = false; told(); }
+    } catch {}
+  }
+
+  $("back").onclick = () => { at -= 1; render(false); };
+  $("again").onclick = () => { at = 0; render(false); };
+  $("copy").onclick = async () => {
+    const { right, rows } = summary();
+    try { await navigator.clipboard.writeText([`Tebakan emosi: ${right} dari ${data.clips.length}`, ...rows.map(r => r.join(": "))].join("\n")); $("copy").textContent = "Tersalin"; }
+    catch { $("copy").textContent = "Gagal menyalin, kirim tangkapan layar halaman ini"; }
+  };
+
+  fetch("data.json").then(r => r.json()).then(d => {
+    data = d;
+    steps = [
+      ...d.clips.map((c, i) => ({ id: c.id, title: `Klip ${i + 1} dari ${d.clips.length}`, lead: "Perasaan apa yang kamu dengar? Abaikan artinya, dengarkan nadanya saja.", sounds: [["Putar", c.src]], choices: d.moods })),
+      ...d.pairs.map((p, i) => ({ id: p.id, title: `${p.variety}: tempo ${i + 1} dari ${d.pairs.length}`, lead: "Versi A1 sengaja lebih pelan. Apakah masih terdengar seperti orang bicara?", sounds: [["Tempo asli", p.natural], ["Versi A1", p.level]], choices: [["Wajar", "pelan, tapi enak didengar"], ["Aneh", "seperti robot, bergema, atau terputus"]] })),
+    ];
+    at = firstOpen(); render(false); connect();
+  }).catch(() => { $("title").textContent = "Klip gagal dimuat"; $("lead").textContent = "Muat ulang halaman ini. Kalau tetap gagal, beri tahu saya di percakapan."; });
+}
+</script>
+</body>
+</html>

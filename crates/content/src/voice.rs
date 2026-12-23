@@ -8,13 +8,13 @@ pub enum Level {
     B1,
 }
 
-/// How recorded sentences are joined for a level. Every level uses the same recordings, so the
-/// learner hears the same performance at each speed. `B1` is the natural pace.
+/// How a recorded line is adapted to a level. Every level uses the same recording, so the learner
+/// hears the same performance at each speed. `B1` is the recording itself.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
 pub struct Pace {
     /// Length of the speech compared with the natural recording.
     pub stretch: f64,
-    /// Silence between sentences.
+    /// Shortest silence between sentences; 0 keeps the speaker's own pauses.
     pub pause_ms: u32,
 }
 
@@ -24,7 +24,7 @@ impl Level {
         let (stretch, pause_ms) = match self {
             Self::A1 => (1.2, 500),
             Self::A2 => (1.1, 350),
-            Self::B1 => (1.0, 200),
+            Self::B1 => (1.0, 0),
         };
         Pace { stretch, pause_ms }
     }
@@ -88,10 +88,10 @@ impl Mood {
     /// Style direction for the speech model. It must not contain brackets, which end the direction.
     pub fn direction(self) -> &'static str {
         match self {
-            Self::Friendly => "calm, warm and friendly, relaxed",
-            Self::Happy => "very cheerful and bright, energetic, smiling",
-            Self::Surprised => "surprised, pitch jumping up, as if hearing unexpected news",
-            Self::Sorry => "apologetic and regretful, soft and low, a little slower",
+            Self::Friendly => "warm and friendly, clear and unhurried, with a light smile",
+            Self::Happy => "overjoyed, very cheerful and excited, with a big smile",
+            Self::Surprised => "shocked and amazed, voice suddenly rising",
+            Self::Sorry => "sad and deeply sorry, close to tears, quiet and slow",
             Self::Hesitant => "hesitant and unsure",
             Self::Disappointed => "disappointed, low energy, falling tone",
             Self::Excited => "enthusiastic, fast, high energy",

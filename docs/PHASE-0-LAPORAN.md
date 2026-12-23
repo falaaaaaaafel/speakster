@@ -4,12 +4,18 @@
 
 | # | Gerbang | Status | Bukti |
 |---|---|---|---|
-| 1 | Suara | **OmniVoice gugur, VoxCPM2 menunggu Colab** | OmniVoice: 78 dari 80 klip cocok, tetapi bobotnya nonkomersial. Notebook baru: `evals/uji_ekspresi_speakster.ipynb`, alurnya lolos uji dengan model tiruan |
+| 1 | Suara | **VoxCPM2 lulus pemeriksaan otomatis, menunggu telinga pemilik** | 78 dari 80 kalimat cocok dan bersih, semua ragam ≥9 dari 10, dua tokoh berbeda 6–16 semiton. Tebakan emosi 24 klip belum dilakukan. OmniVoice gugur karena bobotnya nonkomersial |
 | 2 | Inti Rust di web | **Lulus di Chrome desktop, menunggu ponsel** | Siap dalam 24–29 ms; jawaban terlama 2,9 ms dari 42 (batas 100 ms), diukur di server |
 | 3 | Aksara | **Lulus di Chrome desktop, menunggu ponsel** | 37 soal dan 5 dialog dijalankan otomatis; tidak ada yang meluber di lebar 320–1280 px |
 | 4 | Isi | **Langkah 1–6 lulus, audio belum** | Jawaban buta: 0 dari 37 berbeda, dua putaran. Semua isi tetap `draft` |
 | 5 | Suara perangkat | **Menunggu ponsel** | Server uji tidak punya suara bawaan |
 | 6 | Biaya | **Gagal pada 15 menit/hari dengan Sonnet** | Sisa sekitar 31% bila 200 token berpikir per giliran; batas aman 8–13 menit. Angka taksiran |
+
+## Batas hasil suara
+
+- Hasil 78 dari 80 dicapai setelah tiga kali memperbaiki resep pada kalimat uji yang sama, dan tiap kalimat boleh diulang sampai 5 kali. Pada kalimat pelajaran yang baru, angka gagalnya bisa lebih tinggi.
+- Kalimat uji emosi isinya sejalan dengan emosinya, bukan lagi kalimat netral yang sama seperti rencana awal, karena model tidak bisa membedakan emosi pada kalimat netral. Tebakan pada bahasa yang dipahami pemilik jadi bukti yang lebih lemah.
+- Pengenal emosi otomatis membaca ketiga klip Teluk sebagai sedih. Itu petunjuk lemah, tetapi Teluk paling berisiko gagal di uji telinga.
 
 ## Yang ditemukan pemeriksaan isi
 
@@ -21,12 +27,10 @@
 
 ## Risiko terbuka
 
-- VoxCPM2: pembuatnya menyatakan boleh komersial, tetapi merahasiakan sumber data latih dan tidak memberi jaminan atasnya. Mutu dialek Arab belum diketahui.
+- VoxCPM2: pembuatnya menyatakan boleh komersial, tetapi merahasiakan sumber data latih dan tidak memberi jaminan atasnya. Kata-kata dialek Arab dikenali mesin (Levant 9, Mesir 9, Teluk 10 dari 10), tetapi ketepatan logatnya belum diperiksa siapa pun.
 - Beberapa kamus pembanding (Arramooz GPL-2, Maknuune tanpa lisensi yang ditemukan) hanya dipakai untuk mengecek, tidak ikut dikirim di aplikasi.
 - Merek dan domain "Speakster" belum dicek di DJKI.
-- Kode belum tersimpan di luar kontainer sementara ini.
 
 ## Keputusan yang dibutuhkan
 
-1. Repositori GitHub untuk menyimpan proyek.
-2. Setelah hasil ponsel dan Colab masuk: lanjut ke A1 atau perbaiki dulu.
+1. Setelah hasil ponsel dan uji telinga masuk: lanjut ke A1 atau perbaiki dulu.

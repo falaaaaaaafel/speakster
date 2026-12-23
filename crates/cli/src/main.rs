@@ -9,7 +9,7 @@ use std::path::Path;
 use std::process::ExitCode;
 use std::{env, fs};
 
-use content::{Level, Match, Mood, NEUTRAL, Unit, compare};
+use content::{Match, Mood, NEUTRAL, Unit, compare};
 use serde_json::json;
 
 fn main() -> ExitCode {
@@ -57,9 +57,7 @@ fn run(args: &[&str]) -> Result<bool, Box<dyn Error>> {
                 .collect();
             println!(
                 "{}",
-                serde_json::to_string_pretty(
-                    &json!({"moods": moods, "natural": Level::B1.pace(), "lines": lines})
-                )?
+                serde_json::to_string_pretty(&json!({"moods": moods, "lines": lines}))?
             );
         }
         ["quiz", dir] => {
