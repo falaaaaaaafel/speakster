@@ -1,0 +1,138 @@
+//! `speakster validate <dir>` checks units; `speakster export <dir> <out.json>` builds web content;
+//! `speakster voice <dir>` prints every line to record, with its speaker, mood and pace;
+//! `speakster quiz <dir>` prints exercises without keys for a blind test;
+//! `speakster grade <dir> <answers.json>` compares blind answers with the keys.
+
+use std::collections::BTreeMap;
+use std::error::Error;
+use std::path::Path;
+use std::process::ExitCode;
+use std::{env, fs};
+
+use content::{Level, Match, Mood, NEUTRAL, Unit, compare};
+use serde_json::json;
+
+fn main() -> ExitCode {
+    let args: Vec<String> = env::args().skip(1).collect();
+    let args: Vec<&str> = args.iter().map(String::as_str).collect();
+    match run(&args) {
+        Ok(true) => ExitCode::SUCCESS,
+        Ok(false) => ExitCode::FAILURE,
+        Err(e) => {
+            eprintln!("error: {e}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+fn run(args: &[&str]) -> Result<bool, Box<dyn Error>> {
+    match args {
+        ["validate", dir] => {
+            for u in load(dir)? {
+                println!(
+                    "{} ok: {} items, {} exercises",
+                    u.id,
+                    u.items.len(),
+                    u.exercises.len()
+                );
+            }
+        }
+        ["export", dir, out] => {
+            let units: Vec<_> = load(dir)?
+                .into_iter()
+                .map(|u| json!({"pack": u.language.pack(), "pace": u.level.pace(), "unit": u}))
+                .collect();
+            fs::write(out, serde_json::to_string(&units)?)?;
+        }
+        ["voice", dir] => {
+            let lines: Vec<_> = load(dir)?.iter().flat_map(voice_lines).collect();
+            let moods: BTreeMap<_, _> = Mood::ALL
+                .iter()
+                .map(|m| {
+                    (
+                        format!("{m:?}").to_lowercase(),
+                        json!({"label": m.label(), "level": m.level(), "direction": m.direction()}),
+                    )
+                })
+                .collect();
+            println!(
+                "{}",
+                serde_json::to_string_pretty(
+                    &json!({"moods": moods, "natural": Level::B1.pace(), "lines": lines})
+                )?
+            );
+        }
+        ["quiz", dir] => {
+            let quiz: Vec<_> = load(dir)?
+                .iter()
+                .flat_map(|u| &u.exercises)
+                .map(|e| json!({"id": e.id, "kind": e.kind, "prompt": e.prompt, "context": e.context, "options": e.options}))
+                .collect();
+            println!("{}", serde_json::to_string_pretty(&quiz)?);
+        }
+        ["grade", dir, answers] => {
+            let given: BTreeMap<String, String> =
+                serde_json::from_str(&fs::read_to_string(answers)?)?;
+            let (mut total, mut differ) = (0, 0);
+            for e in load(dir)?.iter().flat_map(|u| &u.exercises) {
+                total += 1;
+                let typed = given.get(&e.id).map_or("", String::as_str);
+                let result = compare(typed, &e.answers);
+                if result != Match::Exact {
+                    differ += 1;
+                    println!(
+                        "{}: {result:?} | blind: {typed} | key: {}",
+                        e.id,
+                        e.answers.join(" / ")
+                    );
+                }
+            }
+            println!("{differ} of {total} differ");
+            return Ok(differ * 50 <= total);
+        }
+        _ => return Err("usage: speakster validate|export|voice|quiz|grade <dir> [file]".into()),
+    }
+    Ok(true)
+}
+
+fn voice_lines(unit: &Unit) -> Vec<serde_json::Value> {
+    let line = |id: String, variety: &str, speaker: &str, text: &str, mood: Option<Mood>| {
+        json!({
+            "id": format!("{}/{id}", unit.id),
+            "language": unit.language,
+            "variety": variety,
+            "speaker": speaker,
+            "text": text,
+            "direction": mood.map_or(NEUTRAL, Mood::direction),
+            "pace": unit.level.pace(),
+        })
+    };
+    let mut lines: Vec<_> = unit
+        .items
+        .iter()
+        .map(|i| line(i.id.clone(), &i.variety, &unit.persona, &i.text, i.mood))
+        .collect();
+    for node in &unit.dialog.nodes {
+        let id = format!("dialog-{}", node.id);
+        for (n, r) in node.replies.iter().enumerate() {
+            let id = format!("{id}-{}", n + 1);
+            lines.push(line(id, "", &unit.companion, &r.text, Some(r.mood)));
+        }
+        lines.push(line(id, "", &unit.persona, &node.text, Some(node.mood)));
+    }
+    lines
+}
+
+fn load(dir: &str) -> Result<Vec<Unit>, Box<dyn Error>> {
+    let mut paths: Vec<_> = fs::read_dir(Path::new(dir))?
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|x| x == "toml"))
+        .collect();
+    paths.sort();
+    paths
+        .iter()
+        .map(|p| {
+            Unit::parse(&fs::read_to_string(p)?).map_err(|e| format!("{}: {e}", p.display()).into())
+        })
+        .collect()
+}

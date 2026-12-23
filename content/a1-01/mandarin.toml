@@ -1,0 +1,172 @@
+id = "zh-a1-01"
+language = "mandarin"
+status = "draft"
+level = "A1"
+title = "Berkenalan"
+goal = "Saya bisa menyapa, menyebut nama dan asal, lalu berpamitan."
+persona = "林悦"
+companion = "布迪"
+
+[note]
+title = "Dua nada ketiga berurutan"
+body = "你 (nǐ) dan 好 (hǎo) sama-sama bernada tiga. Bila dua nada tiga bertemu, yang pertama diucapkan seperti nada dua: ní hǎo. Tulisan pinyin-nya tetap nǐ hǎo."
+
+[[items]]
+id = "ni-hao"
+text = "你好"
+reading = "nǐ hǎo"
+meaning = "Halo"
+variety = "netral"
+words = ["你好"]
+[[items]]
+id = "ni-jiao-shenme"
+text = "你叫什么名字？"
+reading = "nǐ jiào shénme míngzi?"
+meaning = "Siapa namamu?"
+variety = "netral, sesama sebaya"
+mood = "friendly"
+words = ["你", "叫", "什么", "名字"]
+[[items]]
+id = "wo-jiao"
+text = "我叫布迪。"
+reading = "wǒ jiào Bùdí."
+meaning = "Nama saya Budi."
+variety = "netral"
+mood = "friendly"
+words = ["我", "叫"]
+[[items]]
+id = "na-guo-ren"
+text = "你是哪国人？"
+reading = "nǐ shì nǎ guó rén?"
+meaning = "Kamu dari negara mana?"
+variety = "netral"
+mood = "friendly"
+words = ["你", "是", "哪", "国", "人"]
+[[items]]
+id = "yinni-ren"
+text = "我是印尼人。"
+reading = "wǒ shì Yìnní rén."
+meaning = "Saya orang Indonesia."
+variety = "netral"
+mood = "friendly"
+words = ["我", "是", "印尼", "人"]
+[[items]]
+id = "gaoxing-renshi"
+text = "很高兴认识你。"
+reading = "hěn gāoxìng rènshi nǐ."
+meaning = "Senang berkenalan denganmu."
+variety = "netral"
+mood = "happy"
+words = ["很", "高兴", "认识", "你"]
+[[items]]
+id = "zaijian"
+text = "再见"
+reading = "zàijiàn"
+meaning = "Sampai jumpa"
+variety = "netral"
+words = ["再见"]
+
+[[exercises]]
+id = "zh-1"
+item = "ni-hao"
+kind = "choose"
+prompt = "Kamu bertemu teman sekelas baru. Apa sapaan yang tepat?"
+options = ["再见", "你好", "名字"]
+answers = ["你好"]
+hint = "Diawali aksara yang berarti “kamu”."
+why = "你好 dipakai saat bertemu. 再见 dipakai saat berpisah."
+[[exercises]]
+id = "zh-2"
+item = "ni-jiao-shenme"
+kind = "order"
+prompt = "Susun: Siapa namamu?"
+options = ["什么", "你", "名字", "叫"]
+answers = ["你叫什么名字？", "你名字叫什么？"]
+hint = "Orangnya dulu, lalu kata kerja “bernama”."
+why = "Kata tanya 什么 (apa) tetap di tempat jawabannya nanti, tidak pindah ke depan."
+[[exercises]]
+id = "zh-3"
+item = "wo-jiao"
+kind = "choose"
+prompt = "Lengkapi kalimat “Nama saya Budi”."
+context = "我 ___ 布迪。"
+options = ["叫", "人", "好"]
+answers = ["叫"]
+hint = "Cari kata kerja “bernama”."
+why = "我叫… berarti “saya bernama…”."
+[[exercises]]
+id = "zh-4"
+item = "na-guo-ren"
+kind = "choose"
+prompt = "Mana yang menanyakan kewarganegaraan seseorang?"
+options = ["你叫什么名字？", "很高兴认识你。", "你是哪国人？"]
+answers = ["你是哪国人？"]
+hint = "Cari aksara 国 (negara)."
+why = "哪国人 secara harfiah berarti “orang negara mana”."
+[[exercises]]
+id = "zh-5"
+item = "yinni-ren"
+kind = "order"
+prompt = "Susun: Saya orang Indonesia."
+options = ["印尼", "我", "人", "是"]
+answers = ["我是印尼人。"]
+hint = "Pakai “adalah” (是) setelah “saya”."
+why = "Nama negara + 人 berarti orang dari negara itu."
+[[exercises]]
+id = "zh-6"
+item = "gaoxing-renshi"
+kind = "type"
+prompt = "Ketik pinyin untuk kata yang berarti “senang” ini. Tanda nada boleh dilewati."
+context = "高兴"
+answers = ["gāoxìng", "gāo xìng"]
+hint = "Suku kata pertama bernada satu, suku kata kedua bernada empat."
+why = "高兴 dibaca gāoxìng. Tanpa tanda nada pun diterima, tetapi nadanya tetap perlu dihafal."
+[[exercises]]
+id = "zh-7"
+item = "zaijian"
+kind = "type"
+prompt = "Ketik “sampai jumpa” dengan hanzi atau pinyin: dua suku kata yang berarti “bertemu lagi”."
+answers = ["再见", "zàijiàn", "zài jiàn", "再会", "zàihuì", "zài huì"]
+hint = "Kedua suku katanya bernada empat."
+why = "再 berarti “lagi” dan 见 berarti “bertemu”."
+
+[dialog]
+scene = "Hari pertama kursus. Kamu, Budi, bertemu 林悦 (Lín Yuè) di lorong. Kelas kalian berbeda."
+start = "a"
+[[dialog.nodes]]
+id = "a"
+text = "你好！我叫林悦。你叫什么名字？"
+reading = "nǐ hǎo! wǒ jiào Lín Yuè. nǐ jiào shénme míngzi?"
+meaning = "Halo! Nama saya Lin Yue. Siapa namamu?"
+mood = "friendly"
+replies = [
+  { text = "你好！我叫布迪。", reading = "nǐ hǎo! wǒ jiào Bùdí.", meaning = "Halo! Nama saya Budi.", mood = "friendly", next = "b" },
+  { text = "我叫布迪。很高兴认识你。", reading = "wǒ jiào Bùdí. hěn gāoxìng rènshi nǐ.", meaning = "Nama saya Budi. Senang berkenalan denganmu.", mood = "happy", next = "c" },
+]
+[[dialog.nodes]]
+id = "b"
+text = "很高兴认识你！你是哪国人？"
+reading = "hěn gāoxìng rènshi nǐ! nǐ shì nǎ guó rén?"
+meaning = "Senang berkenalan denganmu! Kamu dari negara mana?"
+mood = "happy"
+replies = [{ text = "我是印尼人。", reading = "wǒ shì Yìnní rén.", meaning = "Saya orang Indonesia.", mood = "friendly", next = "d" }]
+[[dialog.nodes]]
+id = "c"
+text = "我也很高兴认识你！你是哪国人？"
+reading = "wǒ yě hěn gāoxìng rènshi nǐ! nǐ shì nǎ guó rén?"
+meaning = "Saya juga senang berkenalan denganmu! Kamu dari negara mana?"
+mood = "happy"
+replies = [{ text = "我是印尼人。", reading = "wǒ shì Yìnní rén.", meaning = "Saya orang Indonesia.", mood = "friendly", next = "d" }]
+[[dialog.nodes]]
+id = "d"
+text = "真好！我要上课了。再见！"
+reading = "zhēn hǎo! wǒ yào shàngkè le. zàijiàn!"
+meaning = "Bagus! Saya mau masuk kelas. Sampai jumpa!"
+mood = "happy"
+replies = [{ text = "再见！", reading = "zàijiàn!", meaning = "Sampai jumpa!", mood = "friendly", next = "e" }]
+[[dialog.nodes]]
+id = "e"
+text = "再见，布迪！"
+reading = "zàijiàn, Bùdí!"
+meaning = "Sampai jumpa, Budi!"
+mood = "friendly"

@@ -1,0 +1,207 @@
+id = "ar-a1-01"
+language = "arabic"
+status = "draft"
+level = "A1"
+title = "Berkenalan"
+goal = "Saya bisa menyapa, menyebut nama dan asal, lalu berpamitan."
+persona = "لَيَان"
+companion = "بُودِي"
+
+[note]
+title = "Fusha dan Levant"
+body = "Fusha dipakai di buku, berita, dan situasi resmi. Orang di Suriah, Lebanon, Yordania, dan Palestina mengobrol dengan dialek Levant. Contoh: “siapa namamu” dalam Fusha مَا اسْمُكَ؟, dalam Levant شُو اسْمَك؟. Pertanyaan yang dilatih di sini ditujukan kepada laki-laki. Kepada perempuan, akhirannya berubah: اسْمُكِ dan أَنْتِ (Fusha), اسْمِك dan إِنْتِي (Levant)."
+
+[[items]]
+id = "salam"
+text = "السَّلَامُ عَلَيْكُمْ"
+reading = "as-salāmu ʿalaykum"
+meaning = "Semoga keselamatan atas kalian (salam pembuka)"
+variety = "Fusha"
+words = ["سلام"]
+[[items]]
+id = "marhaban"
+text = "مَرْحَبًا"
+reading = "marḥaban"
+meaning = "Halo"
+variety = "Fusha"
+words = ["مرحبا"]
+[[items]]
+id = "ma-ismuka"
+text = "مَا اسْمُكَ؟"
+reading = "mā smuka?"
+meaning = "Siapa namamu? (kepada laki-laki)"
+variety = "Fusha"
+mood = "friendly"
+words = ["ما", "اسم"]
+[[items]]
+id = "ismi"
+text = "اسْمِي دِيوِي."
+reading = "ismī Dīwī."
+meaning = "Nama saya Dewi."
+variety = "Fusha"
+mood = "friendly"
+words = ["اسم"]
+[[items]]
+id = "min-ayna"
+text = "مِنْ أَيْنَ أَنْتَ؟"
+reading = "min ayna anta?"
+meaning = "Kamu dari mana? (kepada laki-laki)"
+variety = "Fusha"
+mood = "friendly"
+words = ["من", "أين", "أنت"]
+[[items]]
+id = "ana-min"
+text = "أَنَا مِنْ إِنْدُونِيسِيَا."
+reading = "anā min Indūnīsiyā."
+meaning = "Saya dari Indonesia."
+variety = "Fusha"
+mood = "friendly"
+words = ["أنا", "من"]
+[[items]]
+id = "ila-liqa"
+text = "إِلَى اللِّقَاءِ"
+reading = "ilā l-liqāʾi"
+meaning = "Sampai jumpa"
+variety = "Fusha"
+words = ["إلى", "لقاء"]
+[[items]]
+id = "shu-ismak"
+text = "شُو اسْمَك؟"
+reading = "shū ismak?"
+meaning = "Siapa namamu? (kepada laki-laki)"
+variety = "Levant"
+mood = "friendly"
+words = ["شو", "اسم"]
+[[items]]
+id = "min-wen"
+text = "مِن وَيْن إِنْتَ؟"
+reading = "min wēn inta?"
+meaning = "Kamu dari mana? (kepada laki-laki)"
+variety = "Levant"
+mood = "friendly"
+words = ["وين", "إنت"]
+
+[[exercises]]
+id = "ar-1"
+item = "salam"
+kind = "choose"
+prompt = "Mana salam pembuka yang juga lazim dipakai Muslim di Indonesia?"
+options = ["إِلَى اللِّقَاءِ", "السَّلَامُ عَلَيْكُمْ", "مَا اسْمُكَ؟"]
+answers = ["السَّلَامُ عَلَيْكُمْ"]
+hint = "Cari kata سَلَام."
+why = "السَّلَامُ berarti “keselamatan”, dan عَلَيْكُمْ berarti “atas kalian”."
+[[exercises]]
+id = "ar-2"
+item = "marhaban"
+kind = "type"
+prompt = "Ketik “halo” (marḥaban) dengan huruf Arab. Harakat boleh dilewati."
+answers = ["مَرْحَبًا"]
+hint = "Lima huruf: mim, ra, ḥa, ba, lalu alif."
+why = "Di kata ini, akhiran -an ditulis dengan tanwin fathah dan alif: مَرْحَبًا."
+[[exercises]]
+id = "ar-3"
+item = "ma-ismuka"
+kind = "choose"
+prompt = "Dalam Fusha, bagaimana menanyakan nama seorang laki-laki?"
+options = ["شُو اسْمَك؟", "مِنْ أَيْنَ أَنْتَ؟", "مَا اسْمُكَ؟"]
+answers = ["مَا اسْمُكَ؟"]
+hint = "Fusha memakai مَا untuk “apa” di sini."
+why = "مَا اسْمُكَ؟ adalah Fusha. Bunyi i pada اسْم luluh setelah مَا: mā smuka. شُو اسْمَك؟ berarti sama, tetapi dialek Levant."
+[[exercises]]
+id = "ar-4"
+item = "ismi"
+kind = "choose"
+prompt = "Lengkapi kalimat “Nama saya Dewi”."
+context = "___ دِيوِي."
+options = ["اسْمِي", "اسْمُكَ", "أَنْتَ"]
+answers = ["اسْمِي"]
+hint = "“-ku” dalam bahasa Arab adalah akhiran ـِي."
+why = "اسْم + ـِي = اسْمِي, “namaku”. Akhiran ـكَ berarti “-mu” (kepada laki-laki)."
+[[exercises]]
+id = "ar-5"
+item = "min-ayna"
+kind = "order"
+prompt = "Susun dalam Fusha: Kamu dari mana? (kepada laki-laki)"
+options = ["أَنْتَ", "مِنْ", "أَيْنَ"]
+answers = ["مِنْ أَيْنَ أَنْتَ؟"]
+hint = "Mulai dari “dari”."
+why = "مِنْ = dari, أَيْنَ = mana, أَنْتَ = kamu (laki-laki)."
+[[exercises]]
+id = "ar-6"
+item = "ana-min"
+kind = "order"
+prompt = "Susun: Saya dari Indonesia."
+options = ["إِنْدُونِيسِيَا", "أَنَا", "مِنْ"]
+answers = ["أَنَا مِنْ إِنْدُونِيسِيَا.", "مِنْ إِنْدُونِيسِيَا أَنَا."]
+hint = "Urutannya sama dengan bahasa Indonesia."
+why = "Seperti bahasa Indonesia, kalimat ini tidak memerlukan kata “adalah”."
+[[exercises]]
+id = "ar-7"
+item = "ila-liqa"
+kind = "choose"
+prompt = "Mana yang dipakai saat berpisah?"
+options = ["مَرْحَبًا", "إِلَى اللِّقَاءِ", "مِنْ أَيْنَ أَنْتَ؟"]
+answers = ["إِلَى اللِّقَاءِ"]
+hint = "Cari kata yang berarti “pertemuan”."
+why = "Secara harfiah berarti “sampai pertemuan”."
+[[exercises]]
+id = "ar-8"
+item = "shu-ismak"
+kind = "choose"
+prompt = "Orang Lebanon yang baru kamu temui menanyakan ini. Apa artinya?"
+context = "شُو اسْمَك؟"
+options = ["Kamu dari mana?", "Siapa namamu?", "Apa kabar?"]
+options_indonesian = true
+answers = ["Siapa namamu?"]
+hint = "اسْم ada di dalamnya."
+why = "شُو adalah kata Levant untuk “apa”."
+[[exercises]]
+id = "ar-9"
+item = "min-wen"
+kind = "choose"
+prompt = "Dalam dialek Levant, kata mana yang berarti “mana” pada “dari mana”?"
+options = ["شُو", "أَيْنَ", "وَيْن"]
+answers = ["وَيْن"]
+hint = "Bunyinya mirip bentuk Fusha, tetapi diawali w."
+why = "Fusha أَيْنَ menjadi وَيْن (wēn) dalam dialek Levant."
+
+[dialog]
+scene = "Hari pertama kursus. Kamu berperan sebagai Budi dan bertemu لَيَان (Layān), seorang perempuan, di lorong. Kelas kalian berbeda. Percakapan memakai Fusha."
+start = "a"
+[[dialog.nodes]]
+id = "a"
+text = "مَرْحَبًا! اسْمِي لَيَان. مَا اسْمُكَ؟"
+reading = "marḥaban! ismī Layān. mā smuka?"
+meaning = "Halo! Nama saya Layan. Siapa namamu?"
+mood = "friendly"
+replies = [
+  { text = "مَرْحَبًا! اسْمِي بُودِي.", reading = "marḥaban! ismī Būdī.", meaning = "Halo! Nama saya Budi.", mood = "friendly", next = "b" },
+  { text = "اسْمِي بُودِي. مِنْ أَيْنَ أَنْتِ؟", reading = "ismī Būdī. min ayna anti?", meaning = "Nama saya Budi. Kamu dari mana? (kepada perempuan)", mood = "friendly", next = "c" },
+]
+[[dialog.nodes]]
+id = "b"
+text = "مِنْ أَيْنَ أَنْتَ يَا بُودِي؟"
+reading = "min ayna anta yā Būdī?"
+meaning = "Kamu dari mana, Budi?"
+mood = "friendly"
+replies = [{ text = "أَنَا مِنْ إِنْدُونِيسِيَا.", reading = "anā min Indūnīsiyā.", meaning = "Saya dari Indonesia.", mood = "friendly", next = "d" }]
+[[dialog.nodes]]
+id = "c"
+text = "أَنَا مِنْ لُبْنَانَ. وَأَنْتَ؟"
+reading = "anā min Lubnāna. wa-anta?"
+meaning = "Saya dari Lebanon. Kalau kamu?"
+mood = "friendly"
+replies = [{ text = "أَنَا مِنْ إِنْدُونِيسِيَا.", reading = "anā min Indūnīsiyā.", meaning = "Saya dari Indonesia.", mood = "friendly", next = "d" }]
+[[dialog.nodes]]
+id = "d"
+text = "أَهْلًا وَسَهْلًا! بَدَأَ دَرْسِي. إِلَى اللِّقَاءِ!"
+reading = "ahlan wa-sahlan! badaʾa darsī. ilā l-liqāʾi!"
+meaning = "Selamat datang! Pelajaran saya sudah mulai. Sampai jumpa!"
+mood = "happy"
+replies = [{ text = "إِلَى اللِّقَاءِ!", reading = "ilā l-liqāʾi!", meaning = "Sampai jumpa!", mood = "friendly", next = "e" }]
+[[dialog.nodes]]
+id = "e"
+text = "إِلَى اللِّقَاءِ يَا بُودِي!"
+reading = "ilā l-liqāʾi yā Būdī!"
+meaning = "Sampai jumpa, Budi!"
+mood = "friendly"

@@ -1,0 +1,213 @@
+{
+ "en": {
+  "label": "Inggris",
+  "whisper": "english",
+  "limit": 0.1,
+  "main": {
+   "voice": "A young American woman, clear warm voice",
+   "intro": "Hello, I'm Maya. I live near the river, and I love talking with new people."
+  },
+  "second": {
+   "voice": "A young American man, deep clear voice",
+   "intro": "Hi, I'm Budi. I arrived last week, and I really like this city."
+  },
+  "sentences": [
+   "How are you today?",
+   "What's your name?",
+   "Where are you from?",
+   "I'm from Indonesia.",
+   "I'd like a coffee, please.",
+   "How much is this?",
+   "Where is the station?",
+   "I didn't understand. Could you say that again?",
+   "The weather is lovely today.",
+   "See you tomorrow!"
+  ],
+  "same_text": "Budi is here now, and the class has started."
+ },
+ "de": {
+  "label": "Jerman",
+  "whisper": "german",
+  "limit": 0.1,
+  "main": {
+   "voice": "A young German man, clear warm voice, low pitch",
+   "intro": "Hallo, ich bin Jonas. Ich wohne in der Nähe vom Fluss und lerne gern neue Leute kennen."
+  },
+  "second": {
+   "voice": "A young German woman, bright clear voice",
+   "intro": "Hallo, ich bin Dewi. Ich bin letzte Woche angekommen und mag diese Stadt sehr."
+  },
+  "sentences": [
+   "Wie geht es dir heute?",
+   "Wie heißt du?",
+   "Woher kommst du?",
+   "Ich komme aus Indonesien.",
+   "Ich hätte gern einen Kaffee, bitte.",
+   "Wie viel kostet das?",
+   "Wo ist der Bahnhof?",
+   "Das habe ich nicht verstanden. Kannst du das noch einmal sagen?",
+   "Das Wetter ist heute sehr schön.",
+   "Bis morgen!"
+  ],
+  "same_text": "Budi ist jetzt da, und der Kurs hat angefangen."
+ },
+ "fr": {
+  "label": "Prancis",
+  "whisper": "french",
+  "limit": 0.1,
+  "main": {
+   "voice": "A young French woman, clear warm voice",
+   "intro": "Bonjour, je m'appelle Camille. J'habite près de la rivière et j'aime rencontrer de nouvelles personnes."
+  },
+  "second": {
+   "voice": "A young French man, deep clear voice",
+   "intro": "Salut, je m'appelle Budi. Je suis arrivé la semaine dernière et j'aime beaucoup cette ville."
+  },
+  "sentences": [
+   "Comment vas-tu aujourd'hui ?",
+   "Comment tu t'appelles ?",
+   "Tu viens d'où ?",
+   "Je viens d'Indonésie.",
+   "Je voudrais un café, s'il vous plaît.",
+   "Combien ça coûte ?",
+   "Où est la gare ?",
+   "Je n'ai pas compris. Tu peux répéter ?",
+   "Il fait très beau aujourd'hui.",
+   "À demain !"
+  ],
+  "same_text": "Budi est arrivé, et le cours a commencé."
+ },
+ "zh": {
+  "label": "Mandarin",
+  "whisper": "chinese",
+  "limit": 0.1,
+  "main": {
+   "voice": "A young Chinese woman, clear warm voice, standard Mandarin",
+   "intro": "你好，我叫林悦。我住在河边，很喜欢认识新朋友，也喜欢聊天。"
+  },
+  "second": {
+   "voice": "A young Chinese man, deep clear voice, standard Mandarin",
+   "intro": "你好，我叫布迪。我上个星期刚到这里，很喜欢这个城市。"
+  },
+  "sentences": [
+   "你今天怎么样？",
+   "你叫什么名字？",
+   "你是哪国人？",
+   "我是印尼人。",
+   "我想要一杯咖啡，谢谢。",
+   "这个多少钱？",
+   "火车站在哪里？",
+   "我没听懂，你可以再说一遍吗？",
+   "今天天气很好。",
+   "明天见！"
+  ],
+  "same_text": "布迪到了，课也开始了。"
+ },
+ "arb": {
+  "label": "Arab Fusha",
+  "whisper": "arabic",
+  "limit": 0.1,
+  "main": {
+   "voice": "A young Arab woman speaking Modern Standard Arabic, clear warm voice",
+   "intro": "مَرْحَبًا، اسْمِي لَيَان. أَسْكُنُ قُرْبَ النَّهْرِ، وَأُحِبُّ التَّعَرُّفَ عَلَى أَصْدِقَاءَ جُدُدٍ."
+  },
+  "second": {
+   "voice": "A young Arab man speaking Modern Standard Arabic, deep clear voice",
+   "intro": "مَرْحَبًا، اسْمِي بُودِي. وَصَلْتُ الْأُسْبُوعَ الْمَاضِي، وَأُحِبُّ هَذِهِ الْمَدِينَةَ كَثِيرًا."
+  },
+  "sentences": [
+   "كَيْفَ حَالُكَ الْيَوْمَ؟",
+   "مَا اسْمُكَ؟",
+   "مِنْ أَيْنَ أَنْتَ؟",
+   "أَنَا مِنْ إِنْدُونِيسِيَا.",
+   "أُرِيدُ قَهْوَةً مِنْ فَضْلِكَ.",
+   "بِكَمْ هَذَا؟",
+   "أَيْنَ الْمَحَطَّةُ؟",
+   "لَمْ أَفْهَمْ، هَلْ يُمْكِنُكَ أَنْ تُعِيدَ؟",
+   "الْجَوُّ جَمِيلٌ الْيَوْمَ.",
+   "أَرَاكَ غَدًا إِنْ شَاءَ اللهُ."
+  ],
+  "same_text": "وَصَلَ بُودِي الْآنَ، وَبَدَأَ الدَّرْسُ."
+ },
+ "apc": {
+  "label": "Arab Levant",
+  "whisper": "arabic",
+  "limit": 0.2,
+  "main": {
+   "voice": "A young Lebanese woman speaking Levantine Arabic, clear warm voice",
+   "intro": "مرحبا، أنا اسمي ليان. ساكنة حد النهر، وبحب كتير أتعرف على ناس جداد."
+  },
+  "second": {
+   "voice": "A young Lebanese man speaking Levantine Arabic, deep clear voice",
+   "intro": "مرحبا، أنا اسمي بودي. وصلت الأسبوع الماضي، وكتير حبيت هالمدينة."
+  },
+  "sentences": [
+   "كيفك؟ شو أخبارك؟",
+   "شو اسمك؟",
+   "من وين إنت؟",
+   "أنا من إندونيسيا.",
+   "بدي قهوة لو سمحت.",
+   "قديش هاد؟",
+   "وين المحطة؟",
+   "ما فهمت، ممكن تعيد مرة تانية؟",
+   "الطقس اليوم كتير حلو.",
+   "بشوفك بكرا إن شاء الله."
+  ],
+  "same_text": "بودي وصل هلأ، والدرس بلّش.",
+  "pace_line": "مرحبا! أنا اسمي ليان. شو اسمك؟"
+ },
+ "arz": {
+  "label": "Arab Mesir",
+  "whisper": "arabic",
+  "limit": 0.2,
+  "main": {
+   "voice": "A young Egyptian man speaking Egyptian Arabic, clear warm voice, low pitch",
+   "intro": "أهلا، أنا اسمي كريم. ساكن جنب النيل، وبحب أوي أتعرف على ناس جديدة."
+  },
+  "second": {
+   "voice": "A young Egyptian woman speaking Egyptian Arabic, bright clear voice",
+   "intro": "أهلا، أنا اسمي ديوي. وصلت الأسبوع اللي فات، وحبيت المدينة دي أوي."
+  },
+  "sentences": [
+   "إزيك؟ عامل إيه؟",
+   "اسمك إيه؟",
+   "إنت منين؟",
+   "أنا من إندونيسيا.",
+   "عايز قهوة من فضلك.",
+   "بكام ده؟",
+   "فين المحطة؟",
+   "مش فاهم، ممكن تعيد تاني؟",
+   "الجو النهارده حلو أوي.",
+   "أشوفك بكرة إن شاء الله."
+  ],
+  "same_text": "بودي وصل دلوقتي، والدرس بدأ.",
+  "pace_line": "أهلا! أنا اسمي كريم. اسمك إيه؟"
+ },
+ "afb": {
+  "label": "Arab Teluk",
+  "whisper": "arabic",
+  "limit": 0.2,
+  "main": {
+   "voice": "A young Kuwaiti woman speaking Gulf Arabic, clear warm voice",
+   "intro": "هلا، أنا اسمي نورة. ساكنة يم البحر، وأحب وايد أتعرف على ناس يداد."
+  },
+  "second": {
+   "voice": "A young Kuwaiti man speaking Gulf Arabic, deep clear voice",
+   "intro": "هلا، أنا اسمي بودي. وصلت الأسبوع اللي طاف، وحبيت هالمدينة وايد."
+  },
+  "sentences": [
+   "شلونك؟ شخبارك؟",
+   "شنو اسمك؟",
+   "إنت من وين؟",
+   "أنا من إندونيسيا.",
+   "أبي قهوة لو سمحت.",
+   "بكم هذا؟",
+   "وين المحطة؟",
+   "ما فهمت، ممكن تعيد مرة ثانية؟",
+   "الجو اليوم وايد حلو.",
+   "أشوفك باجر إن شاء الله."
+  ],
+  "same_text": "بودي وصل الحين، والدرس بدا.",
+  "pace_line": "هلا! أنا اسمي نورة. شنو اسمك؟"
+ }
+}

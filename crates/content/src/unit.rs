@@ -1,0 +1,151 @@
+use serde::{Deserialize, Serialize};
+use thiserror::Error;
+
+use crate::{Level, Mood};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Language {
+    English,
+    Arabic,
+    German,
+    French,
+    Mandarin,
+}
+
+/// `Draft` never ships. `PublishedAi` has passed every gate in SPEC section 6.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Status {
+    Draft,
+    PublishedAi,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Unit {
+    pub id: String,
+    pub language: Language,
+    pub status: Status,
+    pub level: Level,
+    pub title: String,
+    /// What the learner can do afterwards.
+    pub goal: String,
+    /// Fixed fictional speaker of this language.
+    pub persona: String,
+    /// Second fixed voice. It plays the learner's part, so replies can be heard as well.
+    pub companion: String,
+    pub items: Vec<Item>,
+    pub note: Note,
+    pub exercises: Vec<Exercise>,
+    pub dialog: Dialog,
+}
+
+/// One short grammar or usage explanation.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Note {
+    pub title: String,
+    pub body: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Item {
+    pub id: String,
+    pub text: String,
+    /// Pinyin or transliteration.
+    pub reading: Option<String>,
+    pub meaning: String,
+    /// Named in words, for example "Fusha", "Levant", "santai", "resmi".
+    pub variety: String,
+    /// Set for example sentences, absent for words taught on their own.
+    pub mood: Option<Mood>,
+    /// Dictionary forms that evals/check_sources.py looks up.
+    pub words: Vec<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Kind {
+    Choose,
+    Order,
+    Type,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Exercise {
+    pub id: String,
+    pub item: String,
+    pub kind: Kind,
+    /// Indonesian instruction.
+    pub prompt: String,
+    /// Sentence in the target language, shown on its own line so that right-to-left text and
+    /// gaps keep their order. `___` marks the gap.
+    pub context: Option<String>,
+    /// Choices for `Choose`, tiles for `Order`, empty for `Type`.
+    #[serde(default)]
+    pub options: Vec<String>,
+    /// The options are Indonesian instead of the target language.
+    #[serde(default)]
+    pub options_indonesian: bool,
+    /// Every accepted answer; the first one is shown.
+    pub answers: Vec<String>,
+    pub hint: String,
+    pub why: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Dialog {
+    pub scene: String,
+    pub start: String,
+    pub nodes: Vec<Node>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Node {
+    pub id: String,
+    pub text: String,
+    pub reading: Option<String>,
+    pub meaning: String,
+    pub mood: Mood,
+    /// Empty when the conversation ends here.
+    #[serde(default)]
+    pub replies: Vec<Reply>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Reply {
+    pub text: String,
+    pub reading: Option<String>,
+    pub meaning: String,
+    pub mood: Mood,
+    pub next: String,
+}
+
+#[derive(Debug, Error)]
+pub enum UnitError {
+    #[error("cannot read unit: {0}")]
+    Parse(#[from] toml::de::Error),
+    #[error("{unit}: {problems}", problems = problems.join("; "))]
+    Invalid { unit: String, problems: Vec<String> },
+}
+
+impl Unit {
+    pub fn parse(source: &str) -> Result<Self, UnitError> {
+        let unit: Self = toml::from_str(source)?;
+        let problems = crate::validate(&unit);
+        if problems.is_empty() {
+            Ok(unit)
+        } else {
+            Err(UnitError::Invalid {
+                unit: unit.id,
+                problems,
+            })
+        }
+    }
+}

@@ -1,0 +1,159 @@
+id = "de-a1-01"
+language = "german"
+status = "draft"
+level = "A1"
+title = "Berkenalan"
+goal = "Saya bisa menyapa, menyebut nama dan asal, lalu berpamitan."
+persona = "Jonas"
+companion = "Dewi"
+
+[note]
+title = "du atau Sie"
+body = "Bahasa Jerman membedakan “kamu” (du) dan “Anda” (Sie). Pakai du dengan teman dan sesama pelajar, Sie dengan orang dewasa yang belum dikenal dan dalam urusan resmi. Di banyak tempat kerja, sesama rekan memakai du. Kata kerjanya ikut berubah: du heißt, Sie heißen."
+
+[[items]]
+id = "hallo"
+text = "Hallo"
+meaning = "Halo"
+variety = "netral"
+words = ["hallo"]
+[[items]]
+id = "wie-heisst-du"
+text = "Wie heißt du?"
+meaning = "Siapa namamu?"
+variety = "santai (du)"
+mood = "friendly"
+words = ["wie", "heißen", "du"]
+[[items]]
+id = "wie-heissen-sie"
+text = "Wie heißen Sie?"
+meaning = "Siapa nama Anda?"
+variety = "resmi (Sie)"
+mood = "friendly"
+words = ["wie", "heißen", "Sie"]
+[[items]]
+id = "ich-heisse"
+text = "Ich heiße Dewi."
+meaning = "Nama saya Dewi."
+variety = "netral"
+mood = "friendly"
+words = ["ich", "heißen"]
+[[items]]
+id = "woher"
+text = "Woher kommst du?"
+meaning = "Kamu berasal dari mana?"
+variety = "santai (du)"
+mood = "friendly"
+words = ["woher", "kommen", "du"]
+[[items]]
+id = "ich-komme-aus"
+text = "Ich komme aus Indonesien."
+meaning = "Saya berasal dari Indonesia."
+variety = "netral"
+mood = "friendly"
+words = ["ich", "kommen", "aus", "Indonesien"]
+[[items]]
+id = "tschuess"
+text = "Tschüss!"
+meaning = "Dah!"
+variety = "santai"
+words = ["tschüss"]
+
+[[exercises]]
+id = "de-1"
+item = "hallo"
+kind = "choose"
+prompt = "Kamu bertemu teman sekelas baru. Apa sapaan yang tepat?"
+options = ["Tschüss!", "Hallo", "Woher"]
+answers = ["Hallo"]
+hint = "Bunyinya mirip dengan sapaan bahasa Indonesia."
+why = "Hallo dipakai saat bertemu, Tschüss saat berpisah."
+[[exercises]]
+id = "de-2"
+item = "wie-heisst-du"
+kind = "order"
+prompt = "Susun: Siapa namamu? (kepada teman)"
+options = ["du", "heißt", "Wie"]
+answers = ["Wie heißt du?"]
+hint = "Kata tanya dulu, lalu kata kerja."
+why = "Dalam pertanyaan dengan kata tanya, kata kerja selalu di posisi kedua."
+[[exercises]]
+id = "de-3"
+item = "wie-heissen-sie"
+kind = "choose"
+prompt = "Kamu berbicara dengan petugas kantor yang belum kamu kenal. Bagaimana menanyakan namanya?"
+options = ["Wie heißt du?", "Wie heißen Sie?", "Ich heiße Dewi."]
+answers = ["Wie heißen Sie?"]
+hint = "Situasinya resmi, jadi pilih bentuk “Anda”."
+why = "Sie adalah bentuk sopan, dan kata kerjanya menjadi heißen."
+[[exercises]]
+id = "de-4"
+item = "ich-heisse"
+kind = "type"
+prompt = "Lengkapi “Nama saya Dewi” dengan bentuk kata kerja heißen."
+context = "Ich ___ Dewi."
+answers = ["heiße"]
+hint = "Kata kerja untuk ich biasanya berakhiran -e. Bila papan ketikmu tidak punya ß, tulis ss."
+why = "ich heiße, du heißt, Sie heißen."
+[[exercises]]
+id = "de-5"
+item = "woher"
+kind = "choose"
+prompt = "Mana yang menanyakan asal seorang teman?"
+options = ["Wie heißt du?", "Tschüss!", "Woher kommst du?"]
+answers = ["Woher kommst du?"]
+hint = "Cari kata tanya yang berarti “dari mana”."
+why = "Woher berarti “dari mana”."
+[[exercises]]
+id = "de-6"
+item = "ich-komme-aus"
+kind = "order"
+prompt = "Susun: Saya berasal dari Indonesia."
+options = ["aus", "Indonesien", "Ich", "komme"]
+answers = ["Ich komme aus Indonesien.", "Aus Indonesien komme ich."]
+hint = "Kata kerja berada tepat setelah ich."
+why = "Asal negara memakai aus. Nama negaranya Indonesien, dengan -en."
+[[exercises]]
+id = "de-7"
+item = "tschuess"
+kind = "type"
+prompt = "Ketik “Dah!” dalam bahasa Jerman: satu kata yang diawali Tsch-."
+answers = ["Tschüss", "Tschüs", "Tschau"]
+hint = "Ada huruf ü di tengahnya, dan bunyinya diakhiri s."
+why = "Tschüss sangat umum, juga di toko atau dengan orang yang baru dikenal. Untuk situasi resmi ada Auf Wiedersehen. Ejaan Tschüs juga benar."
+
+[dialog]
+scene = "Hari pertama kursus di Berlin. Kamu, Dewi, bertemu Jonas di lorong. Kelas kalian berbeda."
+start = "a"
+[[dialog.nodes]]
+id = "a"
+text = "Hallo! Ich heiße Jonas. Wie heißt du?"
+meaning = "Halo! Nama saya Jonas. Siapa namamu?"
+mood = "friendly"
+replies = [
+  { text = "Hallo! Ich heiße Dewi.", meaning = "Halo! Nama saya Dewi.", mood = "friendly", next = "b" },
+  { text = "Ich heiße Dewi. Woher kommst du?", meaning = "Nama saya Dewi. Kamu berasal dari mana?", mood = "friendly", next = "c" },
+]
+[[dialog.nodes]]
+id = "b"
+text = "Hallo, Dewi! Woher kommst du?"
+meaning = "Halo, Dewi! Kamu berasal dari mana?"
+mood = "friendly"
+replies = [{ text = "Ich komme aus Indonesien.", meaning = "Saya berasal dari Indonesia.", mood = "friendly", next = "d" }]
+[[dialog.nodes]]
+id = "c"
+text = "Ich komme aus Berlin. Und du?"
+meaning = "Saya berasal dari Berlin. Kalau kamu?"
+mood = "friendly"
+replies = [{ text = "Ich komme aus Indonesien.", meaning = "Saya berasal dari Indonesia.", mood = "friendly", next = "d" }]
+[[dialog.nodes]]
+id = "d"
+text = "Oh, schön! Mein Kurs beginnt gleich. Tschüss, Dewi!"
+meaning = "Oh, bagus! Kursus saya sebentar lagi mulai. Dah, Dewi!"
+mood = "happy"
+replies = [{ text = "Tschüss, Jonas!", meaning = "Dah, Jonas!", mood = "friendly", next = "e" }]
+[[dialog.nodes]]
+id = "e"
+text = "Bis später!"
+meaning = "Sampai nanti!"
+mood = "friendly"
