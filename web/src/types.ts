@@ -39,6 +39,23 @@ export interface Turn extends Line {
   mood: string;
   replies: Reply[];
 }
+export interface Story {
+  title: string;
+  text: string[];
+  photo: { file: string; alt: string; author: string; license: string; license_url: string; source: string } | null;
+  sources: { name: string; url: string }[];
+  question: { prompt: string; options: string[]; answer: string; hint: string; why: string };
+}
+export interface Fact {
+  id: string;
+  name: string;
+  text: string;
+  sources: Story["sources"];
+}
+export interface Thing extends Line {
+  id: string;
+  words: string[];
+}
 export interface Course {
   pack: Pack;
   pace: { stretch: number; pause_ms: number };
@@ -55,6 +72,8 @@ export interface Course {
     companion: string;
     items: Item[];
     note: { item: string; title: string; body: string };
+    story: Story;
+    place: { district: string; sights: Fact[]; secrets: Fact[]; objects: Thing[] };
     exercises: Task[];
     dialog: { scene: string; start: string; nodes: Turn[] };
   };
@@ -65,7 +84,7 @@ export interface Today {
   next: "review" | "lesson" | "rest";
   due: number;
   deferred: number;
-  lesson: { unit: string; part: number; parts: number; new_items: number } | null;
+  lesson: { unit: string; part: number; parts: number; new_items: number; story: boolean; dialog: boolean } | null;
   wait_days: number | null;
 }
 export type Screen = { unit: string; done: number; total: number } & (
@@ -74,6 +93,7 @@ export type Screen = { unit: string; done: number; total: number } & (
   | { screen: "listen"; item: string; choices: string[] }
   | { screen: "recall"; item: string; choices: string[] }
   | { screen: "exercise"; item: string; exercise: string }
+  | { screen: "story" }
   | { screen: "dialog" }
 );
 export interface Known {
@@ -81,4 +101,12 @@ export interface Known {
   item: string;
   strength: "new" | "growing" | "lasting";
   due_in: number;
+}
+export interface Stop {
+  unit: string;
+  kind: "sentences" | "story" | "dialog";
+  done: number;
+  total: number;
+  /** Day on which it was finished. */
+  finished: number | null;
 }

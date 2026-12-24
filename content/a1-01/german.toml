@@ -12,6 +12,66 @@ item = "wie-heissen-sie"
 title = "du atau Sie"
 body = "Bahasa Jerman membedakan “kamu” (du) dan “Anda” (Sie). Pakai du dengan teman dan sesama pelajar, Sie dengan orang dewasa yang belum dikenal dan dalam urusan resmi. Di banyak tempat kerja, sesama rekan memakai du. Kata kerjanya ikut berubah: du heißt, Sie heißen."
 
+[story]
+title = "Satu negeri, banyak halo"
+text = [
+  "Di Hamburg orang menyapa dengan Moin, dan itu dipakai pagi, siang, maupun malam. Kata ini mirip Morgen (pagi), tetapi sering dijelaskan berasal dari kata lama moi, yang berarti bagus.",
+  "Di Bayern, di selatan, kamu akan mendengar Grüß Gott atau Servus. Grüß Gott menyebut Tuhan, tetapi orang yang tidak religius pun memakainya. Kalau ragu, Hallo yang baru kamu pelajari selalu bisa dipakai.",
+]
+sources = [
+  { name = "deutschland.de: dialek di Jerman", url = "https://www.deutschland.de/de/topic/leben/dialekte-deutschland-deutsche-sprache" },
+  { name = "Goethe-Institut: kolom bahasa", url = "https://www.goethe.de/ins/ca/en/kul/ges/ssk/22878868.html" },
+]
+[story.question]
+prompt = "Kamu tiba di Hamburg malam hari dan petugas hotel berkata Moin. Apa maksudnya?"
+options = ["Dia mengira hari masih pagi", "Dia berpamitan", "Dia menyapamu, seperti halo"]
+answer = "Dia menyapamu, seperti halo"
+hint = "Ingat kapan saja Moin dipakai di Hamburg."
+why = "Moin tidak terikat waktu. Kamu bisa menjawab dengan Moin juga, atau Hallo."
+
+[place]
+district = "Berlin-Mitte"
+[[place.sights]]
+id = "brandenburg"
+name = "Gerbang Brandenburg"
+text = "Dibangun antara 1788 dan 1791 menurut rancangan Carl Gotthard Langhans, yang mencontoh pintu gerbang Akropolis di Athena."
+sources = [{ name = "Kota Berlin", url = "https://www.berlin.de/sehenswuerdigkeiten/3560266-3558930-brandenburger-tor.html" }]
+[[place.sights]]
+id = "fernsehturm"
+name = "Menara Televisi"
+text = "Tingginya 368 meter. Jerman Timur membukanya pada 3 Oktober 1969, saat Berlin masih terbagi dua."
+sources = [{ name = "Kota Berlin", url = "https://www.berlin.de/sehenswuerdigkeiten/3560707-3558930-fernsehturm.html" }]
+[[place.secrets]]
+id = "ampelmann"
+name = "Ampelmännchen"
+text = "Orang kecil bertopi di lampu penyeberangan ini dirancang Karl Peglau pada 1961 di Berlin Timur. Setelah Jerman bersatu, warga memperjuangkan agar gambarnya tetap dipakai."
+sources = [{ name = "Kota Berlin", url = "https://www.berlin.de/tourismus/insidertipps/2104122-2339440-berlins-ampelmaennchen-erobert-die-welt.html" }]
+[[place.secrets]]
+id = "pfand"
+name = "Botol Pfand"
+text = "Botol dan kaleng sekali pakai dikenai uang jaminan 25 sen. Bawa kembali ke supermarket besar, dan uangnya kamu terima lagi."
+sources = [{ name = "Verbraucherzentrale", url = "https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/abfall/fragen-und-antworten-alles-zum-einwegpfand-und-dosenpfand-11505" }]
+[[place.objects]]
+id = "brot"
+text = "das Brot"
+meaning = "roti"
+words = ["Brot"]
+[[place.objects]]
+id = "kaffee"
+text = "der Kaffee"
+meaning = "kopi"
+words = ["Kaffee"]
+[[place.objects]]
+id = "buch"
+text = "das Buch"
+meaning = "buku"
+words = ["Buch"]
+[[place.objects]]
+id = "schluessel"
+text = "der Schlüssel"
+meaning = "kunci"
+words = ["Schlüssel"]
+
 [[items]]
 id = "hallo"
 text = "Hallo"

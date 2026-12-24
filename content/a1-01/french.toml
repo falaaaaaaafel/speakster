@@ -12,6 +12,66 @@ item = "vous-appelez"
 title = "tu atau vous"
 body = "Bahasa Prancis membedakan “kamu” (tu) dan “Anda” (vous). Pakai tu dengan teman dan sesama pelajar, vous dengan orang dewasa yang belum dikenal dan dalam situasi resmi. Sesama rekan kerja sering memakai tu. Bila ragu, mulai dengan vous. Kepada lebih dari satu orang, selalu pakai vous."
 
+[story]
+title = "Bonjour dulu, baru yang lain"
+text = [
+  "Di Prancis, masuk ke toko roti tanpa menyapa terasa janggal. Begitu melewati pintu toko kecil, orang mengucapkan Bonjour kepada penjualnya. Saat keluar, mereka menutupnya dengan Au revoir.",
+  "Urutannya penting: sapa dulu, baru bertanya atau memesan. Kalau tidak disapa, penjual di toko kecil bisa melayani dengan dingin. Supaya lebih sopan, tambahkan madame atau monsieur: Bonjour, madame.",
+]
+sources = [
+  { name = "The Connexion: belanja di Prancis", url = "https://www.connexionfrance.com/magazine/five-things-they-do-not-tell-you-about-shopping-in-france/669745" },
+  { name = "The Good Life France: etiket Prancis", url = "https://thegoodlifefrance.com/french-etiquette-tips/" },
+]
+[story.question]
+prompt = "Kamu masuk ke toko roti di Lyon. Apa yang kamu lakukan lebih dulu?"
+options = ["Langsung menyebut pesanan", "Menyapa penjual dengan Bonjour", "Menunggu sampai penjual menyapa"]
+answer = "Menyapa penjual dengan Bonjour"
+hint = "Lihat lagi urutannya di paragraf kedua."
+why = "Sapaan membuka semuanya. Setelah itu pertanyaan atau pesananmu terdengar sopan."
+
+[place]
+district = "Kota tua Lyon"
+[[place.sights]]
+id = "fourviere"
+name = "Basilika Fourvière"
+text = "Dibangun di atas bukit mulai 1872 dengan uang sumbangan warga, lalu diresmikan sebagai gereja pada 1896."
+sources = [{ name = "Kota Lyon", url = "https://www.lyon.fr/lieu/eglises-catholiques/basilique-de-fourviere" }]
+[[place.sights]]
+id = "saint-jean"
+name = "Katedral Saint-Jean"
+text = "Di dalamnya ada jam astronomi yang sudah tercatat sejak 1383."
+sources = [{ name = "Atlas Obscura", url = "https://www.atlasobscura.com/places/astronomical-clock-of-lyon" }]
+[[place.secrets]]
+id = "guignol"
+name = "Guignol"
+text = "Boneka tangan ini dibuat sekitar 1808 oleh Laurent Mourguet, pekerja sutra di Lyon yang beralih menjadi dalang. Bajunya baju penenun sutra."
+sources = [{ name = "Visiter Lyon", url = "https://en.visiterlyon.com/discover/lyon-the-way-you-like-it/as-a-family/where-to-see-a-guignol-puppet-show-in-lyon" }]
+[[place.secrets]]
+id = "traboule"
+name = "Traboule"
+text = "Lorong yang menembus gedung dari satu jalan ke jalan lain. Dulu pekerja sutra membawa kain lewat sini. Jumlahnya sekitar 500, dan sekitar 50 terbuka untuk umum."
+sources = [{ name = "Visiter Lyon", url = "https://en.visiterlyon.com/discover/heritage-unesco/lyon-s-traboules-and-courtyards" }]
+[[place.objects]]
+id = "pain"
+text = "le pain"
+meaning = "roti"
+words = ["pain"]
+[[place.objects]]
+id = "cafe"
+text = "le café"
+meaning = "kopi"
+words = ["café"]
+[[place.objects]]
+id = "livre"
+text = "le livre"
+meaning = "buku"
+words = ["livre"]
+[[place.objects]]
+id = "cle"
+text = "la clé"
+meaning = "kunci"
+words = ["clé"]
+
 [[items]]
 id = "bonjour"
 text = "Bonjour"

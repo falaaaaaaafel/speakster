@@ -64,8 +64,8 @@ for path in sorted(content.glob("*.toml")):
     lang = unit["language"]
     main, source = {"english": english, "german": german, "french": french, "arabic": fusha, "mandarin": mandarin}[lang]()
     dialect, dialect_source = levant() if lang == "arabic" else (None, None)
-    for item in unit["items"]:
-        words, name = (dialect, dialect_source) if item["variety"] == "Levant" else (main, source)
+    for item in unit["items"] + unit["place"]["objects"]:
+        words, name = (dialect, dialect_source) if item.get("variety") == "Levant" else (main, source)
         for w in item["words"]:
             if lang == "arabic":
                 ok = plain(w) in words

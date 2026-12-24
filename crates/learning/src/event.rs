@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize};
 
-use crate::{Memory, Rating, ScheduleError, Scheduler};
+use crate::{Keepsake, Memory, Rating, ScheduleError, Scheduler};
 
 /// One answered exercise. Events are never edited or removed.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -20,6 +20,8 @@ pub struct Event {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct EventLog {
     events: Vec<Event>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    keepsakes: Vec<Keepsake>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -40,6 +42,14 @@ impl EventLog {
 
     pub fn events(&self) -> &[Event] {
         &self.events
+    }
+
+    pub fn keepsakes(&self) -> &[Keepsake] {
+        &self.keepsakes
+    }
+
+    pub(crate) fn keep(&mut self, keepsake: Keepsake) {
+        self.keepsakes.push(keepsake);
     }
 
     /// Adds an answer and brings `state` up to date without replaying years of history. Items do
@@ -63,11 +73,16 @@ impl EventLog {
         Ok(())
     }
 
-    /// Union of both logs. Duplicated ids are kept once.
+    /// Union of both logs. Duplicated ids are kept once, and so is a thing that both devices own.
     pub fn merge(&mut self, other: Self) {
         let known: BTreeSet<String> = self.events.iter().map(|e| e.id.clone()).collect();
         self.events
             .extend(other.events.into_iter().filter(|e| !known.contains(&e.id)));
+        for keepsake in other.keepsakes {
+            if !self.owns(&keepsake.id) {
+                self.keep(keepsake);
+            }
+        }
     }
 
     /// Rebuilds the state from scratch. The result does not depend on insertion order.
@@ -132,9 +147,11 @@ mod tests {
         ];
         let forward = EventLog {
             events: events.to_vec(),
+            ..EventLog::default()
         };
         let backward = EventLog {
             events: events.iter().rev().cloned().collect(),
+            ..EventLog::default()
         };
         assert_eq!(forward.replay(&s).unwrap(), backward.replay(&s).unwrap());
     }
@@ -165,9 +182,11 @@ mod tests {
         let shared = event("a", "x", 1.0, true);
         let phone = EventLog {
             events: vec![shared.clone(), event("p", "x", 3.0, true)],
+            ..EventLog::default()
         };
         let laptop = EventLog {
             events: vec![shared, event("l", "y", 2.0, true)],
+            ..EventLog::default()
         };
         let (mut one, mut two) = (phone.clone(), laptop.clone());
         one.merge(laptop);

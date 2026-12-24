@@ -3,12 +3,17 @@
 
 mod attempt;
 mod event;
+mod game;
 mod plan;
 mod scheduler;
 mod session;
 
 pub use attempt::{Attempt, Step};
 pub use event::{Event, EventLog, ItemProgress, State};
+pub use game::{Keepsake, SHOP, ShopError};
 pub use plan::{Plan, PlanConfig, plan_day};
 pub use scheduler::{FsrsScheduler, Memory, Rating, Review, ScheduleError, Scheduler};
-pub use session::{Course, DIALOG, Lesson, Next, Purpose, Screen, Session, Strength, Today, key};
+pub use session::{
+    Course, DIALOG, Lesson, Next, Purpose, STORY, Screen, Session, Stop, StopKind, Strength, Today,
+    key,
+};

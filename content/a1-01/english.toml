@@ -12,6 +12,66 @@ item = "im-from"
 title = "I'm, bukan I"
 body = "Dalam bahasa Indonesia kita bilang “saya dari Indonesia”. Dalam bahasa Inggris perlu kata kerja “am”: I am from Indonesia. Saat berbicara, bentuk singkat I'm lebih lazim."
 
+[story]
+title = "Tangga tempat tetangga mengobrol"
+text = [
+  "Di Brooklyn, New York, banyak rumah tua punya tangga tinggi di depan pintunya. Orang menyebutnya stoop, dari kata Belanda stoep. Kota ini memang pernah menjadi permukiman Belanda bernama New Amsterdam.",
+  "Tangga itu bukan sekadar jalan masuk. Warga duduk di sana, melihat orang lewat, dan mengobrol dengan tetangga. Tempat yang pas untuk bertanya: What's your name? Where are you from?",
+]
+sources = [
+  { name = "Brownstoner: Stoop Sittin'", url = "https://www.brownstoner.com/brooklyn-life/walkabout-stoop/" },
+  { name = "Wikipedia: Stoop (architecture)", url = "https://en.wikipedia.org/wiki/Stoop_(architecture)" },
+]
+[story.question]
+prompt = "Teman di Brooklyn berkata: “Let's sit on the stoop.” Kalian akan duduk di mana?"
+options = ["Di taman kota", "Di tangga depan rumah", "Di dalam kafe"]
+answer = "Di tangga depan rumah"
+hint = "Kata ini menyebut bagian luar rumah-rumah tua di Brooklyn."
+why = "Stoop adalah tangga di depan pintu rumah. Kata ini diwarisi dari bahasa Belanda."
+
+[place]
+district = "Brooklyn"
+[[place.sights]]
+id = "bridge"
+name = "Jembatan Brooklyn"
+text = "Dibuka pada 24 Mei 1883 dan menjadi penyeberangan tetap pertama di atas East River. Saat itu ini jembatan gantung terpanjang di dunia."
+sources = [{ name = "Wikipedia: Brooklyn Bridge", url = "https://en.wikipedia.org/wiki/Brooklyn_Bridge" }]
+[[place.sights]]
+id = "liberty"
+name = "Patung Liberty"
+text = "Patung tembaga ini hadiah dari rakyat Prancis, dirancang Frédéric Auguste Bartholdi dengan rangka buatan Gustave Eiffel. Diresmikan pada 28 Oktober 1886."
+sources = [{ name = "Arsip Nasional Amerika Serikat", url = "https://prologue.blogs.archives.gov/2024/10/14/body-of-iron-soul-of-fire-the-statue-of-liberty/" }]
+[[place.secrets]]
+id = "water-tower"
+name = "Menara air"
+text = "Tekanan air kota tidak cukup untuk lantai atas, jadi gedung yang lebih dari enam lantai diwajibkan punya tangki di atap. Pompa mengisinya, lalu air turun sendiri."
+sources = [{ name = "6sqft", url = "https://www.6sqft.com/nyc-water-towers-history-use-and-infrastructure/" }]
+[[place.secrets]]
+id = "bagel"
+name = "Bagel"
+text = "Roti berlubang ini dibawa imigran Yahudi dari Polandia pada akhir abad ke-19. Dulu penjual di sudut jalan menyusunnya pada tongkat kayu lewat lubangnya."
+sources = [{ name = "My Jewish Learning", url = "https://www.myjewishlearning.com/the-nosher/the-history-of-bagels-in-america/" }]
+[[place.objects]]
+id = "bread"
+text = "bread"
+meaning = "roti"
+words = ["bread"]
+[[place.objects]]
+id = "coffee"
+text = "coffee"
+meaning = "kopi"
+words = ["coffee"]
+[[place.objects]]
+id = "book"
+text = "book"
+meaning = "buku"
+words = ["book"]
+[[place.objects]]
+id = "key"
+text = "key"
+meaning = "kunci"
+words = ["key"]
+
 [[items]]
 id = "hello"
 text = "Hello"

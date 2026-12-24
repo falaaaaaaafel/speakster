@@ -10,6 +10,8 @@ const NEW_PER_LESSON: usize = 5;
 const CHOICES: usize = 3;
 /// Log name of a unit's dialog. It is repeated on the same schedule as sentences (E8).
 pub const DIALOG: &str = "dialog";
+/// Log name of a unit's culture story. It is told once and never scheduled.
+pub const STORY: &str = "story";
 
 /// One screen of a session. Choices are item ids; the page shows their text or meaning.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -37,6 +39,8 @@ pub enum Screen {
         item: String,
         exercise: String,
     },
+    /// Culture story with one question. HYPOTHESIS: it keeps people coming back.
+    Story { unit: String },
     /// Conversation with a goal (E6).
     Dialog { unit: String },
 }
@@ -49,6 +53,7 @@ impl Screen {
             Self::Listen { unit, item, .. }
             | Self::Recall { unit, item, .. }
             | Self::Exercise { unit, item, .. } => Some(key(unit, item)),
+            Self::Story { unit } => Some(key(unit, STORY)),
             Self::Dialog { unit } => Some(key(unit, DIALOG)),
         }
     }
@@ -97,7 +102,7 @@ impl Session {
         let asked = match self.current() {
             None | Some(Screen::Meet { .. } | Screen::Note { .. }) => false,
             Some(Screen::Listen { .. } | Screen::Recall { .. }) => self.purpose == Purpose::Review,
-            Some(Screen::Exercise { .. } | Screen::Dialog { .. }) => true,
+            Some(Screen::Exercise { .. } | Screen::Story { .. } | Screen::Dialog { .. }) => true,
         };
         asked && self.at < self.first_pass
     }
@@ -127,6 +132,27 @@ pub struct Lesson {
     pub part: usize,
     pub parts: usize,
     pub new_items: usize,
+    pub story: bool,
+    pub dialog: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StopKind {
+    Sentences,
+    Story,
+    Dialog,
+}
+
+/// One place on the journey map.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct Stop {
+    pub unit: String,
+    pub kind: StopKind,
+    pub done: usize,
+    pub total: usize,
+    /// Day on which this stop was finished.
+    pub finished: Option<f64>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -225,24 +251,54 @@ impl Course<'_> {
     /// The first unit part that still has something new, and its new items.
     fn next_lesson(&self, state: &State) -> Option<(Lesson, Vec<&Item>)> {
         for unit in self.units {
-            let is_new = |i: &&Item| !state.contains_key(&key(&unit.id, &i.id));
-            let parts = unit.items.len().div_ceil(NEW_PER_LESSON).max(1);
-            let size = unit.items.len().div_ceil(parts).max(1);
-            for (n, part) in unit.items.chunks(size).enumerate() {
-                let new: Vec<&Item> = part.iter().filter(is_new).collect();
-                let dialog_open = n + 1 == parts && !state.contains_key(&key(&unit.id, DIALOG));
-                if !new.is_empty() || dialog_open {
-                    let lesson = Lesson {
-                        unit: unit.id.clone(),
-                        part: n + 1,
-                        parts,
-                        new_items: new.len(),
-                    };
+            let missing = |name: &str| !state.contains_key(&key(&unit.id, name));
+            let parts = parts(unit);
+            for (n, part) in parts.iter().enumerate() {
+                let new: Vec<&Item> = part.iter().filter(|i| missing(&i.id)).collect();
+                let lesson = Lesson {
+                    unit: unit.id.clone(),
+                    part: n + 1,
+                    parts: parts.len(),
+                    new_items: new.len(),
+                    story: n == 0 && missing(STORY),
+                    dialog: n + 1 == parts.len() && missing(DIALOG),
+                };
+                if !new.is_empty() || lesson.story || lesson.dialog {
                     return Some((lesson, new));
                 }
             }
         }
         None
+    }
+
+    /// Every stop of the language in the order of the lessons.
+    pub fn journey(&self, state: &State) -> Vec<Stop> {
+        let stop = |unit: &Unit, kind: StopKind, names: &[&str]| {
+            let days: Vec<f64> = names
+                .iter()
+                .filter_map(|n| state.get(&key(&unit.id, n)).map(|p| p.first_day))
+                .collect();
+            Stop {
+                unit: unit.id.clone(),
+                kind,
+                done: days.len(),
+                total: names.len(),
+                finished: (days.len() == names.len())
+                    .then(|| days.into_iter().fold(f64::MIN, f64::max)),
+            }
+        };
+        let mut stops = Vec::new();
+        for unit in self.units {
+            for (n, part) in parts(unit).into_iter().enumerate() {
+                let names: Vec<&str> = part.iter().map(|i| i.id.as_str()).collect();
+                stops.push(stop(unit, StopKind::Sentences, &names));
+                if n == 0 {
+                    stops.push(stop(unit, StopKind::Story, &[STORY]));
+                }
+            }
+            stops.push(stop(unit, StopKind::Dialog, &[DIALOG]));
+        }
+        stops
     }
 
     /// Two new sentences at a time: meet, recognise by ear, then use all of them (E2).
@@ -274,7 +330,12 @@ impl Course<'_> {
                 });
             }
         }
-        if lesson.part == lesson.parts {
+        if lesson.story {
+            screens.push(Screen::Story {
+                unit: unit.id.clone(),
+            });
+        }
+        if lesson.dialog {
             screens.push(Screen::Dialog {
                 unit: unit.id.clone(),
             });
@@ -348,6 +409,13 @@ impl Course<'_> {
     }
 }
 
+/// A unit is spread over sittings of about the same size.
+fn parts(unit: &Unit) -> Vec<&[Item]> {
+    let parts = unit.items.len().div_ceil(NEW_PER_LESSON).max(1);
+    let size = unit.items.len().div_ceil(parts).max(1);
+    unit.items.chunks(size).collect()
+}
+
 /// FNV-1a. Only used to vary an order, so that a session can be repeated in a test.
 fn shuffle_key(seed: u64, a: &str, b: &str) -> u64 {
     let bytes = a.bytes().chain([0]).chain(b.bytes());
@@ -414,7 +482,7 @@ mod tests {
                 seed: 3,
             };
             let mut state = State::new();
-            let (mut lessons, mut dialogs) = (0, 0);
+            let (mut lessons, mut dialogs, mut stories) = (0, 0, 0);
             while let Some(mut session) = course.lesson(&state) {
                 lessons += 1;
                 let mut met = BTreeSet::new();
@@ -425,15 +493,53 @@ mod tests {
                             assert!(met.contains(item), "{name} asks {item} too early");
                         }
                         Screen::Dialog { .. } => dialogs += 1,
+                        Screen::Story { .. } => stories += 1,
                         Screen::Note { .. } | Screen::Recall { .. } => {}
                     }
                 }
                 assert!(met.len() <= NEW_PER_LESSON);
                 play(&mut session, &mut state, 1.0, |_| true);
             }
-            assert_eq!((lessons, dialogs), (2, 1));
-            assert_eq!(state.len(), units[0].items.len() + 1);
+            assert_eq!((lessons, dialogs, stories), (2, 1, 1));
+            assert_eq!(state.len(), units[0].items.len() + 2);
         }
+    }
+
+    #[test]
+    fn the_journey_follows_the_lessons_and_the_story_never_returns() {
+        let units = units("german");
+        let audible = all_audible(&units);
+        let course = Course {
+            units: &units,
+            audible: &audible,
+            seed: 3,
+        };
+        let kinds = |stops: &[Stop]| stops.iter().map(|s| s.kind).collect::<Vec<_>>();
+        let finished = |stops: &[Stop]| stops.iter().map(|s| s.finished).collect::<Vec<_>>();
+        let mut state = State::new();
+        let start = course.journey(&state);
+        use StopKind::{Dialog, Sentences, Story};
+        assert_eq!(kinds(&start), [Sentences, Story, Sentences, Dialog]);
+        assert_eq!(finished(&start), [None; 4]);
+        assert_eq!((start[0].done, start[0].total), (0, 4));
+
+        play(&mut course.lesson(&state).unwrap(), &mut state, 1.5, |_| {
+            true
+        });
+        let half = course.journey(&state);
+        assert_eq!(finished(&half), [Some(1.5), Some(1.5), None, None]);
+        play(&mut course.lesson(&state).unwrap(), &mut state, 2.5, |_| {
+            true
+        });
+        assert_eq!(course.journey(&state)[3].finished, Some(2.5));
+        assert!(course.lesson(&state).is_none());
+        let review = course.review(&state, 90.0, &scheduler());
+        assert!(
+            !review
+                .screens
+                .iter()
+                .any(|s| matches!(s, Screen::Story { .. }))
+        );
     }
 
     #[test]

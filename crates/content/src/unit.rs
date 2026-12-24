@@ -45,6 +45,8 @@ pub struct Unit {
     pub companion: String,
     pub items: Vec<Item>,
     pub note: Note,
+    pub story: Story,
+    pub place: Place,
     pub exercises: Vec<Exercise>,
     pub dialog: Dialog,
 }
@@ -57,6 +59,85 @@ pub struct Note {
     pub item: String,
     pub title: String,
     pub body: String,
+}
+
+/// A short true story about the place or its customs, followed by one question.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Story {
+    pub title: String,
+    /// Indonesian paragraphs.
+    pub text: Vec<String>,
+    /// A real photograph. Without one the page shows its own scene.
+    pub photo: Option<Photo>,
+    /// Pages that support what the text claims.
+    pub sources: Vec<Source>,
+    pub question: Question,
+}
+
+/// The part of the city that a unit opens.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Place {
+    pub district: String,
+    /// Famous buildings that can be seen from far away.
+    pub sights: Vec<Fact>,
+    /// Small things to discover.
+    pub secrets: Vec<Fact>,
+    /// Things in the rooms that say their own name when they are touched.
+    pub objects: Vec<Object>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Fact {
+    pub id: String,
+    pub name: String,
+    pub text: String,
+    /// Pages that support what the text claims.
+    pub sources: Vec<Source>,
+}
+
+/// HYPOTHESIS: meeting a few words in passing helps later units. They are never tested or counted.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Object {
+    pub id: String,
+    pub text: String,
+    pub reading: Option<String>,
+    pub meaning: String,
+    /// Dictionary forms that evals/check_sources.py looks up.
+    pub words: Vec<String>,
+}
+
+/// Everything a free licence asks to be named next to the picture.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Photo {
+    pub file: String,
+    pub alt: String,
+    pub author: String,
+    pub license: String,
+    pub license_url: String,
+    pub source: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Source {
+    pub name: String,
+    pub url: String,
+}
+
+/// Multiple choice in Indonesian.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Question {
+    pub prompt: String,
+    pub options: Vec<String>,
+    pub answer: String,
+    pub hint: String,
+    pub why: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

@@ -187,6 +187,7 @@ dependencies = [
  "fsrs",
  "getrandom",
  "serde",
+ "serde_json",
  "thiserror",
 ]
 

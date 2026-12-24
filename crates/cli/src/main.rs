@@ -116,6 +116,11 @@ fn voice_lines(unit: &Unit) -> Vec<serde_json::Value> {
         .iter()
         .map(|i| line(i.id.clone(), &i.variety, i.speaker, &i.text, i.mood))
         .collect();
+    for o in &unit.place.objects {
+        let variety = unit.items.first().map_or("", |i| i.variety.as_str());
+        let id = format!("object-{}", o.id);
+        lines.push(line(id, variety, Speaker::Persona, &o.text, None));
+    }
     for node in &unit.dialog.nodes {
         let id = format!("dialog-{}", node.id);
         for (n, r) in node.replies.iter().enumerate() {

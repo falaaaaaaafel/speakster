@@ -8,6 +8,8 @@ content.workspace = true
 fsrs.workspace = true
 serde.workspace = true
 thiserror.workspace = true
+[dev-dependencies]
+serde_json.workspace = true
 # fsrs pulls in rand, which needs an entropy source named for the browser.
 [target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
 getrandom = { version = "0.4", features = ["wasm_js"] }

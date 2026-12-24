@@ -4,10 +4,12 @@
     "module": "es2022",
     "moduleResolution": "bundler",
     "lib": ["esnext", "dom", "dom.iterable"],
+    "types": [],
     "strict": true,
     "noUncheckedIndexedAccess": true,
-    "outDir": "dist",
-    "rootDir": "src"
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true
   },
   "include": ["src"]
 }

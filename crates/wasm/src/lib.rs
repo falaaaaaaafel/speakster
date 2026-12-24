@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 
 use content::{Language, Match, Unit, compare};
 use learning::{
-    Attempt, Course, Event, EventLog, FsrsScheduler, Screen, Session, State, Strength, key,
+    Attempt, Course, Event, EventLog, FsrsScheduler, SHOP, Screen, Session, State, Strength, key,
 };
 use serde::{Deserialize, Serialize};
 use wasm_bindgen::prelude::*;
@@ -238,6 +238,34 @@ impl Learner {
                 .collect::<Vec<_>>()
         })?;
         serde_json::to_string(&known).map_err(js)
+    }
+
+    /// JSON list of `learning::Stop`, in teaching order.
+    pub fn journey(&self, language: &str) -> Result<String, JsError> {
+        let stops = self.with_course(language, 0.0, |c| c.journey(&self.state))?;
+        serde_json::to_string(&stops).map_err(js)
+    }
+
+    pub fn coins(&self) -> u32 {
+        self.log.coins()
+    }
+
+    /// JSON list of `[name, price]`.
+    pub fn shop(&self) -> Result<String, JsError> {
+        serde_json::to_string(&SHOP).map_err(js)
+    }
+
+    /// Everything bought or found, by name.
+    pub fn keepsakes(&self) -> Vec<String> {
+        self.log.keepsakes().iter().map(|k| k.id.clone()).collect()
+    }
+
+    pub fn buy(&mut self, id: &str, now: f64) -> Result<(), JsError> {
+        self.log.buy(id, now).map_err(js)
+    }
+
+    pub fn find(&mut self, id: &str, now: f64) {
+        self.log.find(id, now);
     }
 
     pub fn export_log(&self) -> Result<String, JsError> {

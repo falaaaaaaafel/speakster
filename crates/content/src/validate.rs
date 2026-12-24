@@ -1,6 +1,8 @@
 use std::collections::BTreeSet;
 
-use crate::{Dialog, Exercise, Kind, Match, Mood, Unit, compare};
+use crate::{
+    Dialog, Exercise, Kind, LanguagePack, Match, Mood, Place, Source, Story, Unit, compare,
+};
 
 /// Returns every problem found, so an author can fix them in one pass.
 pub fn validate(unit: &Unit) -> Vec<String> {
@@ -56,9 +58,67 @@ pub fn validate(unit: &Unit) -> Vec<String> {
             }
         }
     }
+    check_story(&unit.story, &mut problems);
+    check_place(&unit.place, &pack, &mut problems);
     check_dialog(&unit.dialog, &mut problems);
     check_moods(unit, &mut problems);
     problems
+}
+
+fn web(url: &str) -> bool {
+    url.starts_with("https://")
+}
+
+fn sourced(sources: &[Source]) -> bool {
+    !sources.is_empty() && sources.iter().all(|s| web(&s.url))
+}
+
+fn check_place(place: &Place, pack: &LanguagePack, problems: &mut Vec<String>) {
+    let facts = || place.sights.iter().chain(&place.secrets);
+    unique("place", facts().map(|f| f.id.as_str()), problems);
+    unique(
+        "object",
+        place.objects.iter().map(|o| o.id.as_str()),
+        problems,
+    );
+    if place.sights.is_empty() || place.secrets.is_empty() || place.objects.is_empty() {
+        problems.push("the place needs sights, secrets and objects".into());
+    }
+    for fact in facts().filter(|f| !sourced(&f.sources)) {
+        problems.push(format!("{} needs sources with a web address", fact.id));
+    }
+    for o in &place.objects {
+        let readable = o.reading.is_some() || !pack.needs_reading;
+        if o.words.is_empty() || !readable || !o.text.chars().any(pack.in_script) {
+            problems.push(format!(
+                "object {} needs dictionary words, a reading and the right script",
+                o.id
+            ));
+        }
+    }
+}
+
+fn check_story(story: &Story, problems: &mut Vec<String>) {
+    if story.text.is_empty() {
+        problems.push("the story has no text".into());
+    }
+    if !sourced(&story.sources) {
+        problems.push("the story needs sources with a web address".into());
+    }
+    if let Some(p) = &story.photo {
+        let named = [&p.file, &p.alt, &p.author, &p.license];
+        if named.iter().any(|s| s.trim().is_empty()) || !web(&p.source) || !web(&p.license_url) {
+            problems.push("the story photo needs a description and full credit".into());
+        }
+    }
+    let q = &story.question;
+    let right = q.options.iter().filter(|o| **o == q.answer).count();
+    if q.options.len() < 3 || right != 1 {
+        problems.push("the story question needs three options and one right answer".into());
+    }
+    if q.hint.to_lowercase().contains(&q.answer.to_lowercase()) {
+        problems.push("the story hint gives the answer away".into());
+    }
 }
 
 fn check_moods(unit: &Unit, problems: &mut Vec<String>) {
@@ -204,6 +264,33 @@ mod tests {
         assert_eq!(validate(&unit).len(), 1);
         unit.level = Level::B1;
         assert!(validate(&unit).is_empty());
+    }
+
+    #[test]
+    fn a_story_needs_sources_credit_and_one_right_answer() {
+        let mut unit = unit();
+        unit.story.sources.clear();
+        unit.story.question.answer = "none of these".into();
+        unit.story.photo = Some(crate::Photo {
+            file: "x.webp".into(),
+            alt: "A harbour".into(),
+            author: String::new(),
+            license: "CC BY 4.0".into(),
+            license_url: "https://creativecommons.org/licenses/by/4.0/".into(),
+            source: "https://example.org/".into(),
+        });
+        assert_eq!(validate(&unit).len(), 3);
+    }
+
+    #[test]
+    fn a_place_needs_sources_and_words() {
+        let mut unit = unit();
+        unit.place.secrets[0].sources[0].url = "book".into();
+        unit.place.objects[1].words.clear();
+        unit.place.objects[2].id = unit.place.objects[3].id.clone();
+        assert_eq!(validate(&unit).len(), 3);
+        unit.place.sights.clear();
+        assert_eq!(validate(&unit).len(), 4);
     }
 
     #[test]

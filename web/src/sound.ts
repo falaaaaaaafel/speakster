@@ -24,12 +24,13 @@ function findVoice(pack: Pack, variety: string): SpeechSynthesisVoice | undefine
 
 export interface Clip {
   course: Course;
-  /** Item id, or `dialog-<turn>` and `dialog-<turn>-<reply>`. */
+  /** Item id, `object-<thing>`, or `dialog-<turn>` and `dialog-<turn>-<reply>`. */
   line: string;
   text: string;
   variety?: string;
 }
 
+export const source = (name: string) => `audio/${name}.mp3`;
 const path = (clip: Clip) => `${clip.course.unit.id}/${clip.line}`;
 
 export function canPlay(clip: Clip): boolean {
@@ -40,12 +41,14 @@ export function canPlay(clip: Clip): boolean {
 export function play(clip: Clip, natural = sound.natural): Promise<void> {
   stop();
   return new Promise((resolve) => {
+    document.body.dataset.sound = "on";
     const done = () => {
       stop = () => {};
+      delete document.body.dataset.sound;
       resolve();
     };
     if (files.has(path(clip))) {
-      player.src = `audio/${path(clip)}${natural ? "-asli" : ""}.mp3`;
+      player.src = source(`${path(clip)}${natural ? "-asli" : ""}`);
       player.onended = player.onerror = done;
       stop = () => {
         player.pause();
@@ -80,7 +83,7 @@ export function autoplay(clip: Clip): Promise<void> {
 
 export function soundButton(clip: Clip, label = "Dengar", kind = "sound", natural?: boolean): HTMLButtonElement | null {
   if (!canPlay(clip)) return null;
-  const b = h("button", { type: "button", class: kind }, icon("sound"), h("span", {}, label));
+  const b = h("button", { type: "button", class: kind }, icon(natural ? "fast" : "sound"), h("span", {}, label));
   b.addEventListener("click", async () => {
     b.classList.add("on");
     await play(clip, natural);

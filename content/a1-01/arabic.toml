@@ -12,6 +12,71 @@ item = "shu-ismak"
 title = "Fusha dan Levant"
 body = "Fusha dipakai di buku, berita, dan situasi resmi. Orang di Suriah, Lebanon, Yordania, dan Palestina mengobrol dengan dialek Levant. Contoh: “siapa namamu” dalam Fusha مَا اسْمُكَ؟, dalam Levant شُو اسْمَك؟. Pertanyaan yang dilatih di sini ditujukan kepada laki-laki. Kepada perempuan, akhirannya berubah: اسْمُكِ dan أَنْتِ (Fusha), اسْمِك dan إِنْتِي (Levant)."
 
+[story]
+title = "Kopi untuk tamu"
+text = [
+  "Di banyak negeri Arab, tamu disambut dengan kopi. UNESCO mencatat tradisi ini sebagai simbol kemurahan hati: pada 2015 atas nama Uni Emirat Arab, Arab Saudi, Oman, dan Qatar, lalu pada 2024 bersama Yordania.",
+  "Ada tata caranya. Tamu terpenting atau tertua dilayani lebih dulu. Kopi dituang dengan tangan kanan, hanya seperempat cangkir, dan boleh ditambah lagi.",
+  "Jadi kalau seseorang menyapamu مَرْحَبًا lalu menyodorkan cangkir kecil yang isinya sedikit, itu bukan pelit. Itu cara menghormati tamu.",
+]
+sources = [
+  { name = "UNESCO: Arabic coffee, a symbol of generosity", url = "https://ich.unesco.org/en/RL/arabic-coffee-a-symbol-of-generosity-02111" },
+  { name = "UNESCO: keputusan 10.COM 10.b.32", url = "https://ich.unesco.org/en/decisions/10.COM/10.b.32" },
+]
+[story.question]
+prompt = "Kopi sudah siap. Siapa yang dilayani lebih dulu?"
+options = ["Tamu terpenting atau tertua", "Tuan rumah", "Orang yang duduk paling dekat"]
+answer = "Tamu terpenting atau tertua"
+hint = "Kopi ini dibuat untuk menghormati seseorang."
+why = "Urutan menuang menunjukkan rasa hormat, sama seperti di banyak rumah di Indonesia saat tamu yang dituakan dilayani dulu."
+
+[place]
+district = "Pusat kota dan tepi laut Beirut"
+[[place.sights]]
+id = "raouche"
+name = "Batu Raouché"
+text = "Dua batu raksasa ini berdiri di laut di ujung barat Beirut. Orang juga menyebutnya Batu Merpati."
+sources = [{ name = "AFAR: Pigeon Rocks", url = "https://www.afar.com/places/pigeon-rocks-raouche" }]
+[[place.sights]]
+id = "nejmeh"
+name = "Menara jam Nejmeh"
+text = "Menara jam ini berdiri di tengah lapangan sejak 1930-an. Enam jalan utama bertemu di sini, jadi dari atas bentuknya seperti bintang. Itulah arti kata nejmeh."
+sources = [{ name = "Wikipedia: Nejmeh Square", url = "https://en.wikipedia.org/wiki/Nejmeh_Square" }]
+[[place.secrets]]
+id = "cedar"
+name = "Pohon aras"
+text = "Pohon aras hijau ada di tengah bendera Lebanon sejak 7 Desember 1943."
+sources = [{ name = "Wikipedia: Flag of Lebanon", url = "https://en.wikipedia.org/wiki/Flag_of_Lebanon" }]
+[[place.secrets]]
+id = "alphabet"
+name = "Huruf Fenisia"
+text = "Orang Fenisia di pantai ini menulis dengan 22 huruf mati. Orang Yunani meminjamnya dan menambahkan huruf hidup. Dari sana lahir huruf Latin yang sedang kamu baca."
+sources = [{ name = "World History Encyclopedia", url = "https://www.worldhistory.org/article/17/the-phoenician-alphabet--language/" }]
+[[place.objects]]
+id = "khubz"
+text = "خُبْز"
+reading = "khubz"
+meaning = "roti"
+words = ["خبز"]
+[[place.objects]]
+id = "qahwa"
+text = "قَهْوَة"
+reading = "qahwa"
+meaning = "kopi"
+words = ["قهوة"]
+[[place.objects]]
+id = "kitab"
+text = "كِتَاب"
+reading = "kitāb"
+meaning = "buku"
+words = ["كتاب"]
+[[place.objects]]
+id = "miftah"
+text = "مِفْتَاح"
+reading = "miftāḥ"
+meaning = "kunci"
+words = ["مفتاح"]
+
 [[items]]
 id = "salam"
 text = "السَّلَامُ عَلَيْكُمْ"

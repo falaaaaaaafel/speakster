@@ -1,4 +1,5 @@
 import { hide_harakat } from "./pkg/core.js";
+import { ICONS } from "./icons.js";
 import type { Line, Pack } from "./types.js";
 
 type Child = Node | string | null;
@@ -25,25 +26,36 @@ export function byId(id: string): HTMLElement {
   return el;
 }
 
-export function button(label: Child, click: () => void, kind = ""): HTMLButtonElement {
+export function button(label: string | Node, click: () => void, kind = ""): HTMLButtonElement {
   return h("button", { type: "button", class: kind, click }, label);
 }
 
-const SHAPES = {
-  sound: "M4 9v6h4l5 4V5L8 9H4zm12.5 3a4 4 0 0 0-2-3.5v7a4 4 0 0 0 2-3.5zm-2-7.7v2.1a6 6 0 0 1 0 11.2v2.1a8 8 0 0 0 0-15.4z",
-  close: "M6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z",
-};
-export function icon(name: keyof typeof SHAPES): SVGSVGElement {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
+const SVG = "http://www.w3.org/2000/svg";
+/** Drawings are decoration; the text next to them says the same. */
+export function drawing(box: string, kind: string, ...paths: { d: string; [name: string]: string }[]): SVGSVGElement {
+  const svg = document.createElementNS(SVG, "svg");
+  svg.setAttribute("viewBox", box);
   svg.setAttribute("aria-hidden", "true");
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", SHAPES[name]);
-  svg.append(path);
+  svg.setAttribute("class", kind);
+  for (const attrs of paths) {
+    const path = document.createElementNS(SVG, "path");
+    for (const [name, value] of Object.entries(attrs)) path.setAttribute(name, value);
+    svg.append(path);
+  }
   return svg;
 }
 
-export const display = { harakat: true, reading: true };
+export function icon(name: keyof typeof ICONS): SVGSVGElement {
+  const [soft, line] = ICONS[name];
+  return drawing("0 0 256 256", "icon", { d: soft, class: "soft" }, { d: line });
+}
+
+/** Text with an icon in front of it. */
+export function labelled(name: keyof typeof ICONS, text: string | Node): HTMLElement {
+  return h("span", { class: "labelled" }, icon(name), h("span", {}, text));
+}
+
+export const display = { harakat: true, reading: true, motion: true };
 
 const shown = (text: string) => (display.harakat ? text : hide_harakat(text));
 

@@ -12,6 +12,70 @@ item = "ni-hao"
 title = "Dua nada ketiga berurutan"
 body = "你 (nǐ) dan 好 (hǎo) sama-sama bernada tiga. Bila dua nada tiga bertemu, yang pertama diucapkan seperti nada dua: ní hǎo. Tulisan pinyin-nya tetap nǐ hǎo."
 
+[story]
+title = "Marga disebut lebih dulu"
+text = [
+  "Dalam nama Tionghoa, marga berada di depan. Pada 林悦 (Lín Yuè), 林 (Lín) adalah marga dan 悦 (Yuè) nama dirinya.",
+  "Menurut catatan Kementerian Keamanan Publik Tiongkok tentang tahun 2020, lima marga terbanyak adalah 王 (Wáng), 李 (Lǐ), 张 (Zhāng), 刘 (Liú), dan 陈 (Chén). Sekitar tiga dari sepuluh orang memakai salah satunya.",
+]
+sources = [
+  { name = "Shanghai Daily: marga terbanyak 2020", url = "https://www.shine.cn/news/nation/2102094560" },
+  { name = "Wikipedia: Chinese name", url = "https://en.wikipedia.org/wiki/Chinese_name" },
+]
+[story.question]
+prompt = "Kamu berkenalan dengan 王明 (Wáng Míng). Mana marganya?"
+options = ["明 (Míng)", "王 (Wáng)", "Keduanya marga"]
+answer = "王 (Wáng)"
+hint = "Lihat posisinya di dalam nama."
+why = "Marga ada di depan. 王 (Wáng) termasuk marga yang paling banyak dipakai di Tiongkok."
+
+[place]
+district = "Kawasan Gulou, Beijing"
+[[place.sights]]
+id = "tiantan"
+name = "Kuil Langit"
+text = "Balai bundar ini dibangun pada 1420 dari kayu, tanpa paku. Yang berdiri sekarang adalah bangunan ulang setelah kebakaran pada 1889."
+sources = [{ name = "Kota Beijing", url = "https://english.beijing.gov.cn/specials/parktours/guidevisitors/templeofheaven/mustsee/202301/t20230112_2897330.html" }, { name = "Lonely Planet", url = "https://www.lonelyplanet.com/points-of-interest/hall-of-prayer-for-good-harvests/1328761" }]
+[[place.sights]]
+id = "gulou"
+name = "Menara Genderang"
+text = "Selama berabad-abad genderang di menara ini memberi tahu waktu kepada seluruh kota. Tugas itu berakhir pada 1924."
+sources = [{ name = "Wikipedia: Drum Tower and Bell Tower", url = "https://en.wikipedia.org/wiki/Drum_Tower_and_Bell_Tower_of_Beijing" }]
+[[place.secrets]]
+id = "tuerye"
+name = "Tu'er Ye"
+text = "Boneka tanah liat berkepala kelinci ini dibuat untuk Festival Pertengahan Musim Gugur. Konon kelinci bulan turun untuk menyembuhkan wabah di Beijing."
+sources = [{ name = "People's Daily Online", url = "https://en.people.cn/n3/2024/0913/c90000-20219040-4.html" }]
+[[place.secrets]]
+id = "mendun"
+name = "Batu pintu"
+text = "Batu berbentuk genderang di depan rumah lama ini menyangga kusen pintu. Ukirannya juga menunjukkan kedudukan pemilik rumah."
+sources = [{ name = "China Daily", url = "https://www.chinadaily.com.cn/life/2009-08/21/content_11691507.htm" }]
+[[place.objects]]
+id = "cha"
+text = "茶"
+reading = "chá"
+meaning = "teh"
+words = ["茶"]
+[[place.objects]]
+id = "pingguo"
+text = "苹果"
+reading = "píngguǒ"
+meaning = "apel"
+words = ["苹果"]
+[[place.objects]]
+id = "shu"
+text = "书"
+reading = "shū"
+meaning = "buku"
+words = ["书"]
+[[place.objects]]
+id = "yaoshi"
+text = "钥匙"
+reading = "yàoshi"
+meaning = "kunci"
+words = ["钥匙"]
+
 [[items]]
 id = "ni-hao"
 text = "你好"
