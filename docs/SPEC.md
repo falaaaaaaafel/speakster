@@ -1,10 +1,12 @@
 # Spesifikasi Speakster (nama kerja)
 
-Versi 2, 23 Desember 2026. Menggantikan prompt awal. Keputusan pemilik ditandai **[P]**; pilihan pelaksana ditandai **[K]** dan boleh diubah; dugaan yang belum terbukti ditandai `HIPOTESIS`.
+Versi 3, 24 Desember 2026. Versi ini menjadikan aplikasi sebuah permainan dan menaikkan tujuan ke B2. Keputusan pemilik ditandai **[P]**; pilihan pelaksana ditandai **[K]** dan boleh diubah; dugaan yang belum terbukti ditandai `HIPOTESIS`.
 
 ## 1. Misi dan prioritas
 
-Aplikasi web yang membawa penutur Indonesia dewasa dari nol sampai perkiraan B1 dalam lima bahasa, dengan tutor AI yang konsisten, enak diajak bicara, dan cerdas.
+Permainan web yang membawa penutur Indonesia dewasa dari nol sampai perkiraan B2 dalam lima bahasa, siap menghadapi ujian resmi, dengan tutor AI yang konsisten, enak diajak bicara, dan cerdas.
+
+Permainannya hanya kendaraan. Setiap misi melatih satu kemampuan bahasa, dan pilihan "Langsung belajar" selalu ada [P].
 
 Bila bertabrakan, urutannya: **keselamatan dan kejujuran → mutu → laba → kecepatan rilis**.
 
@@ -19,7 +21,10 @@ Bila bertabrakan, urutannya: **keselamatan dan kejujuran → mutu → laba → k
 | Arab | Fusha + satu dialek pilihan. Urutan pembuatan: Levant, Mesir, Teluk [P] |
 | Platform | Web dulu [P]; Android dan desktop menyusul |
 | Gratis | Semua A1 dan dialog bercabang [P] |
-| Pro | Rp149.000 per bulan: A2–B1 dan tutor AI langsung [P] |
+| Bentuk | Permainan: bola dunia, lima kota pop-up 3D, tokoh lukisan 2D, misi, koin, dan koleksi [P] |
+| Cerita | Pelancong yang makin mandiri: menyapa (A1), kos dan belanja (A2), kerja dan teman (B1), ujian dan wawancara (B2) [P] |
+| Ujian yang dituju | IELTS, Goethe-Zertifikat, DELF, HSK, dan TOAFL [P]; tidak berafiliasi dengan penyelenggaranya |
+| Pro | Rp149.000 per bulan: A2–B2 dan tutor AI langsung [P] |
 | Suara pelajaran | Dua tokoh sintetis tetap per bahasa, dibuat dengan VoxCPM2 bila lulus uji [P] |
 | Ekspresi dan tempo | Mengikuti konteks dan level, lihat bagian 8 [P] |
 | Suara tutor langsung | Teks, dibacakan suara perangkat bila tersedia; ekspresi lewat pilihan kata [P] |
@@ -32,7 +37,8 @@ Bila bertabrakan, urutannya: **keselamatan dan kejujuran → mutu → laba → k
 
 - "Dijamin mahir", "pasti fasih", "seperti penutur asli", atau yang setara.
 - "Diperiksa penutur asli" atau "suara penutur asli". Suara dan isi harus diberi keterangan **dibuat AI**.
-- "Menggantikan kursus" sebelum ada data sendiri.
+- "Menggantikan kursus", "tidak perlu kursus", atau "pasti lulus ujian" sebelum ada data sendiri.
+- Nama ujian resmi dipakai hanya untuk menyebut ujian yang dituju. Soalnya dibuat sendiri; soal resmi ditautkan, tidak disalin.
 - Hasil tes sebagai sertifikat. Tulis "perkiraan CEFR".
 
 Jaminan produk adalah proses: peta kemampuan yang jelas, naik tingkat lewat tes, perkiraan jam sebagai rentang, dan pengembalian dana 14 hari.
@@ -68,12 +74,15 @@ Status **A** = hanya abstrak atau ringkasan yang dibaca. Status **B** = dibaca l
 - **Sesi A1 sekarang:** satu bagian unit (paling banyak lima ungkapan baru) atau semua ulangan yang jatuh tempo, bukan pilihan menit. Setiap ungkapan dikenalkan, dikenali lewat suara, lalu dipakai. Yang salah muncul sekali lagi di akhir tanpa dihitung dua kali. Pilihan 10, 25, dan 45 menit dipasang setelah isinya cukup untuk mengisinya.
 - **Sesi 10 menit:** ulangan singkat + satu bacaan atau simakan yang diikuti satu tugas. Ini menjaga E3. Tampilkan sebagai penjaga kebiasaan, bukan jalur cepat.
 - **Tingkat kesulitan teks:** dari A2, sekitar 95–98% kata sudah dikenal. Di A1 aturan ini tidak mungkin berlaku; pakai dialog sangat pendek, maksimal lima butir baru, dengan gambar atau terjemahan (`HIPOTESIS`).
+- **Kisah budaya:** satu bacaan pendek bersumber di setiap unit, diikuti satu pertanyaan (E3).
+- **Kata benda di ruangan:** mengetuk benda memperdengarkan namanya. Ini hanya paparan: tidak ditanyakan, tidak dihitung, tidak memberi koin (`HIPOTESIS`).
 - **Tujuan pengguna:** mengubah contoh, kosakata tambahan, dan skenario, bukan urutan inti. Ditanyakan setelah ada isi yang bisa berubah karenanya.
 - **Perkiraan waktu:** tampilkan rentang jam dan lama kalendernya pada kecepatan pengguna. Angka FSI adalah jam kelas untuk penutur Inggris, bukan ramalan bagi penutur Indonesia.
 
 ### Tes
 
 - Soal baru, tanpa bantuan, dan sebagian diulang setelah 30 hari.
+- **Gedung ujian** di setiap kota memuat simulasi berbatas waktu di akhir A1, A2, B1, dan B2, dengan empat keterampilan dan susunan yang mengikuti ujian aslinya. Hasilnya menunjukkan bagian yang lemah dan misi yang memperbaikinya. Gedung ini baru dibuka setelah semua unit tingkat itu jadi [P].
 - Bagian baca, simak, dan bentuk dinilai otomatis. Bicara dan menulis mendapat umpan balik, tetapi **tidak menentukan kelulusan** karena penilai AI belum divalidasi.
 - Kecurangan tidak bisa dicegah di perangkat pengguna. Karena itu hasil tes tidak dihubungkan dengan uang.
 
@@ -157,7 +166,8 @@ crates/
   wasm/       jembatan inti ke web
   server/     hanya untuk Pro: akun, pembayaran, tutor
   cli/        validasi dan simulasi
-web/          antarmuka TypeScript
+web/          antarmuka TypeScript; peta 3D memakai three.js dan dimuat hanya bila WebGL ada
+art/          daftar lukisan, pelukis, pemotong gambar, dan musik
 content/  prompts/  evals/  docs/
 ```
 
@@ -166,17 +176,43 @@ content/  prompts/  evals/  docs/
 - **Kunci API** hanya ada di server.
 - **Mutu kode:** `clippy` tanpa peringatan, galat bertipe, tanpa `unwrap()` di jalur produksi, tes sebelum logika di `learning` dan pembayaran.
 
-## 10. Desain
+## 10. Desain dan permainan
 
-Ruang baca yang tenang, bukan mesin permainan.
+Buku pop-up bergaya lukisan Renaisans [P].
+
+### Dunia
+
+- **Bola dunia → kota → tempat.** Bola dunia bergaya peta tua memuat Lyon, New York, Berlin, Beirut, dan Beijing. Setiap kota adalah halaman buku yang bangunannya berdiri saat dibuka, dengan cahaya jam kota itu; malam tiba mengikuti jam pengguna.
+- **Satu kawasan utuh per kota** untuk versi pertama: empat tempat misi, gedung ujian, toko suvenir, dua bangunan terkenal, dua rahasia, warga, hewan, kendaraan, dan cuaca. Kawasan lain dibuka bersama unit berikutnya.
+- **Bergerak:** ketuk tempat, pelancong berjalan ke sana. Peta bisa digeser, diputar, dan diperbesar, dan setiap gerakan jari punya tombol penggantinya.
+- **Tanpa WebGL** kota tampil sebagai lukisan dengan daftar tempat. Semua hal tetap bisa dilakukan.
+
+### Tokoh
+
+- Lukisan dua dimensi. Pakaian sehari-hari modern dengan motif tradisional; pakaian adat lengkap hanya saat perayaan [P].
+- Pengguna menyusun pelancongnya sendiri: tubuh, warna kulit, rambut atau hijab atau peci, dan pakaian. Namanya tampil di paspor dan sapaan. Kalimat latihan tetap memakai Budi, Dewi, dan Arif supaya sama dengan suaranya.
+
+### Misi dan hadiah
+
+- Bagian unit menjadi misi: ungkapan bagian pertama di tempat A, kisah budaya di B, ungkapan bagian kedua di C, dialog di sekolah. Ulangan datang sebagai surat. Urutan dan jadwal belajar ditentukan inti belajar, bukan permainan.
+- Latihan menjadi permainan kecil di tempatnya: menyusun kata seperti menata dagangan, menyimak dengan mencari siapa yang mengatakannya, mengetik di kartu pos.
+- **Koin** hanya dari jawaban benar tanpa bantuan, satu per jawaban. Koin tidak dijual dan hanya bisa ditukar suvenir atau pakaian (`HIPOTESIS`: koleksi kecil membuat orang kembali tanpa terburu-buru).
+- Tanpa nyawa, hitungan hari hangus, papan peringkat, hukuman, atau pengingat bernada menyalahkan.
+
+### Aturan tampilan
 
 - Satu tujuan dan satu tindakan utama per layar; mode terang dan gelap.
 - Tata letak kanan ke kiri dan campuran Arab–Indonesia. Arab dan hanzi lebih besar dari Latin. Harakat dan pinyin bisa dimatikan.
 - Teks isi minimal 16 px dan bisa diperbesar 200%. Memenuhi WCAG 2.2 AA. Benar atau salah tidak ditandai warna saja.
-- Umpan balik soal lokal di bawah 100 ms.
-- Tanpa nyawa, hitungan hari hangus, papan peringkat, atau pengingat bernada menyalahkan.
+- Semua gerakan bisa dimatikan dan mengikuti setelan perangkat. Umpan balik soal lokal di bawah 100 ms.
+- Musik dan suara kota hanya di peta, tidak pernah saat belajar, dan bisa dimatikan.
 
-Layar A1: pilih bahasa, Hari Ini, sesi, dialog, kemajuan, pengaturan. Menyusul di Fase 3: tujuan, bacaan, dan prapesan Pro.
+### Gambar, musik, dan fakta
+
+- Lukisan dibuat dengan FLUX.2 [klein] 4B (Apache-2.0) di komputer sendiri dan diberi keterangan dibuat AI. Tidak menggambarkan orang nyata.
+- Bangunan terkenal, makanan, dan tradisi memakai foto asli berlisensi bebas bila ada, lengkap dengan kreditnya. Sampai foto itu ada, lukisannya disebut lukisan.
+- Musik digubah dan dibunyikan dengan `art/music.py`, tanpa rekaman orang lain.
+- Setiap fakta budaya punya sumber yang bisa dibuka dari layarnya.
 
 ## 11. Uang
 
@@ -216,12 +252,12 @@ Pengguna gratis tidak punya akun, jadi pengukuran anonim memerlukan izin. Beta a
 |---|---|---|
 | 0 | Uji risiko | Lihat `PHASE-0.md` |
 | 1 | Inti belajar dan validator isi | Simulasi 180 hari terkendali; log yang diputar ulang menghasilkan keadaan sama |
-| 2 | Satu unit A1 per bahasa di web | Kelima unit lolos bagian 6; aksesibilitas lolos; pemilik mencoba semuanya |
-| 3 | A1 lengkap, Arab dengan Levant, dan prapesan | **10 pembayar dari 300 pencoba dalam 60 hari** |
-| 4 | A2–B1, akun, pembayaran, tutor Pro | Uji tutor, keselamatan, pembelian, dan hapus akun lolos |
+| 2 | Satu unit A1 per bahasa di web, dalam bentuk permainan | Kelima unit lolos bagian 6; aksesibilitas lolos; pemilik mencoba semuanya |
+| 3 | A1 lengkap sampai siap ujian, Arab dengan Levant, gedung ujian A1, dan prapesan | **10 pembayar dari 300 pencoba dalam 60 hari** |
+| 4 | A2–B2 yang dirilis per tingkat, akun, pembayaran, tutor Pro | Uji tutor, keselamatan, pembelian, dan hapus akun lolos |
 | 5 | Pro dibuka | Margin nyata positif selama satu bulan |
-| 6 | Dialek Mesir, lalu Teluk; Android; B2 | Diputuskan per bagian dari data |
+| 6 | Dialek Mesir, lalu Teluk; Android | Diputuskan per bagian dari data |
 
-"Pencoba" adalah orang yang menyelesaikan unit pertama. Bila gerbang Fase 3 gagal, ubah harga atau isi dan uji sekali lagi sebelum membangun A2–B1. Dialek yang gagal gerbang ditunda tanpa menahan bahasa lain.
+"Pencoba" adalah orang yang menyelesaikan unit pertama. Bila gerbang Fase 3 gagal, ubah harga atau isi dan uji sekali lagi sebelum membangun A2–B2. Dialek yang gagal gerbang ditunda tanpa menahan bahasa lain.
 
 Unit berikutnya tidak ditulis sebelum unit yang sama lolos di kelima bahasa.

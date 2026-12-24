@@ -14,7 +14,8 @@ from PIL import Image
 from scipy import ndimage
 
 PAPER = np.array([248, 238, 218], float)
-SKINS = {0: (227, 177, 132), 1: (181, 122, 76), 2: (122, 74, 44)}
+#: Paintings with a shadow on the background, which the colour would take for a part of the figure.
+SHADOWED: set[str] = set()
 #: Longest side in the app.
 SIZES = {"thing": 360, "person": 560, "world": 420, "tree": 460, "lamp": 420, "mailbox": 360, "animal": 300, "ride": 460, "walk": 640}
 
@@ -27,14 +28,38 @@ def matte(session: onnxruntime.InferenceSession, picture: Image.Image) -> np.nda
     if y.min() < -0.01 or y.max() > 1.01:
         y = 1 / (1 + np.exp(-y))
     mask = Image.fromarray((y * 255).astype(np.uint8)).resize(picture.size, Image.Resampling.BICUBIC)
-    alpha = np.clip((np.asarray(mask, float) / 255 - 0.15) / 0.7, 0, 1)
-    # Crumbs that belong to nothing.
+    return without_crumbs(np.clip((np.asarray(mask, float) / 255 - 0.15) / 0.7, 0, 1))
+
+
+def lab(picture: Image.Image) -> np.ndarray:
+    c = np.asarray(picture, float) / 255
+    c = np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92)
+    c = c @ np.array([[0.4124, 0.2126, 0.0193], [0.3576, 0.7152, 0.1192], [0.1805, 0.0722, 0.9505]]) / [0.9505, 1, 1.089]
+    f = np.where(c > 0.008856, np.cbrt(c), 7.787 * c + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+
+
+def key(picture: Image.Image, low: float = 5, high: float = 16) -> np.ndarray:
+    """Everything that is not joined to the plain background by its colour. White stone leaks here."""
+    colour, frame = lab(picture), 5
+    edge = np.concatenate([colour[:frame].reshape(-1, 3), colour[-frame:].reshape(-1, 3), colour[:, :frame].reshape(-1, 3), colour[:, -frame:].reshape(-1, 3)])
+    far = np.sqrt((((colour - np.median(edge, 0)) * [0.8, 1, 1]) ** 2).sum(-1))
+    far = ndimage.gaussian_filter(far, 0.6)
+    parts, _ = ndimage.label(far < high)
+    outside = np.unique(np.concatenate([parts[0], parts[-1], parts[:, 0], parts[:, -1]]))
+    ground = np.isin(parts, outside[outside > 0])
+    alpha = np.where(ndimage.binary_dilation(ground), np.clip((far - low) / (high - low), 0, 1), 1.0)
+    alpha[:frame] = alpha[-frame:] = alpha[:, :frame] = alpha[:, -frame:] = 0
+    return without_crumbs(alpha)
+
+
+def without_crumbs(alpha: np.ndarray) -> np.ndarray:
     parts, count = ndimage.label(alpha > 0.5)
-    if count > 1:
-        sizes = ndimage.sum_labels(np.ones_like(parts), parts, range(1, count + 1))
-        keep = np.isin(parts, [i + 1 for i, s in enumerate(sizes) if s > 0.03 * sizes.max()])
-        alpha *= ndimage.binary_dilation(keep, iterations=3)
-    return alpha
+    if count < 2:
+        return alpha
+    sizes = ndimage.sum_labels(np.ones_like(parts), parts, range(1, count + 1))
+    keep = np.isin(parts, [i + 1 for i, s in enumerate(sizes) if s > 0.02 * sizes.max()])
+    return alpha * ndimage.binary_dilation(keep, iterations=3)
 
 
 def clean(picture: Image.Image, alpha: np.ndarray) -> np.ndarray:
@@ -79,7 +104,10 @@ def main() -> None:
         if name.endswith("-back") or "-room-" in name or name.startswith("ground-"):
             picture.save(goal, quality=82, method=6)
             continue
+        # The model knows what belongs together, the colour finds thin and flat parts.
         alpha = matte(session, picture)
+        if name not in SHADOWED:
+            alpha = np.maximum(alpha, key(picture))
         rgb, full = on_paper(clean(picture, alpha), alpha)
         kind = name.split("-")[0] if name.startswith("world") else name.split("-")[1]
         save(rgb, full, goal, SIZES.get(kind, 720))

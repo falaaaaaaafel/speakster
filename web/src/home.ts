@@ -95,6 +95,8 @@ export function homeView(app: App, course: Course, plan: Today, missions: Missio
     rest: { title: "Cukup untuk hari ini", text: lesson ? wait : `${wait} Unit berikutnya sedang dibuat.`, to: next as PinId | null, go: `Lanjut ke ${place?.name ?? "misi"}`, learn: lesson ? ("lesson" as const) : null },
   }[plan.next];
 
+  const hour = new Date().getHours();
+  const night = hour >= 19 || hour < 5;
   const map = h("div", { class: "map3d", hidden: true });
   const dock = h("div", { class: "dock" },
     h("h1", { tabindex: "-1" }, say.title),
@@ -107,7 +109,7 @@ export function homeView(app: App, course: Course, plan: Today, missions: Missio
     map, list,
     h("header", { class: "hud" },
       button(labelled("globe", "Peta dunia"), doors.world, "quiet wide"),
-      h("p", { class: "where" }, h("strong", {}, world.city), h("small", {}, world.hour)),
+      h("p", { class: "where" }, h("strong", {}, world.city), h("small", {}, night ? "malam hari" : world.hour)),
       coins(app.learner.coins())),
     h("div", { class: "tools", hidden: true },
       h("button", { type: "button", class: "quiet", "aria-label": "Perbesar peta", click: () => city?.zoom(0.72) }, icon("plus")),
@@ -115,8 +117,6 @@ export function homeView(app: App, course: Course, plan: Today, missions: Missio
       h("button", { type: "button", class: "quiet", "aria-label": "Putar peta", click: () => city?.turn() }, icon("turn"))),
     dock);
 
-  const hour = new Date().getHours();
-  const night = hour >= 19 || hour < 5;
   const { sky } = world.light;
   el.style.setProperty("--sky", night ? "linear-gradient(#0d1536, #22306a 60%, #3a2f5c)" : `linear-gradient(${sky[0]}, ${sky[1]} 55%, ${sky[2]})`);
 
