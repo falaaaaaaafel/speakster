@@ -229,9 +229,8 @@ FACES = {
 }
 
 BODIES = {"woman": "a young Indonesian woman with an oval face", "man": "a young Indonesian man with a square face"}
-SKINS = ["light golden skin", "warm brown skin", "deep dark brown skin"]
 HAIR = {
-    "woman": ["short black hair ending above the chin", "black hair tied in a neat bun at the back", "very curly short black hair", "a plain ivory hijab tucked into the collar, all hair covered"],
+    "woman": ["short black hair ending above the chin", "black hair tied in a neat bun at the back", "very curly short black hair", "a plain ivory hijab draped wide over the shoulders and the whole chest, hair, ears and neck fully covered"],
     "man": ["short neat black hair with a side parting", "very curly short black hair", "a shaved head with very short black stubble", "short black hair under a black velvet peci cap"],
 }
 CLOTHES = {
@@ -277,13 +276,12 @@ def travellers() -> list[dict]:
     still = "The same painting of the same person in exactly the same position, same pose, same size, same plain light cream background, "
     for body, who in BODIES.items():
         base = f"traveller-{body}.png"
-        look = f"{who}, {SKINS[1]}, {HAIR[body][0]}, a gentle curious smile, looking at the viewer, wearing {CLOTHES[body]['travel']}"
+        look = f"{who}, warm brown skin, {HAIR[body][0]}, a gentle curious smile, looking at the viewer, wearing {CLOTHES[body]['travel']}"
         plain = PERSON.replace("graceful pose", "standing upright and symmetrical, seen exactly from the front, arms hanging relaxed at the sides, hands empty")
         out.append({"file": base, "w": 512, "h": 896, "prompt": plain.format(look)})
-        for s, skin in enumerate(SKINS):
-            for n, hair in enumerate(HAIR[body]):
-                out.append({"file": f"head-{body}-{s}-{n}.png", "w": 512, "h": 896, "ref": [base],
-                            "prompt": still + f"same clothes, but now with {skin} on face, neck and hands and with {hair}."})
+        for n, hair in enumerate(HAIR[body]):  # traveller.py makes the other skin colours from this one
+            out.append({"file": f"head-{body}-{n}.png", "w": 512, "h": 896, "ref": [base],
+                        "prompt": still + f"same clothes, same warm brown skin, but now with {hair}."})
         for name, clothes in CLOTHES[body].items():
             if name != "travel":
                 out.append({"file": f"clothes-{body}-{name}.png", "w": 512, "h": 896, "ref": [base],
