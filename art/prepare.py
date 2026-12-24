@@ -15,7 +15,7 @@ from scipy import ndimage
 
 PAPER = np.array([248, 238, 218], float)
 #: Paintings with a shadow on the background, which the colour would take for a part of the figure.
-SHADOWED: set[str] = set()
+SHADOWED = {"french-row", "french-shop", "french-sight-1"}
 #: Longest side in the app.
 SIZES = {"thing": 360, "person": 560, "world": 420, "tree": 460, "lamp": 420, "mailbox": 360, "animal": 300, "ride": 460, "walk": 640}
 
@@ -102,6 +102,9 @@ def main() -> None:
             continue
         picture = Image.open(path).convert("RGB")
         if name.endswith("-back") or "-room-" in name or name.startswith("ground-"):
+            if name.endswith("-back"):  # the painter likes worn edges
+                w, h = picture.size
+                picture = picture.crop((round(0.02 * w), round(0.02 * h), round(0.98 * w), round(0.98 * h)))
             picture.save(goal, quality=82, method=6)
             continue
         # The model knows what belongs together, the colour finds thin and flat parts.

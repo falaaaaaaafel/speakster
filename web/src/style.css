@@ -142,6 +142,7 @@ textarea { font-size: 1rem; margin-block-start: 16px; }
 .pin img + .icon { display: none; }
 .pin[data-state="done"] img + .icon, .pin[data-state="now"] img + .icon { display: block; color: var(--action); }
 .city[data-map] .pin { position: absolute; left: 0; top: 0; width: auto; min-height: 32px; padding: 3px 10px; gap: 5px; border-radius: 6px; font-family: var(--display); font-weight: 500; font-size: 1.0625rem; white-space: nowrap; background: var(--card); color: var(--ink); box-shadow: 0 2px 5px rgb(40 20 0 / 0.35); transition: opacity 200ms ease-out, scale 150ms ease-out; }
+@media (max-width: 480px) { .city[data-map] .pin.spot { font-size: 0.9375rem; min-height: 26px; padding: 1px 8px; } }
 .city[data-map] .pin img { display: none; }
 .city[data-map] .pin .icon { width: 18px; height: 18px; }
 .city[data-map] .pin.spot:not([data-state="now"], [data-state="done"]) .icon { display: none; }

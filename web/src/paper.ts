@@ -29,13 +29,14 @@ export const shapeOf = (t: Texture) => {
   return width / height;
 };
 
-const sheet = (map: Texture, lit: boolean) => {
+const sheet = (map: Texture, lit: boolean, glow: number) => {
   const how = { map, alphaTest: 0.5, alphaToCoverage: true, side: DoubleSide };
-  return lit ? new MeshLambertMaterial(how) : new MeshBasicMaterial(how);
+  // A painting has its own light and shade, so only a part of it comes from the scene.
+  return lit ? new MeshLambertMaterial({ ...how, emissive: "#fff", emissiveMap: map, emissiveIntensity: glow }) : new MeshBasicMaterial(how);
 };
 
 /** An upright card that stands on its lower edge, folded once in the middle like in a pop-up book. */
-export function card(map: Texture, height: number, { fold = 0, layers = 2, lit = true } = {}): Group {
+export function card(map: Texture, height: number, { fold = 0, layers = 2, lit = true, glow = 0.3 } = {}): Group {
   const width = height * shapeOf(map);
   const geometry = new PlaneGeometry(width, height, 2, 1);
   geometry.translate(0, height / 2, 0);
@@ -46,10 +47,10 @@ export function card(map: Texture, height: number, { fold = 0, layers = 2, lit =
   flat.computeVertexNormals();
   geometry.dispose();
   const group = new Group();
-  const front = sheet(map, lit);
+  const front = sheet(map, lit, glow);
   for (let i = 0; i < layers; i++) {
     const layer = new Mesh(flat, i ? (front.clone() as typeof front) : front);
-    if (i) (layer.material as MeshLambertMaterial).color.set("#e6d6b8");
+    if (i) Object.assign(layer.material, { color: new Color("#e6d6b8"), emissiveIntensity: 0 });
     layer.position.z = -0.022 * i;
     layer.castShadow = i === 0;
     layer.receiveShadow = i === 0 && fold > 0;

@@ -14,7 +14,7 @@ const DEEP = 7.6;
 type Place = [x: number, z: number];
 
 const SPOTS: Record<SpotId, Place> = { a: [-2.5, 4.3], b: [-2.5, 1.75], c: [2.5, 1.75], d: [-2.5, -0.9], exam: [2.5, -0.9], shop: [2.6, 4.3] };
-const HEIGHTS: Record<SpotId, number> = { a: 1.95, b: 2, c: 1.75, d: 2.2, exam: 2.15, shop: 1.95 };
+const HEIGHTS: Record<SpotId, number> = { a: 2.3, b: 2.3, c: 2.1, d: 2.55, exam: 2.45, shop: 2.2 };
 const SIGHTS: Record<"sight-1" | "sight-2", Place> = { "sight-1": [-2.3, -4.7], "sight-2": [2.3, -4.7] };
 const START: Place = [0, 5.1];
 const MAILBOX: Place = [0.95, 3.35];
@@ -70,6 +70,7 @@ export async function openCity(host: HTMLElement, o: Options): Promise<City> {
   const scene = new Scene();
   const camera = new PerspectiveCamera(30, 1, 1, 120);
   const light: Light = o.night ? { ...NIGHT } : world.light;
+  const glow = o.night ? 0.1 : 0.32;
   scene.add(new AmbientLight(tint(light.shade), light.ambient));
   const sun = new DirectionalLight(tint(light.sun), light.strength);
   sun.position.set(-6, 9, 9);
@@ -115,7 +116,7 @@ export async function openCity(host: HTMLElement, o: Options): Promise<City> {
   const cards: { group: Group; at: number }[] = [];
   const pick: Object3D[] = [];
   const stand = (name: string, height: number, [x, z]: Place, more: { fold?: number; id?: PinId; flip?: boolean; layers?: number } = {}) => {
-    const group = card(map(name), height, { fold: more.fold ?? 0, layers: more.layers ?? 3 });
+    const group = card(map(name), height, { fold: more.fold ?? 0, layers: more.layers ?? 3, glow });
     group.position.set(x, 0.01, z);
     if (more.flip) group.scale.x = -1;
     if (more.id) {
@@ -130,7 +131,7 @@ export async function openCity(host: HTMLElement, o: Options): Promise<City> {
   const spotAt = { ...SPOTS, ...SIGHTS, ...world.moved } as Record<SpotId | "sight-1" | "sight-2", Place>;
   for (const id of Object.keys(SPOTS) as SpotId[]) {
     // A tall house and a wide stall both keep to their own piece of land.
-    const height = Math.min(HEIGHTS[id], 2.75 / shapeOf(map(id)));
+    const height = Math.min(HEIGHTS[id], 2.85 / shapeOf(map(id)));
     stand(id, height, spotAt[id], { fold: 0.09, id });
   }
   world.sights.forEach((height, i) => {
@@ -144,9 +145,9 @@ export async function openCity(host: HTMLElement, o: Options): Promise<City> {
     .map((at, i) => stand("tree", 1.35 + (i % 3) * 0.16, at, { fold: 0.06, flip: i % 2 === 1, layers: 2 }));
   const lamps = ([[-0.85, 4.55], [0.9, 2.05], [-0.85, 1.55], [0.85, -0.35]] as Place[]).map((at) => stand("lamp", 1.05, at, { layers: 2 }));
   if (o.night || language === "mandarin") for (const lamp of lamps) {
-    const glow = new PointLight(tint("#ffb861"), 5, 3.4, 1.6);
-    glow.position.set(lamp.position.x, 0.9, lamp.position.z + 0.25);
-    scene.add(glow);
+    const flame = new PointLight(tint("#ffb861"), 5, 3.4, 1.6);
+    flame.position.set(lamp.position.x, 0.9, lamp.position.z + 0.25);
+    scene.add(flame);
   }
   stand("mailbox", 0.72, MAILBOX, { id: "mail", layers: 2 });
   o.secrets.forEach((s, i) => stand(`thing-${s}`, 0.6, SECRETS[i]!, { id: `secret-${i + 1}` as PinId, layers: 2 }));
@@ -170,7 +171,7 @@ export async function openCity(host: HTMLElement, o: Options): Promise<City> {
 
   // People, an animal and something that rides or floats.
   const figure = (texture: Texture, height: number, [x, z]: Place, id?: PinId) => {
-    const group = card(texture, height, { layers: 1 });
+    const group = card(texture, height, { layers: 1, glow });
     group.traverse((m) => (m.castShadow = false));
     group.add(footprint(height * 0.62));
     group.position.set(x, 0.015, z);
@@ -195,7 +196,7 @@ export async function openCity(host: HTMLElement, o: Options): Promise<City> {
     if (id === "persona") return door(o.next ?? "a");
     const [x, z] = spotAt[id as SpotId];
     if (world.water && z > world.water[0] && z < world.water[1]) return [Math.sign(x) * 0.6, z > 0 ? world.water[0] - 0.35 : world.water[1] + 0.4];
-    return [x * 0.72, z + 0.62];
+    return [x * 0.55, z + 0.62];
   };
   const begin = o.from ? door(o.from) : START;
   const me = figure(print(o.traveller), 1.12, begin);
@@ -216,7 +217,7 @@ export async function openCity(host: HTMLElement, o: Options): Promise<City> {
 
   const pins: Record<string, Vector3> = {};
   const above = (x: number, y: number, z: number) => new Vector3(x, y, z);
-  for (const [id, [x, z]] of Object.entries(spotAt)) pins[id] = id.startsWith("sight") ? above(x, 0.25, z + 0.25) : above(x, -0.02, z + 0.32);
+  for (const [id, [x, z]] of Object.entries(spotAt)) pins[id] = id.startsWith("sight") ? above(x, 0.25, z + 0.25) : above(x, 0, z + 0.66);
   pins.mail = above(MAILBOX[0], 0.35, MAILBOX[1]);
   SECRETS.forEach(([x, z], i) => (pins[`secret-${i + 1}`] = above(x, 0.3, z)));
   pins.persona = above(friend.position.x, 1.5, friend.position.z);
@@ -230,13 +231,15 @@ export async function openCity(host: HTMLElement, o: Options): Promise<City> {
     const { top, bottom, left } = o.covered();
     camera.setViewOffset(w, h, -left / 2, (bottom - top) / 2, w, h);
     const half = Math.tan((camera.fov * Math.PI) / 360);
-    const next = Math.max((WIDE + 0.25) / (half * ((w - left) / h)), 7.2 / (half * ((h - top - bottom) / h)));
+    // On a narrow screen the outer trees may be cut off: the buildings matter more.
+    const sides = w < 600 ? WIDE - 0.55 : WIDE + 0.25;
+    const next = Math.max(sides / (half * ((w - left) / h)), 7.2 / (half * ((h - top - bottom) / h)));
     const kept = controls.getDistance() / reach;
     reach = next;
     controls.minDistance = reach * 0.3;
-    controls.maxDistance = reach * 1.05;
+    controls.maxDistance = reach * 1.25;
     if (!settled) place(reach, 0);
-    else if (Number.isFinite(kept)) place(Math.min(kept, 1.05) * reach, controls.getAzimuthalAngle());
+    else if (Number.isFinite(kept)) place(Math.min(kept, 1.25) * reach, controls.getAzimuthalAngle());
   });
   theatre.renderer.shadowMap.enabled = true;
   theatre.renderer.shadowMap.type = PCFShadowMap;
