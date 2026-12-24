@@ -31,7 +31,8 @@ func _init(n: int, text_: String, meaning_ := "", foreign := true) -> void:
 	_row.set_anchors_preset(PRESET_FULL_RECT)
 	add_child(_row)
 	_quiet(_row)
-	_row.minimum_size_changed.connect(update_minimum_size)
+	_row.minimum_size_changed.connect(_fit)
+	_fit()
 	Ui.press(self)
 	pressed.connect(func(): App.sound("tap", -8))
 
@@ -42,8 +43,9 @@ func _quiet(c: Control) -> void:
 		_quiet(x)
 
 
-func _get_minimum_size() -> Vector2:
-	return Vector2(120, maxf(50, _row.get_combined_minimum_size().y)) if _row else Vector2(120, 50)
+## A button does not grow with what lies on it, so it is told how tall the sentence is.
+func _fit() -> void:
+	custom_minimum_size = Vector2(120, maxf(50, _row.get_combined_minimum_size().y))
 
 
 func explain() -> void:

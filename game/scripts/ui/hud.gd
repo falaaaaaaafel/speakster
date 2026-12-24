@@ -35,8 +35,6 @@ func _ready() -> void:
 	compass.offset_bottom = -24
 	add_child(compass)
 	quest_note = Frame.new(Vector2(22, 14))
-	quest_note.position = Vector2(24, 22)
-	quest_note.custom_minimum_size.x = 370
 	quest_note.mouse_filter = MOUSE_FILTER_IGNORE
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 3)
@@ -50,7 +48,12 @@ func _ready() -> void:
 	_quest_text = Ui.label("", 17, Ui.INK)
 	column.add_child(_quest_text)
 	quest_note.add_child(column)
-	add_child(quest_note)
+	var left := VBoxContainer.new() # as tall as it has to be, which a free frame would not notice
+	left.position = Vector2(24, 22)
+	left.custom_minimum_size.x = 380
+	left.mouse_filter = MOUSE_FILTER_IGNORE
+	left.add_child(quest_note)
+	add_child(left)
 	_corner = HBoxContainer.new()
 	_corner.set_anchors_preset(PRESET_TOP_RIGHT)
 	_corner.grow_horizontal = GROW_DIRECTION_BEGIN
@@ -106,7 +109,6 @@ func show_quest(q: Dictionary) -> void:
 		return
 	_quest_title.text = q.title
 	_quest_text.text = q.text
-	quest_note.reset_size()
 	Ui.enter(quest_note, 0.1, Vector2(-40, 0), 0.4)
 
 

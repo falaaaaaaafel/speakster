@@ -13,6 +13,10 @@ var body: String
 var skeleton: Skeleton3D
 var player: AnimationPlayer
 var paints: Array[ShaderMaterial] = []
+var _speech := 0.0
+var _smile := 0.5
+var _time := randf() * 3.0
+var _wink := 3.0
 
 
 ## `colours` names slots such as "hair" and the colour that they get; other slots keep their own.
@@ -30,6 +34,8 @@ func _init(kind := "man-shirt", colours := {}, scarf := Color.TRANSPARENT) -> vo
 	skeleton = figure.find_children("*", "Skeleton3D", true, false)[0]
 	var shape: MeshInstance3D = figure.find_children("*", "MeshInstance3D", true, false)[0]
 	paints.append(_paint(palettes[kind], colours))
+	paints[0].set_shader_parameter("woman", who == "woman")
+	paints[0].set_shader_parameter("veiled", scarf.a > 0)
 	shape.material_override = paints[0]
 	if scarf.a > 0:
 		var cloth: Node3D = load(FOLDER + "scarf.glb").instantiate()
@@ -55,7 +61,12 @@ static func _paint(slots: Array, colours: Dictionary) -> ShaderMaterial:
 	var palette := PackedColorArray()
 	for slot in slots:
 		var own := Color(slot.colour[0], slot.colour[1], slot.colour[2]).linear_to_srgb()
+		if slot.slot in ["arms", "calves"]: # bare, unless somebody wears sleeves or stockings
+			own = colours.get("skin", own)
 		palette.append(colours.get(slot.slot, own))
+		for part in ["skin", "brow", "eye", "hair"]:
+			if slot.slot == part:
+				paint.set_shader_parameter(part + "_slot", palette.size() - 1)
 	palette.resize(16)
 	paint.set_shader_parameter("palette", palette)
 	return paint
@@ -99,6 +110,31 @@ func dye(colour: Color) -> ShaderMaterial:
 	p.set_shader_parameter("own_life", paints[0].get_shader_parameter("own_life"))
 	paints.append(p)
 	return p
+
+
+## Moves the lips for as long as a line is heard.
+func speak(seconds: float) -> void:
+	_speech = seconds
+
+
+## A face for the moment: from -1, puzzled, to 1, happy.
+func smile(how: float) -> void:
+	create_tween().tween_method(func(v): paints[0].set_shader_parameter("smile", v), _smile, how, 0.3)
+	_smile = how
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	if _speech > 0.0:
+		_speech -= delta
+		var open := absf(sin(_time * 9.0) * 0.6 + sin(_time * 15.7) * 0.4) if _speech > 0.0 else 0.0
+		paints[0].set_shader_parameter("mouth", open)
+	if _time > _wink:
+		var shut := 1.0 - absf((_time - _wink) / 0.075 - 1.0)
+		if _time > _wink + 0.15:
+			_wink = _time + randf_range(2.2, 5.5)
+			shut = 0.0
+		paints[0].set_shader_parameter("blink", shut)
 
 
 func play(movement: String, speed := 1.0) -> void:

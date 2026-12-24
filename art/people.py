@@ -21,17 +21,14 @@ WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 
 #: name: folder, then where head, body, legs and feet come from
 PEOPLE = {
-    "man-traveller": ("modular_men", "Adventurer", "Adventurer", "Adventurer", "Adventurer"),
     "man-shirt": ("modular_men", "Casual", "Casual", "Casual", "Casual"),
     "man-summer": ("modular_men", "Casual2", "Casual2", "Casual2", "Casual2"),
     "man-suit": ("modular_men", "Suit", "Suit", "Suit", "Suit"),
     "man-worker": ("modular_men", "Casual2", "Worker", "Worker", "Worker"),
     "man-old": ("modular_men", "Suit", "Casual", "Suit", "Suit"),
-    "woman-traveller": ("modular_women", "Adventurer", "Adventurer", "Adventurer", "Adventurer"),
     "woman-shirt": ("modular_women", "Casual", "Casual", "Casual", "Casual"),
     "woman-dress": ("modular_women", "Adventurer", "Formal", "Formal", "Formal"),
     "woman-suit": ("modular_women", "Suit", "Suit", "Suit", "Suit"),
-    "woman-baker": ("modular_women", "Adventurer", "Casual", "Suit", "Suit"),
     "woman-young": ("modular_women", "Soldier", "Casual", "Casual", "Casual"),
 }
 
@@ -225,6 +222,35 @@ def pieces(faces, count):
     return connected_components(links, directed=False)[1]
 
 
+def soft(point, normal, faces, crease=0.45):
+    """Rounds the facets: every corner takes the mean of the faces around it that look roughly its way."""
+    place = np.unique(np.round(point, 4), axis=0, return_inverse=True)[1].ravel()
+    tri = point[faces]
+    n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+    unit = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    around = [[] for _ in range(place.max() + 1)]
+    for k, f in enumerate(faces):
+        for i in set(place[f]):
+            around[i].append(k)
+    out = normal.copy()
+    for i in range(len(point)):
+        k = np.array(around[place[i]], int)
+        k = k[unit[k] @ normal[i] > crease] if len(k) else k
+        if len(k):
+            m = n[k].sum(0)
+            if np.linalg.norm(m) > 1e-12:
+                out[i] = m / np.linalg.norm(m)
+    return out
+
+
+def on_face(point, part):
+    """Where a point lies on the face, in tenths of a metre around the middle between the eyes. The
+    game paints eyes, lips and cheeks there; everything else gets a place far away."""
+    at = np.stack([point[:, 0] / 0.1, (point[:, 1] - 1.69) / 0.1], 1)
+    at[(point[:, 2] < 0.05) | (point[:, 1] < 1.555) | (part != "Head")] = 9
+    return at
+
+
 def body(folder, parts):
     kind = folder.name
     places, vertices, colours = {}, [], {}
@@ -266,6 +292,7 @@ def body(folder, parts):
             name = slot(material["name"], part)
             colour = material.get("pbrMetallicRoughness", {}).get("baseColorFactor", [1, 1, 1, 1])[:3]
             faces = glb.read(p["indices"]).reshape(-1, 3).astype(int)
+            normal = soft(point, normal, faces)
             groups = [(name, faces)]
             if name == "hair" and kind == "modular_women":  # the brows are two small pieces of the hair
                 merged = np.unique(np.round(point, 4), axis=0, return_inverse=True)[1].ravel()
@@ -273,11 +300,16 @@ def body(folder, parts):
                 small = np.isin(piece, [k for k in np.unique(piece) if (piece == k).sum() <= 24])
                 front = point[faces[:, 0], 2] > places["head"][2] + 0.05
                 groups = [("hair", faces[~(small & front)]), ("brow", faces[small & front])]
+            if name == "skin" and part in ("Body", "Legs"):  # so that sleeves and stockings can be painted on
+                main = joints[index][np.arange(len(weights)), weights.argmax(1)]
+                limb = {"Body": ("shoulder", "arm", "forearm"), "Legs": ("leg", "shin")}[part]
+                on = np.isin(main, [i for i, n in enumerate(NAMES) if n[:-2] in limb])[faces].sum(1) >= 2
+                groups = [("skin", faces[~on]), ("arms" if part == "Body" else "calves", faces[on])]
             for name, faces in groups:
                 if len(faces):
                     number = list(colours).index(name) if name in colours else len(colours)
                     colours.setdefault(name, colour)
-                    vertices.append((point, normal, number, joints[index], weights, faces.ravel()))
+                    vertices.append((point, normal, number, joints[index], weights, faces.ravel(), on_face(point, part)))
     return places, vertices, colours
 
 
@@ -289,18 +321,19 @@ def headscarf(places):
     points, weights = [], []
     for r in range(rings):
         t = r / (rings - 1)
+        down = np.pi * 0.80 * t / 0.62
+        # Half the width of the opening for the face, as an angle: an oval from the hairline to the chin.
+        height = (0.158 * np.cos(down) + 0.030) / 0.112
+        hole = 0.60 * np.sqrt(max(0, 1 - height**2)) if t < 0.62 else 0
         for a in range(around + 1):
-            angle = 2 * np.pi * a / around  # zero looks forward
+            # The first and the last point form the hem, which turns in towards the face.
+            angle = hole + (2 * np.pi - 2 * hole) * np.clip((a - 1) / (around - 2), 0, 1)
             front = np.cos(angle)
             side = np.sin(angle)
             if t < 0.62:  # the hood, from the crown down to the chin
-                down = np.pi * 0.80 * t / 0.62
                 p = centre + np.array([0.128 * np.sin(down) ** 0.85 * side, 0.158 * np.cos(down), 0.146 * np.sin(down) ** 0.85 * front - 0.012])
-                height = (p[1] - centre[1] + 0.02) / 0.122
-                hole = 0.62 * np.sqrt(max(0, 1 - height**2))  # half the width of the face opening, as an angle
-                turned = (angle + np.pi) % (2 * np.pi) - np.pi
-                if front > 0 and abs(turned) < hole:
-                    p[2] = centre[2] - 0.2  # behind the face, out of sight
+                if a in (0, around) and hole > 0:
+                    p = centre + (p - centre) * [0.93, 0.97, 0.80]
                 w = {"head": 1.0}
             else:  # the drape, from the chin to the chest
                 u = (t - 0.62) / 0.38
@@ -316,8 +349,6 @@ def headscarf(places):
     for r in range(rings - 1):
         for a in range(around):
             q = [r * row + a, r * row + a + 1, (r + 1) * row + a, (r + 1) * row + a + 1]
-            if any(points[i][2] < centre[2] - 0.19 for i in q):
-                continue
             faces += [q[0], q[2], q[1], q[1], q[2], q[3]]
     faces = np.array(faces)
     normal = np.zeros_like(points)
@@ -345,11 +376,13 @@ def figure(name, places, parts):
     gather = lambda k: np.concatenate([p[k] for p in parts])  # noqa: E731
     colour = np.concatenate([np.full(len(p[0]), p[2]) for p in parts])
     uv = np.stack([(colour + 0.5) / 16, np.full(len(colour), 0.5)], 1)
+    face = np.concatenate([p[6] if len(p) > 6 else np.full((len(p[0]), 2), 9.0) for p in parts])
     primitive = {
         "attributes": {
             "POSITION": out.add(gather(0), 5126, "VEC3", True),
             "NORMAL": out.add(gather(1), 5126, "VEC3"),
             "TEXCOORD_0": out.add(uv, 5126, "VEC2"),
+            "TEXCOORD_1": out.add(face, 5126, "VEC2"),
             "JOINTS_0": out.add(gather(3), 5121, "VEC4"),
             "WEIGHTS_0": out.add(gather(4), 5126, "VEC4"),
         },

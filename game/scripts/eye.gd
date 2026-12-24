@@ -51,9 +51,9 @@ func talk(me: Node3D, other: Node3D, tight := false) -> void:
 	var b := other.global_position
 	var along := (b - a).slide(Vector3.UP).normalized()
 	var side := along.cross(Vector3.UP)
-	var place := b - along * (1.25 if tight else 1.9) + side * (0.55 if tight else 0.85) + Vector3.UP * 1.62
+	var place := b - along * (1.35 if tight else 2.5) + side * (0.55 if tight else 1.05) + Vector3.UP * 1.62
 	# The panel covers the lower part of the picture, so the face goes a little higher.
-	_goal = Transform3D(Basis.IDENTITY, place).looking_at(b + Vector3.UP * 1.28 - side * 0.30)
+	_goal = Transform3D(Basis.IDENTITY, place).looking_at(b + Vector3.UP * (1.28 if tight else 1.10) - side * 0.12)
 	_lens = 40.0 if tight else 46.0
 
 

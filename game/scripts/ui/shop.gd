@@ -27,7 +27,7 @@ func _ready() -> void:
 	centre.add_child(f)
 	_list = VBoxContainer.new()
 	f.add_child(_list)
-	Ui.enter(f, 0.0, Vector2.ZERO, 0.3)
+	Ui.enter(f, 0.0, Vector2(0, 30), 0.3)
 	_fill()
 
 

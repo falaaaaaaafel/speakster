@@ -121,7 +121,6 @@ func _passport() -> void:
 	var done: bool = App.chapter().get("duel", "") == "done"
 	var st := Stamp.new()
 	st.empty = not done
-	st.rotation = -0.14 if done else 0.0
 	stamps.add_child(st)
 	stamps.add_child(Ui.label("Lyon, bab 1" if done else "Belum dicap", 16, Ui.SOFT, "body", false))
 	row.add_child(stamps)

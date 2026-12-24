@@ -65,7 +65,7 @@ func _ready() -> void:
 	_go = Ui.button("Bawa nampan", func(): done.emit(_picked), "Main", "check")
 	row.add_child(_go)
 	column.add_child(row)
-	Ui.enter(f, 0.0, Vector2.ZERO, 0.3)
+	Ui.enter(f, 0.0, Vector2(0, 30), 0.3)
 	first.grab_focus.call_deferred()
 	_fill()
 

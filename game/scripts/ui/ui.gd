@@ -24,7 +24,7 @@ static func font(kind: String) -> Font:
 		var files := {display = "EBGaramond", italic = "EBGaramond-Italic", body = "SourceSans3", strong = "SourceSans3", title = "EBGaramond"}
 		var f := FontVariation.new()
 		f.base_font = load("res://assets/fonts/%s.ttf" % files[kind])
-		f.variation_opentype = {"wght": {display = 560, italic = 480, body = 430, strong = 640, title = 700}[kind]}
+		f.variation_opentype = {"weight": {display = 560, italic = 480, body = 430, strong = 640, title = 700}[kind]}
 		_fonts[kind] = f
 	return _fonts[kind]
 
@@ -170,10 +170,10 @@ static func enter(c: Control, wait := 0.0, from := Vector2(0, 14), long := 0.32)
 		await c.ready
 	var t := c.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	t.tween_property(c, "modulate:a", 1.0, long).set_delay(wait)
-	if not App.settings.still and not (c.get_parent() is Container):
-		var home := c.position
-		c.position = home + from
-		t.tween_property(c, "position", home, long).set_delay(wait)
+	if not App.settings.still and from != Vector2.ZERO:
+		c.offset_transform_enabled = true
+		c.offset_transform_position = from
+		t.tween_property(c, "offset_transform_position", Vector2.ZERO, long).set_delay(wait)
 
 
 static func leave(c: Control, long := 0.16) -> void:

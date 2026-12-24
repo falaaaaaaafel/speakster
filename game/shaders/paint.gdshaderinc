@@ -41,5 +41,5 @@ vec2 alive(vec3 world, float stroke) {
 // What is left without colour: the brown drawing under a painting, on old paper.
 vec3 underdrawing(vec3 c) {
 	float l = dot(c, vec3(0.30, 0.59, 0.11));
-	return mix(vec3(0.19, 0.145, 0.105), vec3(0.68, 0.60, 0.48), smoothstep(0.0, 0.46, l));
+	return mix(vec3(0.19, 0.145, 0.105), vec3(0.72, 0.60, 0.45), smoothstep(0.0, 0.46, l));
 }

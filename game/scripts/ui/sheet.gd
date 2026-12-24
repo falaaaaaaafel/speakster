@@ -38,7 +38,7 @@ func open(icon_: String, title: String, parts: Array, button_ := "Lanjut", wide 
 	b.size_flags_horizontal = SIZE_SHRINK_END
 	column.add_child(b)
 	b.grab_focus.call_deferred()
-	Ui.enter(f, 0.0, Vector2.ZERO, 0.35)
+	Ui.enter(f, 0.0, Vector2(0, 30), 0.35)
 
 
 func close() -> void:

@@ -6,7 +6,7 @@ func _ready() -> void:
 	var movement: String = args[1] if args.size() > 1 else "idle"
 	RenderingServer.global_shader_parameter_set("bloom", 1.0)
 	var x := -5.5
-	for kind in ["man-traveller", "man-shirt", "man-summer", "man-suit", "man-worker", "man-old", "woman-traveller", "woman-shirt", "woman-dress", "woman-suit", "woman-baker", "woman-young"]:
+	for kind in ["man-shirt", "man-summer", "man-suit", "man-worker", "man-old", "woman-shirt", "woman-dress", "woman-suit", "woman-young"]:
 		var p := Person.new(kind, {}, Color("7a3b4a") if kind == "woman-suit" else Color.TRANSPARENT)
 		add_child(p)
 		p.position.x = x

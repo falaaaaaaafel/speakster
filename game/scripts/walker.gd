@@ -5,6 +5,7 @@ extends Node3D
 var figure: Person
 var path: Array
 var pace := 1.15
+var about: Node3D # the traveller
 var _at := 0
 var _step := 1
 var _rest := 0.0
@@ -32,6 +33,30 @@ func dance(on: bool) -> void:
 	figure.play("dance" if on else "walk", randf_range(0.9, 1.1))
 
 
+## Turns round when people are talking on the way ahead.
+func give_way(to: Vector3) -> void:
+	var away := position - to
+	var way: Vector3 = path[_at] - position
+	if away.length() < 5.0 and way.dot(away) < 0.0 and _rest <= 0.0:
+		_step = -_step
+		_at = clampi(_at + _step, 0, path.size() - 1)
+
+
+## Nobody walks through the traveller, or between them and the camera.
+func _aside() -> Vector3:
+	if about == null:
+		return Vector3.ZERO
+	var a := about.global_position
+	var b := about.get_viewport().get_camera_3d().global_position
+	a.y = 0
+	b.y = 0
+	var line := b - a
+	var near := a + line * clampf((position - a).dot(line) / maxf(line.length_squared(), 0.01), 0.0, 1.0)
+	var off := position - near
+	var d := off.length()
+	return off.normalized() * clampf(1.3 - d, 0.0, 1.0) * 3.0 if d > 0.02 else Vector3(1, 0, 0)
+
+
 func _process(delta: float) -> void:
 	if _rest > 0.0:
 		_rest -= delta
@@ -48,5 +73,5 @@ func _process(delta: float) -> void:
 			_rest = randf_range(2.0, 5.0)
 			figure.play("idle")
 		return
-	position += way.normalized() * pace * delta
+	position += (way.normalized() * pace + _aside()) * delta
 	rotation.y = lerp_angle(rotation.y, atan2(way.x, way.z), 1.0 - exp(-6.0 * delta))

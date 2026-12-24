@@ -13,7 +13,9 @@ func _init(city_ := "LYON", line_ := "BAB 1", ink_ := Color("7d2140"), size_ := 
 	line = line_
 	ink = ink_
 	custom_minimum_size = Vector2(size_, size_)
-	pivot_offset = custom_minimum_size / 2
+	offset_transform_enabled = true
+	offset_transform_pivot_ratio = Vector2(0.5, 0.5)
+	offset_transform_rotation = -0.14
 	mouse_filter = MOUSE_FILTER_IGNORE
 
 
@@ -53,11 +55,11 @@ func press_down(wait := 0.0) -> void:
 	if App.settings.still:
 		return
 	modulate.a = 0.0
-	scale = Vector2(2.1, 2.1)
-	rotation = -0.34
+	offset_transform_scale = Vector2(2.1, 2.1)
+	offset_transform_rotation = -0.34
 	var t := create_tween()
 	t.tween_interval(wait)
 	t.tween_property(self, "modulate:a", 1.0, 0.08)
-	t.parallel().tween_property(self, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	t.parallel().tween_property(self, "rotation", -0.14, 0.22)
+	t.parallel().tween_property(self, "offset_transform_scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(self, "offset_transform_rotation", -0.14, 0.22)
 	t.tween_callback(func(): App.sound("stamp"))

@@ -591,7 +591,19 @@ static func spring(place: String, reach: float, glow := 0.0) -> void:
 
 
 ## Day, evening and night, from 0 to 1 each.
+## Light from the windows and the lamp, while the city itself is out of sight.
+func indoors() -> void:
+	RenderingServer.global_shader_parameter_set("evening", 0.0)
+	RenderingServer.global_shader_parameter_set("night", 0.0)
+	sun.shadow_enabled = false
+	sun.light_color = Color(1.0, 0.86, 0.66)
+	sun.light_energy = 0.72
+	environment.ambient_light_color = Color(0.92, 0.80, 0.70)
+	environment.ambient_light_energy = 0.50
+
+
 func hour(evening: float, night: float) -> void:
+	sun.shadow_enabled = true
 	RenderingServer.global_shader_parameter_set("evening", evening)
 	RenderingServer.global_shader_parameter_set("night", night)
 	sun.light_color = Color(1.0, 0.90, 0.74).lerp(Color(1.0, 0.62, 0.38), evening).lerp(Color(0.45, 0.55, 0.95), night)

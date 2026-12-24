@@ -13,16 +13,18 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	var f := Frame.new(Vector2(36, 28))
-	f.anchor_left = 0.46
-	f.anchor_right = 1.0
-	f.anchor_top = 0.5
-	f.anchor_bottom = 0.5
-	f.offset_right = -40
-	f.grow_vertical = GROW_DIRECTION_BOTH
-	add_child(f)
+	var side := VBoxContainer.new() # keeps the page in the middle, however tall it gets
+	side.anchor_left = 0.47
+	side.anchor_right = 1.0
+	side.anchor_bottom = 1.0
+	side.offset_right = -32
+	side.alignment = BoxContainer.ALIGNMENT_CENTER
+	side.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(side)
+	var f := Frame.new(Vector2(32, 20))
+	side.add_child(f)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 14)
+	column.add_theme_constant_override("separation", 10)
 	f.add_child(column)
 	column.add_child(Ui.label("Paspormu", 36, Ui.RED, "title"))
 	var row := HBoxContainer.new()

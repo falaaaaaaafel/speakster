@@ -10,6 +10,8 @@ var helped := false # the written meaning was opened
 var left := false
 var by_ear := false # the line is only heard until the learner asks to read it
 var frame: Frame
+var figure: Person # who is talking, in the city
+var _pile: VBoxContainer
 var body: VBoxContainer
 var _name: Label
 var _role: Label
@@ -56,13 +58,16 @@ func _ready() -> void:
 	portrait.offset_bottom = 0
 	add_child(portrait)
 	frame = Frame.new(Vector2(34, 22))
-	frame.set_anchors_preset(PRESET_BOTTOM_WIDE)
-	frame.offset_left = 372
-	frame.offset_right = -34
-	frame.offset_bottom = -26
-	frame.offset_top = -200
-	frame.grow_vertical = GROW_DIRECTION_BEGIN
-	add_child(frame)
+	_pile = VBoxContainer.new()
+	_pile.set_anchors_preset(PRESET_FULL_RECT)
+	_pile.offset_left = 372
+	_pile.offset_right = -34
+	_pile.offset_bottom = -26
+	_pile.alignment = BoxContainer.ALIGNMENT_END
+	_pile.add_theme_constant_override("separation", 12)
+	_pile.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(_pile)
+	_pile.add_child(frame)
 	body = VBoxContainer.new()
 	body.add_theme_constant_override("separation", 10)
 	frame.add_child(body)
@@ -118,6 +123,10 @@ func speak(person: Dictionary, clip: String, line: Dictionary, mood := "") -> vo
 	_line.visible_ratio = 0.0
 	var long := App.say(clip)
 	portrait.speaks(long > 0)
+	_tools.get_child(0).visible = long > 0
+	if figure:
+		figure.speak(long if long > 0 else clampf(str(line.text).length() * 0.06, 0.8, 4.0))
+		figure.smile({"happy": 1.0, "friendly": 0.6, "puzzled": -0.6, "surprised": 0.3}.get(mood if mood != "" else str(line.get("mood", "friendly")), 0.5))
 	var t := create_tween()
 	t.tween_property(_line, "visible_ratio", 1.0, clampf(long * 0.8, 0.35, 3.0) if not App.settings.still else 0.01)
 
@@ -235,18 +244,17 @@ func quiet_replies() -> void:
 
 ## A small sheet above the talk with something to know.
 func note(text: String, good: bool) -> void:
-	if _note:
-		Ui.leave(_note)
+	if _note: # it goes at once, or the two would stand on top of each other
+		_note.queue_free()
 	_note = Frame.new(Vector2(24, 14), Ui.RIGHT if good else Ui.HINT, false)
 	var row := HBoxContainer.new()
 	row.add_child(Ui.sign_("check" if good else "hint", 26, Ui.RIGHT_INK if good else Ui.HINT_INK))
 	row.add_child(Ui.label(text, 19, Ui.RIGHT_INK if good else Ui.HINT_INK))
 	_note.add_child(row)
 	_note.custom_minimum_size.x = 560
-	add_child(_note)
-	_note.reset_size()
-	_note.position = Vector2(frame.position.x + 24, frame.position.y - _note.size.y - 14)
-	_note.resized.connect(func(): if is_instance_valid(_note): _note.position.y = frame.position.y - _note.size.y - 14)
+	_note.size_flags_horizontal = SIZE_SHRINK_BEGIN
+	_pile.add_child(_note)
+	_pile.move_child(_note, 0)
 	Ui.enter(_note, 0.0, Vector2(0, 10), 0.25)
 
 

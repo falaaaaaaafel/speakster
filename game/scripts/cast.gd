@@ -36,6 +36,8 @@ static func traveller(look: Dictionary) -> Person:
 		colours[slot] = CLOTH[look.colour]
 	colours.skin = SKIN[look.skin]
 	colours.eye = Color("22160f")
+	if look.hijab and look.body == "woman" and look.clothes == "shirt":
+		colours.arms = CLOTH[look.colour].darkened(0.12)
 	var covered: bool = look.hijab and look.body == "woman"
 	var scarf: Color = HIJAB[look.hair] if covered else Color.TRANSPARENT
 	colours.hair = scarf.darkened(0.25) if covered else HAIR[look.hair]
@@ -63,7 +65,7 @@ static func citizen(id: String) -> Person:
 	var p: Person
 	match id:
 		"renaud":
-			p = Person.new("woman-dress", {"skin": Color("ecb893"), "hair": Color("77695e"), "brow": Color("5d4f45"), "eye": Color("2a1a10"), "body-limegreen": Color("bd8620"), "body-gold": Color("f2ead8"), "legs-limegreen": Color("f2ead8"), "feet-red": Color("4a3222")})
+			p = Person.new("woman-dress", {"skin": Color("ecb893"), "hair": Color("77695e"), "brow": Color("5d4f45"), "eye": Color("2a1a10"), "arms": Color("f2ead8"), "body-limegreen": Color("bd8620"), "body-gold": Color("f2ead8"), "legs-limegreen": Color("f2ead8"), "feet-red": Color("4a3222")})
 			var bun := MeshInstance3D.new()
 			bun.mesh = SphereMesh.new()
 			bun.mesh.radius = 0.055

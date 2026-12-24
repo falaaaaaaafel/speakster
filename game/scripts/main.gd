@@ -50,6 +50,7 @@ var _called := {}
 func _ready() -> void:
 	lyon = Lyon.new()
 	add_child(lyon)
+	lyon.sun.reparent(self) # it also shines into the rooms, when the city is hidden
 	for k in [["cafe", Lyon.SPOTS.cafe, 0.0], ["books", Lyon.SPOTS.books, PI / 2]]:
 		var r := Room.new(k[0], k[1], k[2])
 		add_child(r)
@@ -81,12 +82,14 @@ func _ready() -> void:
 		people[k[0]] = p
 	for k in PATHS.size():
 		var w := Walker.new(k, PATHS[k])
+		w.about = player
 		add_child(w)
 		walkers.append(w)
 	pigeons = Pigeons.new(Vector3(7.6, 0, 5.6))
 	add_child(pigeons)
 	_marker = Marker.new()
 	add_child(_marker)
+	_marker.visible = false
 	layer = CanvasLayer.new()
 	add_child(layer)
 	hud = Hud.new()
@@ -128,8 +131,14 @@ func _colours(state: Dictionary) -> void:
 	RenderingServer.global_shader_parameter_set("bloom", 1.0 if whole else 0.0)
 	lyon.colour_signs(reach, 1.0 if whole else 0.0)
 	lyon.party.visible = whole
-	lyon.hour(0.75 if state.get("shift") == "done" else 0.0, 0.0)
+	_daylight()
 	App.loop("birds", 0.5 if whole else 0.0)
+
+
+## The café shift ends the day: from then on it is a golden evening.
+func _daylight() -> void:
+	if inside == null:
+		lyon.hour(0.75 if _state.get("shift") == "done" else 0.0, 0.0)
 
 
 ## The colours of one place return: from its door they run over stones, walls and people.
@@ -200,7 +209,8 @@ func title() -> void:
 	column.add_child(name_)
 	var line := Ui.label("Kota ini kehilangan warnanya karena kata-katanya dilupakan. Kamu bisa mengembalikannya.", 22, Color("fff3d6"), "body")
 	line.add_theme_color_override("font_shadow_color", Color(0.10, 0.05, 0.03, 0.9))
-	line.add_theme_constant_override("shadow_outline_size", 10)
+	line.add_theme_constant_override("shadow_outline_size", 6)
+	line.add_theme_constant_override("shadow_offset_y", 2)
 	column.add_child(line)
 	column.add_child(Ui.space(10))
 	var begin := Ui.button("Lanjutkan" if App.settings.begun else "Mulai", func(): _begin(), "Main", "brush")
@@ -224,8 +234,8 @@ func _begin() -> void:
 		enter_city()
 		curtain(false, 0.8)
 		return
-	player.place(Vector3(0.6, 0, -32.0), PI)
-	eye.glide(Vector3(1.55, 1.42, -35.0), Vector3(1.25, 0.98, -32.0), 44)
+	player.place(Vector3(0.9, 0, 1.6), PI)
+	eye.glide(Vector3(0.3, 1.5, -2.3), Vector3(-0.35, 1.05, 1.6), 42)
 	var c := Creator.new()
 	layer.add_child(c)
 	c.changed.connect(func():
@@ -235,6 +245,9 @@ func _begin() -> void:
 	c.close()
 	App.settings.begun = true
 	App.keep_settings()
+	await curtain(true)
+	player.place(Vector3(0.6, 0, -32.0), 0.0)
+	curtain(false, 0.8)
 	await welcome()
 	enter_city()
 
@@ -253,6 +266,7 @@ func welcome() -> void:
 		["happy", "Setiap kata yang benar-benar kamu kuasai mengembalikan sebagian warnanya. Aku berjalan bersamamu, jadi tanya saja kalau bingung."],
 	]
 	var stage := Stage.new()
+	stage.figure = camille.figure
 	layer.add_child(stage)
 	for s in story:
 		stage.speak({name = "Camille", id = "camille", role = "sahabatmu di Lyon"}, "", {text = s[1], meaning = "", mood = s[0]})
@@ -336,6 +350,9 @@ func _process(delta: float) -> void:
 	hud.compass.where = inside.position * Vector3(1, 0, 1) if inside else player.global_position
 	hud.compass.yaw = eye.yaw
 	pigeons.who = player
+	if eye.mode == Eye.Mode.TALK:
+		for w in walkers:
+			w.give_way(player.global_position)
 	if not playing:
 		return
 	var turn := Input.get_vector("look_left", "look_right", "look_up", "look_down")
@@ -547,6 +564,7 @@ func begin_talk(who: Person, movement := "talk") -> Stage:
 	who.play(movement)
 	eye.talk(player, who)
 	var stage := Stage.new()
+	stage.figure = who
 	layer.add_child(stage)
 	return stage
 
@@ -680,6 +698,7 @@ func duel() -> void:
 	who.play("idle")
 	eye.talk(player, who, true)
 	var stage := DuelStage.new()
+	stage.figure = who
 	layer.add_child(stage)
 	App.music(true)
 	var end := await stage.fight()
@@ -786,6 +805,10 @@ func _through(room: Room, quick := false) -> void:
 	inside = room
 	eye.room = room
 	lyon.visible = room == null
+	if room:
+		lyon.indoors()
+	else:
+		_daylight()
 	for r in rooms.values():
 		r.visible = r == room
 	for w in walkers:
