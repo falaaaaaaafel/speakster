@@ -211,7 +211,7 @@ Camille mengajar kata pertama → membeli roti → belajar menyebut asal → men
 
 ### Setelah Bab 1
 
-Urutan yang dipilih pemilik pada 24 Desember 2026: pemilik mencoba Bab 1, lalu **kawasan Lyon yang lebih luas dengan misi sampingan, warga baru, dan rahasia**; tiap misi mengajarkan kalimat baru [P]. Empat peran, pelukis saingan, serta kamar dan koleksi menyusul.
+Urutan yang dipilih pemilik pada 24 Desember 2026: pemilik mencoba Bab 1, lalu **kawasan Lyon yang lebih luas dengan misi sampingan, warga baru, dan rahasia**; tiap misi mengajarkan kalimat baru [P]. Sebagian misi rahasia berupa **teka-teki petunjuk**: papan toko, surat, dan struk berbahasa Prancis yang disimpulkan sendiri oleh pemain [P]. Tebakan yang keliru tidak dihukum, dan setiap petunjuk bisa dibuka lagi. Empat peran, pelukis saingan, serta kamar dan koleksi menyusul.
 
 ### Tokoh dan hadiah
 
