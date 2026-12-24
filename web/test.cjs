@@ -357,7 +357,8 @@ async function soundAndKeys(browser, origin) {
   const page = await open(browser, origin, { quiet: false });
   await page.evaluate(() => {
     window.played = [];
-    window.players = new Set();
+    // An iPhone does not let a page change the volume. The music has to stop for a lesson all the same.
+    Object.defineProperty(HTMLMediaElement.prototype, "volume", { get: () => 1, set() {} });
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
       const name = this.src.split("/audio/")[1];

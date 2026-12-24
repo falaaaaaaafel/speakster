@@ -9,14 +9,16 @@ player.loop = true;
 player.preload = "none";
 let wanted: string | null = null;
 let fading = 0;
+/** Kept here because an iPhone always reports full volume, and then a fade would never end. */
+let level = 0;
 
 function fade(to: number, then = () => {}): void {
   clearInterval(fading);
   fading = window.setInterval(() => {
-    const step = to > player.volume ? 0.02 : -0.04;
-    const next = player.volume + step;
-    const there = step > 0 ? next >= to : next <= to;
-    player.volume = Math.min(1, Math.max(0, there ? to : next));
+    const step = to > level ? 0.02 : -0.04;
+    const there = Math.abs(to - level) <= Math.abs(step);
+    level = there ? to : level + step;
+    player.volume = level;
     if (there) {
       clearInterval(fading);
       then();
@@ -29,7 +31,7 @@ function begin(): void {
   const src = source(`music/${wanted}`);
   if (!player.src.endsWith(src)) {
     player.src = src;
-    player.volume = 0;
+    player.volume = level = 0;
   }
   // Browsers wait for the first tap. The listener below tries again.
   player.play().then(() => fade(LOUD), () => {});
