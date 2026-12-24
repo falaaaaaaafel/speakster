@@ -19,7 +19,7 @@ def plain(text):
     return "".join(c for c in text if c.isalnum())
 
 
-NAMES = ["Budi", "Dewi", "بودي", "ديوي", "布迪", "ليان", "林悦"]
+NAMES = ["Arif", "Budi", "Dewi", "بودي", "ديوي", "布迪", "ليان", "林悦"]
 
 
 def error(heard, wanted):

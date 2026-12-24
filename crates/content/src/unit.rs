@@ -13,6 +13,14 @@ pub enum Language {
     Mandarin,
 }
 
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Speaker {
+    #[default]
+    Persona,
+    Companion,
+}
+
 /// `Draft` never ships. `PublishedAi` has passed every gate in SPEC section 6.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -61,6 +69,9 @@ pub struct Item {
     pub meaning: String,
     /// Named in words, for example "Fusha", "Levant", "santai", "resmi".
     pub variety: String,
+    /// Sentences the learner says about themselves are not spoken by the persona.
+    #[serde(default)]
+    pub speaker: Speaker,
     /// Set for example sentences, absent for words taught on their own.
     pub mood: Option<Mood>,
     /// Dictionary forms that evals/check_sources.py looks up.

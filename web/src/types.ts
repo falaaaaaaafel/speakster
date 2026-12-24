@@ -15,6 +15,7 @@ export interface Item extends Line {
   id: string;
   mood: string | null;
   variety: string;
+  speaker: string;
   words: string[];
 }
 export interface Task {

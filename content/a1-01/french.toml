@@ -10,12 +10,12 @@ companion = "Budi"
 [note]
 item = "vous-appelez"
 title = "tu atau vous"
-body = "Bahasa Prancis membedakan “kamu” (tu) dan “Anda” (vous). Pakai tu dengan teman dan sesama pelajar, vous dengan orang dewasa yang belum dikenal dan dalam situasi resmi. Sesama rekan kerja sering memakai tu. Bila ragu, mulai dengan vous."
+body = "Bahasa Prancis membedakan “kamu” (tu) dan “Anda” (vous). Pakai tu dengan teman dan sesama pelajar, vous dengan orang dewasa yang belum dikenal dan dalam situasi resmi. Sesama rekan kerja sering memakai tu. Bila ragu, mulai dengan vous. Kepada lebih dari satu orang, selalu pakai vous."
 
 [[items]]
 id = "bonjour"
 text = "Bonjour"
-meaning = "Halo; selamat pagi atau siang"
+meaning = "Halo; selamat pagi, siang, atau sore"
 variety = "netral"
 words = ["bonjour"]
 [[items]]
@@ -34,6 +34,7 @@ mood = "friendly"
 words = ["comment", "vous", "appeler"]
 [[items]]
 id = "je-mappelle"
+speaker = "companion"
 text = "Je m'appelle Budi."
 meaning = "Nama saya Budi."
 variety = "netral"
@@ -48,6 +49,7 @@ mood = "friendly"
 words = ["tu", "venir", "où"]
 [[items]]
 id = "je-viens-dindonesie"
+speaker = "companion"
 text = "Je viens d'Indonésie."
 meaning = "Saya berasal dari Indonesia."
 variety = "netral"
@@ -67,7 +69,7 @@ kind = "choose"
 prompt = "Kamu masuk ke toko pada siang hari. Apa yang kamu ucapkan lebih dulu?"
 options = ["Au revoir", "Bonjour", "Comment"]
 answers = ["Bonjour"]
-hint = "Bon berarti baik, jour berarti hari."
+hint = "Cari sapaan yang secara harfiah berarti “hari baik”."
 why = "Di Prancis, menyapa dengan bonjour sebelum berbicara dianggap sopan."
 [[exercises]]
 id = "fr-2"
@@ -86,7 +88,7 @@ prompt = "Kamu berbicara dengan petugas kantor yang belum kamu kenal. Bagaimana 
 options = ["Comment vous appelez-vous ?", "Comment tu t'appelles ?", "Je m'appelle Budi."]
 answers = ["Comment vous appelez-vous ?"]
 hint = "Situasinya resmi, jadi pilih bentuk “Anda”."
-why = "Vous adalah bentuk sopan."
+why = "Di sini vous adalah bentuk sopan untuk satu orang."
 [[exercises]]
 id = "fr-4"
 item = "je-mappelle"

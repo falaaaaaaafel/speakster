@@ -9,7 +9,7 @@ use std::path::Path;
 use std::process::ExitCode;
 use std::{env, fs};
 
-use content::{Match, Mood, NEUTRAL, Unit, compare, keys};
+use content::{Match, Mood, NEUTRAL, Speaker, Unit, compare, keys};
 use serde_json::json;
 
 fn main() -> ExitCode {
@@ -98,13 +98,14 @@ fn run(args: &[&str]) -> Result<bool, Box<dyn Error>> {
 }
 
 fn voice_lines(unit: &Unit) -> Vec<serde_json::Value> {
-    let line = |id: String, variety: &str, speaker: &str, text: &str, mood: Option<Mood>| {
+    let line = |id: String, variety: &str, speaker: Speaker, text: &str, mood: Option<Mood>| {
+        let companion = speaker == Speaker::Companion;
         json!({
             "id": format!("{}/{id}", unit.id),
             "language": unit.language,
             "variety": variety,
-            "speaker": speaker,
-            "voice": unit.language.pack().recorded_voice(variety, speaker == unit.companion),
+            "speaker": if companion { &unit.companion } else { &unit.persona },
+            "voice": unit.language.pack().recorded_voice(variety, companion),
             "text": text,
             "direction": mood.map_or(NEUTRAL, Mood::direction),
             "pace": unit.level.pace(),
@@ -113,15 +114,15 @@ fn voice_lines(unit: &Unit) -> Vec<serde_json::Value> {
     let mut lines: Vec<_> = unit
         .items
         .iter()
-        .map(|i| line(i.id.clone(), &i.variety, &unit.persona, &i.text, i.mood))
+        .map(|i| line(i.id.clone(), &i.variety, i.speaker, &i.text, i.mood))
         .collect();
     for node in &unit.dialog.nodes {
         let id = format!("dialog-{}", node.id);
         for (n, r) in node.replies.iter().enumerate() {
             let id = format!("{id}-{}", n + 1);
-            lines.push(line(id, "", &unit.companion, &r.text, Some(r.mood)));
+            lines.push(line(id, "", Speaker::Companion, &r.text, Some(r.mood)));
         }
-        lines.push(line(id, "", &unit.persona, &node.text, Some(node.mood)));
+        lines.push(line(id, "", Speaker::Persona, &node.text, Some(node.mood)));
     }
     lines
 }

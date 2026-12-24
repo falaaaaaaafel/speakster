@@ -24,11 +24,12 @@ id = "ni-jiao-shenme"
 text = "你叫什么名字？"
 reading = "nǐ jiào shénme míngzi?"
 meaning = "Siapa namamu?"
-variety = "netral, sesama sebaya"
+variety = "netral, dengan teman sebaya"
 mood = "friendly"
 words = ["你", "叫", "什么", "名字"]
 [[items]]
 id = "wo-jiao"
+speaker = "companion"
 text = "我叫布迪。"
 reading = "wǒ jiào Bùdí."
 meaning = "Nama saya Budi."
@@ -45,6 +46,7 @@ mood = "friendly"
 words = ["你", "是", "哪", "国", "人"]
 [[items]]
 id = "yinni-ren"
+speaker = "companion"
 text = "我是印尼人。"
 reading = "wǒ shì Yìnní rén."
 meaning = "Saya orang Indonesia."
@@ -102,7 +104,7 @@ kind = "choose"
 prompt = "Mana yang menanyakan kewarganegaraan seseorang?"
 options = ["你叫什么名字？", "很高兴认识你。", "你是哪国人？"]
 answers = ["你是哪国人？"]
-hint = "Cari aksara 国 (negara)."
+hint = "Cari aksara yang berarti “negara”."
 why = "哪国人 secara harfiah berarti “orang negara mana”."
 [[exercises]]
 id = "zh-5"
@@ -120,7 +122,7 @@ kind = "type"
 prompt = "Ketik pinyin untuk kata yang berarti “senang” ini. Tanda nada boleh dilewati."
 context = "高兴"
 answers = ["gāoxìng", "gāo xìng"]
-hint = "Suku kata pertama bernada satu, suku kata kedua bernada empat."
+hint = "Dua suku kata: yang pertama diawali g, yang kedua diawali x."
 why = "高兴 dibaca gāoxìng. Tanpa tanda nada pun diterima, tetapi nadanya tetap perlu dihafal."
 [[exercises]]
 id = "zh-7"
@@ -160,9 +162,9 @@ mood = "happy"
 replies = [{ text = "我是印尼人。", reading = "wǒ shì Yìnní rén.", meaning = "Saya orang Indonesia.", mood = "friendly", next = "d" }]
 [[dialog.nodes]]
 id = "d"
-text = "真好！我要上课了。再见！"
-reading = "zhēn hǎo! wǒ yào shàngkè le. zàijiàn!"
-meaning = "Bagus! Saya mau masuk kelas. Sampai jumpa!"
+text = "哇，印尼！我要上课了。再见！"
+reading = "wā, Yìnní! wǒ yào shàngkè le. zàijiàn!"
+meaning = "Wah, Indonesia! Saya mau masuk kelas. Sampai jumpa!"
 mood = "happy"
 replies = [{ text = "再见！", reading = "zàijiàn!", meaning = "Sampai jumpa!", mood = "friendly", next = "e" }]
 [[dialog.nodes]]

@@ -5,7 +5,7 @@ level = "A1"
 title = "Berkenalan"
 goal = "Saya bisa menyapa, menyebut nama dan asal, lalu berpamitan."
 persona = "Maya"
-companion = "Budi"
+companion = "Arif"
 
 [note]
 item = "im-from"
@@ -27,8 +27,9 @@ mood = "friendly"
 words = ["what", "your", "name"]
 [[items]]
 id = "my-name-is"
-text = "My name is Budi."
-meaning = "Nama saya Budi."
+speaker = "companion"
+text = "My name is Arif."
+meaning = "Nama saya Arif."
 variety = "netral"
 mood = "friendly"
 words = ["my", "name", "is"]
@@ -41,6 +42,7 @@ mood = "friendly"
 words = ["where", "are", "you", "from"]
 [[items]]
 id = "im-from"
+speaker = "companion"
 text = "I'm from Indonesia."
 meaning = "Saya dari Indonesia."
 variety = "netral"
@@ -78,15 +80,15 @@ prompt = "Susun: Siapa namamu?"
 options = ["your", "What's", "name"]
 answers = ["What's your name?"]
 hint = "Mulai dari kata tanya."
-why = "Bahasa Inggris bertanya nama dengan what (apa), bukan who (siapa)."
+why = "Bahasa Inggris menanyakan nama dengan what (apa), bukan who (siapa)."
 [[exercises]]
 id = "en-3"
 item = "my-name-is"
 kind = "type"
-prompt = "Lengkapi kalimat “Nama saya Budi”."
-context = "My name ___ Budi."
+prompt = "Lengkapi kalimat “Nama saya Arif”."
+context = "My name ___ Arif."
 answers = ["is"]
-hint = "Kata kerja kecil yang menghubungkan “nama” dan “Budi”."
+hint = "Kata kerja kecil yang menghubungkan “nama” dan “Arif”."
 why = "My name perlu is. Dalam bahasa Indonesia kata ini biasanya tidak diucapkan."
 [[exercises]]
 id = "en-4"
@@ -126,7 +128,7 @@ hint = "Pilih kalimat yang menyebut bertemu lagi nanti."
 why = "See you later berarti “sampai ketemu nanti”."
 
 [dialog]
-scene = "Hari pertama kursus. Kamu, Budi, bertemu Maya di lorong. Kelas kalian berbeda."
+scene = "Hari pertama kursus. Kamu, Arif, bertemu Maya di lorong. Kelas kalian berbeda."
 start = "a"
 [[dialog.nodes]]
 id = "a"
@@ -134,13 +136,13 @@ text = "Hello! I'm Maya. What's your name?"
 meaning = "Halo! Saya Maya. Siapa namamu?"
 mood = "friendly"
 replies = [
-  { text = "Hello! My name is Budi.", meaning = "Halo! Nama saya Budi.", mood = "friendly", next = "b" },
-  { text = "I'm Budi. Nice to meet you.", meaning = "Saya Budi. Senang berkenalan denganmu.", mood = "happy", next = "c" },
+  { text = "Hello! My name is Arif.", meaning = "Halo! Nama saya Arif.", mood = "friendly", next = "b" },
+  { text = "I'm Arif. Nice to meet you.", meaning = "Saya Arif. Senang berkenalan denganmu.", mood = "happy", next = "c" },
 ]
 [[dialog.nodes]]
 id = "b"
-text = "Nice to meet you, Budi. Where are you from?"
-meaning = "Senang berkenalan denganmu, Budi. Kamu berasal dari mana?"
+text = "Nice to meet you, Arif. Where are you from?"
+meaning = "Senang berkenalan denganmu, Arif. Kamu berasal dari mana?"
 mood = "happy"
 replies = [{ text = "I'm from Indonesia.", meaning = "Saya dari Indonesia.", mood = "friendly", next = "d" }]
 [[dialog.nodes]]
@@ -152,11 +154,11 @@ replies = [{ text = "I'm from Indonesia.", meaning = "Saya dari Indonesia.", moo
 [[dialog.nodes]]
 id = "d"
 text = "Oh, nice! My class is starting. See you later!"
-meaning = "Oh, bagus! Kelas saya mulai. Sampai jumpa!"
+meaning = "Oh, bagus! Kelas saya sudah mau mulai. Sampai jumpa!"
 mood = "happy"
 replies = [{ text = "See you later!", meaning = "Sampai jumpa!", mood = "friendly", next = "e" }]
 [[dialog.nodes]]
 id = "e"
-text = "See you, Budi!"
-meaning = "Sampai jumpa, Budi!"
+text = "See you, Arif!"
+meaning = "Sampai jumpa, Arif!"
 mood = "friendly"

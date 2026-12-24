@@ -12,7 +12,7 @@ pub enum Match {
 
 /// Compares a typed answer with every accepted one.
 ///
-/// Arabic short vowels are optional: leaving them out is normal writing, so it is still `Exact`.
+/// Arabic short vowels are optional: leaving out some or all is normal writing, so it is `Exact`.
 /// Writing a wrong vowel is `Marks`.
 pub fn compare(typed: &str, accepted: &[String]) -> Match {
     let typed = clean(typed);
@@ -22,7 +22,7 @@ pub fn compare(typed: &str, accepted: &[String]) -> Match {
     let mut best = Match::Wrong;
     for answer in accepted {
         let answer = clean(answer);
-        if typed == answer || typed == without_harakat(&answer) {
+        if leaves_out_harakat(&typed, &answer) {
             return Match::Exact;
         }
         let bare = without_marks(&typed);
@@ -47,12 +47,25 @@ fn clean(text: &str) -> String {
             _ => out.push(' '),
         }
     }
+    // Both ways of writing final -an are common: the marks on the alif or on the letter before it.
+    let out = out.replace("\u{627}\u{64b}", "\u{64b}\u{627}");
     let words: Vec<&str> = out.split_whitespace().collect();
     if words.iter().all(|w| w.chars().all(is_han)) {
         words.concat()
     } else {
         words.join(" ")
     }
+}
+
+/// Whether `typed` is `answer`, possibly without some of its Arabic short vowels.
+fn leaves_out_harakat(typed: &str, answer: &str) -> bool {
+    let mut typed = typed.chars().peekable();
+    for c in answer.chars() {
+        if typed.next_if_eq(&c).is_none() && !is_harakat(c) {
+            return false;
+        }
+    }
+    typed.next().is_none()
 }
 
 /// Removes Arabic short vowels, for display and comparison.
@@ -120,6 +133,11 @@ mod tests {
         assert_eq!(check("ما اسمك", "مَا اسْمُكَ؟"), Match::Exact);
         assert_eq!(check("مَا اسْمُكَ", "مَا اسْمُكَ؟"), Match::Exact);
         assert_eq!(check("مَا اسْمُكِ", "مَا اسْمُكَ؟"), Match::Marks);
+        // Most writers only add the marks they find useful, and tanwin on either letter.
+        for typed in ["مرحبا", "مرحبًا", "مرحباً", "مَرحبا"] {
+            assert_eq!(check(typed, "مَرْحَبًا"), Match::Exact, "{typed}");
+        }
+        assert_eq!(check("مرحبٌا", "مَرْحَبًا"), Match::Marks);
         assert_eq!(check("انا من اندونيسيا", "أَنَا مِنْ إِنْدُونِيسِيَا"), Match::Marks);
         assert_eq!(check("من أين", "مَا اسْمُكَ؟"), Match::Wrong);
     }

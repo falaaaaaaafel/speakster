@@ -34,6 +34,7 @@ mood = "friendly"
 words = ["wie", "heißen", "Sie"]
 [[items]]
 id = "ich-heisse"
+speaker = "companion"
 text = "Ich heiße Dewi."
 meaning = "Nama saya Dewi."
 variety = "netral"
@@ -48,6 +49,7 @@ mood = "friendly"
 words = ["woher", "kommen", "du"]
 [[items]]
 id = "ich-komme-aus"
+speaker = "companion"
 text = "Ich komme aus Indonesien."
 meaning = "Saya berasal dari Indonesia."
 variety = "netral"
@@ -77,7 +79,7 @@ prompt = "Susun: Siapa namamu? (kepada teman)"
 options = ["du", "heißt", "Wie"]
 answers = ["Wie heißt du?"]
 hint = "Kata tanya dulu, lalu kata kerja."
-why = "Dalam pertanyaan dengan kata tanya, kata kerja selalu di posisi kedua."
+why = "Dalam pertanyaan langsung seperti ini, kata kerja berada di posisi kedua, tepat setelah kata tanya."
 [[exercises]]
 id = "de-3"
 item = "wie-heissen-sie"
@@ -112,7 +114,7 @@ kind = "order"
 prompt = "Susun: Saya berasal dari Indonesia."
 options = ["aus", "Indonesien", "Ich", "komme"]
 answers = ["Ich komme aus Indonesien.", "Aus Indonesien komme ich."]
-hint = "Kata kerja berada tepat setelah ich."
+hint = "Mulai dari ich, lalu kata kerjanya."
 why = "Asal negara memakai aus. Nama negaranya Indonesien, dengan -en."
 [[exercises]]
 id = "de-7"
@@ -150,7 +152,7 @@ replies = [{ text = "Ich komme aus Indonesien.", meaning = "Saya berasal dari In
 [[dialog.nodes]]
 id = "d"
 text = "Oh, schön! Mein Kurs beginnt gleich. Tschüss, Dewi!"
-meaning = "Oh, bagus! Kursus saya sebentar lagi mulai. Dah, Dewi!"
+meaning = "Oh, bagus! Kelas saya sebentar lagi mulai. Dah, Dewi!"
 mood = "happy"
 replies = [{ text = "Tschüss, Jonas!", meaning = "Dah, Jonas!", mood = "friendly", next = "e" }]
 [[dialog.nodes]]
