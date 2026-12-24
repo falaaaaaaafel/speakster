@@ -64,7 +64,7 @@ CITIES = {
             "the": "one white porcelain cup of clear amber tea on a saucer, a slice of lemon beside it",
             "croissant": "one golden flaky butter croissant on a small white plate",
             "jus": "one tall clear glass full of fresh orange juice, half an orange beside it",
-            "eau": "one glass carafe of clear water and one full drinking glass",
+            "eau": "one plain straight drinking glass filled with clear still water, completely transparent and colourless, a little light sparkling in it",
             "tarte": "one slice of a rose pink praline tart on a small white plate, a speciality of Lyon",
             "baguette": "one long golden baguette wrapped in a strip of brown paper",
             "guignol": "one traditional wooden glove puppet of Lyon with a round smiling face, a black flat hat, a pigtail and a brown jacket",

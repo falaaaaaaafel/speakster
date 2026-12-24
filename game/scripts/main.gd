@@ -525,7 +525,7 @@ func _return_colours(place: String) -> void:
 	App.sound("wings", -10)
 	_state = App.chapter()
 	_colours(_state)
-	await get_tree().create_timer(1.6 if not App.test else 0.05).timeout
+	await get_tree().create_timer(1.6 if not App.hasty else 0.05).timeout
 	player.look_at_person(camille)
 	player.facing = atan2(at.x - player.position.x, at.z - player.position.z)
 	eye.follow(player, true)
@@ -738,7 +738,7 @@ func finale() -> void:
 	call_out("look")
 	lyon.party.visible = true
 	var t := create_tween()
-	var long := 0.1 if App.test or App.settings.still else 7.0
+	var long := 0.1 if App.hasty or App.settings.still else 7.0
 	t.tween_method(func(v):
 		RenderingServer.global_shader_parameter_set("bloom", v)
 		lyon.colour_signs({}, v), 0.0, 1.0, long)
@@ -753,7 +753,7 @@ func finale() -> void:
 	player.figure.play("dance")
 	player.set_physics_process(false)
 	eye.glide(Vector3(3.4, 2.1, 19.2), Vector3(-0.6, 1.4, 12.6), 58)
-	await get_tree().create_timer(0.05 if App.test else 5.0).timeout
+	await get_tree().create_timer(0.05 if App.hasty else 5.0).timeout
 	var s := Sheet.new()
 	layer.add_child(s)
 	var stamp := Stamp.new("LYON", "BAB 1", Color("7d2140"), 210)
@@ -798,7 +798,7 @@ func go_out() -> void:
 
 
 func _through(room: Room, quick := false) -> void:
-	await curtain(true, 0.05 if quick or App.test else 0.3)
+	await curtain(true, 0.05 if quick or App.hasty else 0.3)
 	if player.riding:
 		ride(false)
 	var from := inside
@@ -824,7 +824,7 @@ func _through(room: Room, quick := false) -> void:
 		player.place(out, from.rotation.y if from else 0.0)
 		camille.place(out + Vector3(1.0, 0, 0.6), 0.0)
 	eye.follow(player, true)
-	await curtain(false, 0.05 if App.test else 0.35)
+	await curtain(false, 0.05 if App.hasty else 0.35)
 
 
 func ride(on: bool) -> void:
@@ -856,7 +856,7 @@ func sit(at: Vector3) -> void:
 		call_out("nice")
 	await _any_key()
 	player.figure.once("stand_up")
-	await get_tree().create_timer(0.05 if App.test else 0.7).timeout
+	await get_tree().create_timer(0.05 if App.hasty else 0.7).timeout
 	player.figure.position = Vector3.ZERO
 	player.set_physics_process(true)
 	player.place(stand, turn)

@@ -98,7 +98,10 @@ func turned(m: Material, foot: Vector3, outline: Array, sides := 10, tile := 1.0
 				var angle: float = t[1] if i in [1, 2] else t[0]
 				p.v.append(at * spots[i])
 				p.n.append((at.basis * Vector3(cos(angle) * slope.x, slope.y, -sin(angle) * slope.x)).normalized())
-				p.u.append(Vector2(angle / TAU * maxf(1, roundf(TAU * maxf(a.x, b.x) / tile)), -spots[i].y / tile))
+				if slope.y > 0.9: # lies flat, so the picture is laid on from above
+					p.u.append(Vector2(spots[i].x - foot.x, spots[i].z - foot.z) / tile)
+				else:
+					p.u.append(Vector2(angle / TAU * maxf(1, roundf(TAU * maxf(a.x, b.x) / tile)), -spots[i].y / tile))
 				p.w.append(Vector2.ZERO)
 				p.c.append(_shade(m, lerpf(low, 1.0, clampf(spots[i].y - foot.y, 0, 1))))
 

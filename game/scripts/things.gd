@@ -162,9 +162,9 @@ static func wheel(m: Mason, centre: Vector3) -> void:
 
 ## A bowl of water on a pillar in an eight-sided basin.
 static func fountain(m: Mason, foot: Vector3) -> void:
-	m.turned(stone(), foot, [Vector2(2.3, 0), Vector2(2.3, 0.12), Vector2(2.05, 0.14), Vector2(2.05, 0.62), Vector2(2.15, 0.70), Vector2(1.8, 0.72), Vector2(1.75, 0.5)], 8, 1.2, 0.8)
-	var pool := Mason.paint("water", {tone = Color(0.75, 0.95, 0.95)})
-	m.turned(pool, foot, [Vector2(1.78, 0.56), Vector2(0.0, 0.57)], 8, 2.0)
+	m.turned(stone(), foot, [Vector2(2.3, 0), Vector2(2.3, 0.12), Vector2(2.05, 0.14), Vector2(2.05, 0.62), Vector2(2.15, 0.70), Vector2(1.8, 0.72), Vector2(1.75, 0.5)], 12, 1.2, 0.62)
+	var pool := Mason.paint("water", {tone = Color(0.62, 0.74, 0.92)})
+	m.turned(pool, foot, [Vector2(1.78, 0.56), Vector2(0.0, 0.57)], 12, 2.0)
 	m.turned(pool, foot, [Vector2(0.9, 1.80), Vector2(0.0, 1.81)], 12, 2.0)
 	m.turned(stone(), foot, [Vector2(0.5, 0.3), Vector2(0.45, 0.7), Vector2(0.2, 0.9), Vector2(0.26, 1.2), Vector2(0.16, 1.5), Vector2(0.95, 1.75), Vector2(1.0, 1.85), Vector2(0.88, 1.83), Vector2(0.2, 1.72), Vector2(0.18, 2.1), Vector2(0.3, 2.3), Vector2(0.12, 2.5), Vector2(0.16, 2.7), Vector2(0.0, 2.85)], 12, 0.8)
 	m.solid(foot, Vector3(4.2, 1.2, 4.2))

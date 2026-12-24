@@ -309,7 +309,7 @@ text = "Bonjour ! Vous voulez un vélo ?"
 meaning = "Halo! Anda mau sepeda?"
 mood = "friendly"
 replies = [
-  { text = "Bonjour ! Oui, je cherche du travail.", meaning = "Halo! Ya, saya mencari pekerjaan.", mood = "friendly", next = "b" },
+  { text = "Bonjour ! Oui, un vélo, s'il vous plaît.", meaning = "Halo! Ya, satu sepeda.", mood = "friendly", next = "b" },
   { text = "Salut ! Oui, un vélo.", meaning = "Hai! Ya, satu sepeda.", mood = "friendly", next = "b", slip = "Paul memakai vous dan belum mengenalmu. Bonjour dan s'il vous plaît lebih cocok daripada Salut." },
 ]
 [[talks.dialog.nodes]]

@@ -93,6 +93,13 @@
    "happy": "Oh, génial ! Je suis tellement contente pour toi !",
    "surprised": "Quoi ? Vraiment ? Toi aussi, tu viens d'Indonésie ?",
    "sorry": "Je suis vraiment désolée. Je suis encore en retard."
+  },
+  "citizens": {
+   "renaud": "Je m'appelle Madame Renaud. Le pain est sur la table, à côté du beurre.",
+   "paul": "Je m'appelle Paul. Les vélos sont sur la place, à côté de la fontaine.",
+   "antoine": "Je m'appelle Antoine. Le café est au coin de la rue, en face du pont.",
+   "lea": "Je m'appelle Léa. La porte est au bout de la rue, à côté de l'école.",
+   "girard": "Je m'appelle Monsieur Girard. Les livres sont au premier étage, près de la fenêtre."
   }
  },
  "zh": {

@@ -21,6 +21,7 @@ var pack: Dictionary
 var keys: Dictionary
 var settings := {look = {}, begun = false, quality = "", volume = 0.9, music = 0.5, still = false, mouse = 1.0, hand = [], meaning = false, big = false}
 var test := false # nothing is saved while a test runs
+var hasty := false # a test that does not wait for long pictures
 var clock := -1.0 # a fixed day for tests
 var _voice: AudioStreamPlayer
 var _music: AudioStreamPlayer

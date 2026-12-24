@@ -185,7 +185,7 @@ func _draw_map(c: Control) -> void:
 		c.draw_style_box(Ui.box(Color(Ui.CARD, 0.94), Ui.GOLD, 1, 5, Vector2.ZERO), Rect2(p + Vector2(-w / 2 - 9, below - 20), Vector2(w + 18, 27)))
 		c.draw_string(f, p + Vector2(-w / 2, below), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Ui.INK)
 	if goal != Vector3.INF:
-		var g: Vector2 = spot.call(goal)
+		var g: Vector2 = spot.call(goal) + Vector2(0, 26 if goal.x < 0 else -26) # beside the name, not on it
 		c.draw_colored_polygon(PackedVector2Array([g + Vector2(0, -15), g + Vector2(10, 0), g + Vector2(0, 15), g + Vector2(-10, 0)]), Ui.RED)
 		c.draw_colored_polygon(PackedVector2Array([g + Vector2(0, -9), g + Vector2(6, 0), g + Vector2(0, 9), g + Vector2(-6, 0)]), Ui.LEAF)
 	var me: Vector2 = spot.call(where)
@@ -206,7 +206,7 @@ func _cards() -> void:
 		var card: Dictionary = App.unit.cards[k]
 		var mine: bool = card.id in earned
 		var f := Frame.new(Vector2(20, 18), Ui.CARD if mine else Color("e4d7b8"), mine)
-		f.custom_minimum_size = Vector2(258, 208)
+		f.custom_minimum_size = Vector2(246, 208)
 		var column := VBoxContainer.new()
 		if mine:
 			column.add_child(Ui.label(card.text, 25, Ui.RED, "display"))

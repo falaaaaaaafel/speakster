@@ -17,6 +17,7 @@ var _seen := {} # pages that came up
 func _ready() -> void:
 	clumsy = "clumsy" in OS.get_cmdline_user_args()
 	App.test = true
+	App.hasty = true
 	App.settings = App.settings.duplicate(true)
 	App.settings.still = true
 	App.settings.quality = "light"

@@ -67,7 +67,17 @@ func _step(step: String, what: String) -> void:
 			main._colours(state)
 			await _wait(0.4)
 			return
+		"know": # learns both lessons without a mistake
+			for part in 2:
+				App.core.start(App.LANGUAGE, "lesson", "", App.now())
+				while App.core.screen() != "":
+					App.core.finish(App.uid(), App.now(), true, false, false)
+			return
 		"bag":
+			for c in main.layer.get_children():
+				if c is Bag:
+					c.closed.emit()
+			await _wait(0.6)
 			main.open_bag(what)
 			await _wait(1.6)
 		"inside":
@@ -80,6 +90,24 @@ func _step(step: String, what: String) -> void:
 			await _wait(2.5)
 		"meet":
 			main.meet(what)
+			await _wait(2.5)
+		"duel":
+			main.duel()
+			await _wait(3.5)
+		"ride":
+			main.player.place(Vector3(6, 0, 4), 0.0)
+			main.ride(true)
+			Input.action_press("forward")
+			await _wait(2.5)
+			await _shoot("riding")
+			Input.action_release("forward")
+			return
+		"act": # presses the key at whatever is offered here
+			await _wait(0.5)
+			if main._near:
+				main._near.act.call()
+			else:
+				push_error("nothing is offered here")
 			await _wait(2.5)
 		"lesson":
 			main.lesson("lesson")
