@@ -271,6 +271,30 @@ def city(name: str) -> list[dict]:
     return out
 
 
+#: The people of the street in Lyon: who they are and what they wear.
+CITIZENS = {
+    "renaud": "a cheerful French baker, a woman of about fifty-five with a round kind face and grey-brown hair in a bun, wearing a white apron over a modern ochre yellow dress, a small wheat ear pattern on the collar",
+    "paul": "a cheerful French bicycle mechanic, a man of about thirty-five with short dark curly hair and a short beard, wearing a modern moss green work shirt with rolled sleeves and brown trousers with braces",
+    "antoine": "a calm French café owner, a man of about fifty with short greying hair and a neat moustache, wearing a white shirt, a dark red waistcoat with a fine silk pattern and a long dark apron",
+    "lea": "a playful French student, a young woman of about twenty-two with a black bob haircut and light brown skin, wearing a modern teal pullover, a mustard yellow scarf and a satchel strap across the shoulder",
+    "girard": "a dignified old French bookseller, a man of about seventy with white hair, a short white beard and thin round glasses, wearing a modern dark blue velvet jacket, a cream shirt and a burgundy silk scarf",
+}
+MOODS = {
+    "happy": "now laughing with joy, eyes bright",
+    "puzzled": "now puzzled, one eyebrow raised, head tilted a little, lips closed",
+}
+
+
+def citizens() -> list[dict]:
+    out = []
+    for name, who in CITIZENS.items():
+        first = f"{name}-friendly.png"
+        out.append({"file": first, "w": 640, "h": 768, "prompt": PORTRAIT.format(who + ", smiling gently, both arms relaxed")})
+        moods = MOODS | ({"reserved": "now serious and distant, a firm closed mouth, looking down his nose"} if name == "girard" else {})
+        out += [{"file": f"{name}-{mood}.png", "w": 640, "h": 768, "ref": [first], "prompt": SAME + how + "."} for mood, how in moods.items()]
+    return out
+
+
 def travellers() -> list[dict]:
     out = []
     still = "The same painting of the same person in exactly the same position, same pose, same size, same plain light cream background, "
@@ -309,7 +333,7 @@ def world() -> list[dict]:
 
 def main() -> None:
     out, *names = sys.argv[1:]
-    groups = {"french": city("french"), "traveller": travellers(), "world": world(), **{c: city(c) for c in CITIES if c != "french"}}
+    groups = {"french": city("french"), "citizens": citizens(), "traveller": travellers(), "world": world(), **{c: city(c) for c in CITIES if c != "french"}}
     jobs = [j for n in names or groups for j in groups[n]]
     pathlib.Path(out).write_text(json.dumps(jobs, indent=1, ensure_ascii=False))
     print(len(jobs), "pictures")

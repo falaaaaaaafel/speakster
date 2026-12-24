@@ -12,6 +12,7 @@ static var palettes: Dictionary
 var body: String
 var skeleton: Skeleton3D
 var player: AnimationPlayer
+var paints: Array[ShaderMaterial] = []
 
 
 ## `colours` names slots such as "hair" and the colour that they get; other slots keep their own.
@@ -28,7 +29,8 @@ func _init(kind := "man-shirt", colours := {}, scarf := Color.TRANSPARENT) -> vo
 	add_child(figure)
 	skeleton = figure.find_children("*", "Skeleton3D", true, false)[0]
 	var shape: MeshInstance3D = figure.find_children("*", "MeshInstance3D", true, false)[0]
-	shape.material_override = _paint(palettes[kind], colours)
+	paints.append(_paint(palettes[kind], colours))
+	shape.material_override = paints[0]
 	if scarf.a > 0:
 		var cloth: Node3D = load(FOLDER + "scarf.glb").instantiate()
 		var drape: MeshInstance3D = cloth.find_children("*", "MeshInstance3D", true, false)[0]
@@ -36,7 +38,8 @@ func _init(kind := "man-shirt", colours := {}, scarf := Color.TRANSPARENT) -> vo
 		drape.get_parent().remove_child(drape)
 		skeleton.add_child(drape)
 		drape.skeleton = NodePath("..")
-		drape.material_override = _paint([{"slot": "scarf", "colour": [scarf.r, scarf.g, scarf.b]}], {"scarf": scarf})
+		paints.append(_paint([{"slot": "scarf", "colour": [scarf.r, scarf.g, scarf.b]}], {"scarf": scarf}))
+		drape.material_override = paints[1]
 		cloth.free()
 	player = AnimationPlayer.new()
 	figure.add_child(player)
@@ -56,6 +59,46 @@ static func _paint(slots: Array, colours: Dictionary) -> ShaderMaterial:
 	palette.resize(16)
 	paint.set_shader_parameter("palette", palette)
 	return paint
+
+
+## People of the painting get their colours from the place where they stand. The traveller and
+## the companion always have theirs.
+func keep_colour() -> void:
+	for p in paints:
+		p.set_shader_parameter("own_life", 1.0)
+
+
+## Puts something on a joint, such as a scarf around the neck. Colours come from `paint_one`.
+func wear(joint: String, thing: Node3D) -> void:
+	var hook := BoneAttachment3D.new()
+	hook.bone_name = joint
+	skeleton.add_child(hook)
+	hook.add_child(thing)
+
+
+## A silk scarf around the neck.
+func neck_scarf(colour: Color) -> void:
+	var cloth := MeshInstance3D.new()
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.052
+	ring.outer_radius = 0.105
+	ring.rings = 12
+	ring.ring_segments = 6
+	cloth.mesh = ring
+	cloth.position = Vector3(0, 0.02, 0.005)
+	cloth.rotation.x = 0.25
+	cloth.scale = Vector3(1, 1.15, 1)
+	cloth.material_override = dye(colour)
+	wear("neck", cloth)
+
+
+## One plain colour in the painter's manner.
+func dye(colour: Color) -> ShaderMaterial:
+	var p := _paint([{"slot": "all", "colour": [0, 0, 0]}], {"all": colour})
+	p.set_shader_parameter("single", true)
+	p.set_shader_parameter("own_life", paints[0].get_shader_parameter("own_life"))
+	paints.append(p)
+	return p
 
 
 func play(movement: String, speed := 1.0) -> void:

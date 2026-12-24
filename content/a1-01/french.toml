@@ -231,7 +231,7 @@ sounds = "a warm, lively woman of about fifty-five with a slightly low, round vo
 [[citizens]]
 id = "paul"
 name = "Paul"
-role = "penyewa sepeda"
+role = "pemilik rental sepeda"
 voice = "fr_paul"
 sounds = "a cheerful, energetic man of about thirty-five with a bright voice"
 [[citizens]]
@@ -268,13 +268,13 @@ text = "Bonjour !"
 meaning = "Halo!"
 mood = "friendly"
 replies = [
-  { text = "Bonjour ! Une baguette, s'il vous plaît.", meaning = "Halo! Satu baguette, tolong.", mood = "friendly", next = "b" },
-  { text = "Une baguette, s'il vous plaît.", meaning = "Satu baguette, tolong.", mood = "friendly", next = "c", slip = "Ia menyapamu, jadi balas dulu sapaannya. Di toko Prancis, Bonjour datang sebelum pesanan." },
+  { text = "Bonjour ! Une baguette, s'il vous plaît.", meaning = "Halo! Minta satu baguette, ya.", mood = "friendly", next = "b" },
+  { text = "Une baguette, s'il vous plaît.", meaning = "Minta satu baguette, ya.", mood = "friendly", next = "c", slip = "Ia menyapamu, jadi balas dulu sapaannya. Di toko Prancis, Bonjour datang sebelum pesanan." },
 ]
 [[talks.dialog.nodes]]
 id = "c"
-text = "D'abord, bonjour !"
-meaning = "Pertama-tama, halo dulu!"
+text = "D'abord, on dit bonjour !"
+meaning = "Bilang halo dulu, ya!"
 mood = "friendly"
 replies = [
   { text = "Bonjour, madame !", meaning = "Halo, Bu!", mood = "friendly", next = "b" },
@@ -282,11 +282,11 @@ replies = [
 [[talks.dialog.nodes]]
 id = "b"
 text = "Voilà, une baguette. Bonne journée !"
-meaning = "Ini dia, satu baguette. Semoga harimu menyenangkan!"
+meaning = "Ini dia, satu baguette. Semoga hari Anda menyenangkan!"
 mood = "happy"
 replies = [
   { text = "Merci ! Au revoir !", meaning = "Terima kasih! Sampai jumpa!", mood = "friendly", next = "d" },
-  { text = "Salut !", meaning = "Dah!", mood = "friendly", next = "d", slip = "Salut hanya untuk teman. Kepada penjual, pakai Au revoir." },
+  { text = "Salut !", meaning = "Dah!", mood = "friendly", next = "d", slip = "Salut terlalu akrab untuk penjual yang baru kamu temui. Pakai Au revoir." },
 ]
 [[talks.dialog.nodes]]
 id = "d"
@@ -301,7 +301,7 @@ title = "Meminjam sepeda"
 goal = "Sebutkan nama dan asalmu supaya bisa meminjam sepeda."
 gives = "bike"
 [talks.dialog]
-scene = "Tempat sewa sepeda di pinggir jalan. Paul belum mengenalmu, jadi ia memakai vous."
+scene = "Tempat sewa sepeda di alun-alun. Paul belum mengenalmu, jadi ia memakai vous."
 start = "a"
 [[talks.dialog.nodes]]
 id = "a"
@@ -309,7 +309,7 @@ text = "Bonjour ! Vous voulez un vélo ?"
 meaning = "Halo! Anda mau sepeda?"
 mood = "friendly"
 replies = [
-  { text = "Bonjour ! Oui, s'il vous plaît.", meaning = "Halo! Ya, tolong.", mood = "friendly", next = "b" },
+  { text = "Bonjour ! Oui, je cherche du travail.", meaning = "Halo! Ya, saya mencari pekerjaan.", mood = "friendly", next = "b" },
   { text = "Salut ! Oui, un vélo.", meaning = "Hai! Ya, satu sepeda.", mood = "friendly", next = "b", slip = "Paul memakai vous dan belum mengenalmu. Bonjour dan s'il vous plaît lebih cocok daripada Salut." },
 ]
 [[talks.dialog.nodes]]
@@ -327,7 +327,7 @@ text = "D'accord. Et votre nom ?"
 meaning = "Baik. Dan nama Anda?"
 mood = "friendly"
 replies = [
-  { text = "Je m'appelle Budi.", meaning = "Nama saya Budi.", mood = "friendly", next = "d" },
+  { text = "Je m'appelle Budi.", meaning = "Nama saya Budi.", mood = "friendly", next = "e" },
 ]
 [[talks.dialog.nodes]]
 id = "d"
@@ -366,7 +366,7 @@ text = "Bonjour et bienvenue ! Vous cherchez du travail ?"
 meaning = "Halo dan selamat datang! Anda mencari pekerjaan?"
 mood = "friendly"
 replies = [
-  { text = "Bonjour ! Oui, s'il vous plaît.", meaning = "Halo! Ya, tolong.", mood = "friendly", next = "b" },
+  { text = "Bonjour ! Oui, je cherche du travail.", meaning = "Halo! Ya, saya mencari pekerjaan.", mood = "friendly", next = "b" },
 ]
 [[talks.dialog.nodes]]
 id = "b"
@@ -406,8 +406,8 @@ text = "Salut ! Tu viens d'où ?"
 meaning = "Hai! Kamu berasal dari mana?"
 mood = "friendly"
 replies = [
-  { text = "Salut ! Je viens d'Indonésie.", meaning = "Hai! Saya berasal dari Indonesia.", mood = "friendly", next = "c" },
-  { text = "Salut ! Je m'appelle Budi.", meaning = "Hai! Nama saya Budi.", mood = "friendly", next = "b", slip = "Ia menanyakan asalmu. D'où berarti “dari mana”, jadi jawab dengan Je viens de." },
+  { text = "Salut ! Je viens d'Indonésie.", meaning = "Hai! Aku berasal dari Indonesia.", mood = "friendly", next = "c" },
+  { text = "Salut ! Je m'appelle Budi.", meaning = "Hai! Namaku Budi.", mood = "friendly", next = "b", slip = "Ia menanyakan asalmu. D'où berarti “dari mana”, jadi jawab dengan Je viens d'Indonésie." },
 ]
 [[talks.dialog.nodes]]
 id = "b"
@@ -415,16 +415,16 @@ text = "Enchantée, Budi ! Et tu viens d'où ?"
 meaning = "Senang berkenalan, Budi! Dan kamu berasal dari mana?"
 mood = "friendly"
 replies = [
-  { text = "Je viens d'Indonésie.", meaning = "Saya berasal dari Indonesia.", mood = "friendly", next = "c" },
+  { text = "Je viens d'Indonésie.", meaning = "Aku berasal dari Indonesia.", mood = "friendly", next = "c" },
 ]
 [[talks.dialog.nodes]]
 id = "c"
-text = "Super ! Moi, je viens de Lyon. Tu connais la traboule ?"
-meaning = "Keren! Kalau aku dari Lyon. Kamu tahu traboule?"
+text = "Super ! Moi, je viens de Lyon. Il y a une traboule ici. Tu connais ?"
+meaning = "Keren! Kalau aku dari Lyon. Di sini ada traboule. Kamu tahu?"
 mood = "happy"
 replies = [
   { text = "Non. C'est où ?", meaning = "Belum. Di mana itu?", mood = "friendly", next = "e" },
-  { text = "Comment tu t'appelles ?", meaning = "Siapa namamu?", mood = "friendly", next = "d" },
+  { text = "Au fait, comment tu t'appelles ?", meaning = "Ngomong-ngomong, siapa namamu?", mood = "friendly", next = "d" },
 ]
 [[talks.dialog.nodes]]
 id = "d"
@@ -437,7 +437,7 @@ replies = [
 [[talks.dialog.nodes]]
 id = "e"
 text = "C'est là, la porte verte ! Regarde !"
-meaning = "Di sana, pintu hijau! Lihat!"
+meaning = "Itu, pintu yang hijau! Lihat!"
 mood = "happy"
 replies = [
   { text = "Merci, Léa ! À plus tard !", meaning = "Terima kasih, Léa! Sampai nanti!", mood = "happy", next = "f" },
@@ -460,8 +460,8 @@ scene = "Toko buku tua. Monsieur Girard mengeluarkan sesuatu dari laci."
 start = "a"
 [[talks.dialog.nodes]]
 id = "a"
-text = "Bonjour ! Vous aimez les livres ?"
-meaning = "Halo! Anda suka buku?"
+text = "Ah, bonjour, Budi ! Vous aimez les livres ?"
+meaning = "Ah, halo, Budi! Anda suka buku?"
 mood = "friendly"
 replies = [
   { text = "Bonjour, monsieur ! Oui, beaucoup.", meaning = "Halo, Pak! Ya, suka sekali.", mood = "friendly", next = "b" },
@@ -474,20 +474,20 @@ meaning = "Kalau begitu, lihat! Ini Guignol."
 mood = "friendly"
 replies = [
   { text = "Oh ! Bonjour, Guignol !", meaning = "Oh! Halo, Guignol!", mood = "surprised", next = "d" },
-  { text = "Il vient d'où ?", meaning = "Ia berasal dari mana?", mood = "friendly", next = "c" },
+  { text = "Il vient d'où ?", meaning = "Dia berasal dari mana?", mood = "friendly", next = "c" },
 ]
 [[talks.dialog.nodes]]
 id = "c"
 text = "Il vient de Lyon, comme moi !"
-meaning = "Ia berasal dari Lyon, seperti saya!"
+meaning = "Dia berasal dari Lyon, seperti saya!"
 mood = "happy"
 replies = [
   { text = "Bonjour, Guignol !", meaning = "Halo, Guignol!", mood = "happy", next = "d" },
 ]
 [[talks.dialog.nodes]]
 id = "d"
-text = "Ha, il est content ! Bonne journée !"
-meaning = "Ha, ia senang! Semoga harimu menyenangkan!"
+text = "Ah, il est content ! Bonne journée !"
+meaning = "Ah, dia senang! Semoga hari Anda menyenangkan!"
 mood = "happy"
 replies = [
   { text = "Merci, monsieur. Au revoir !", meaning = "Terima kasih, Pak. Sampai jumpa!", mood = "friendly", next = "e" },
@@ -533,58 +533,58 @@ meaning = "pai"
 words = ["tarte"]
 [[job.orders]]
 id = "one"
-citizen = "lea"
+citizen = "renaud"
 text = "Bonjour ! Un café, s'il vous plaît."
-meaning = "Halo! Satu kopi, tolong."
+meaning = "Halo! Minta satu kopi, ya."
 mood = "friendly"
 wants = ["cafe"]
 [[job.orders]]
 id = "two"
 citizen = "girard"
 text = "Bonjour ! Un thé, s'il vous plaît."
-meaning = "Halo! Satu teh, tolong."
+meaning = "Halo! Minta satu teh, ya."
 mood = "friendly"
 wants = ["the"]
 [[job.orders]]
 id = "three"
 citizen = "paul"
 text = "Bonjour ! Un café et un croissant, s'il vous plaît."
-meaning = "Halo! Satu kopi dan satu kroisan, tolong."
+meaning = "Halo! Minta satu kopi dan satu kroisan, ya."
 mood = "friendly"
 wants = ["cafe", "croissant"]
 [[job.orders]]
 id = "four"
-citizen = "lea"
-text = "Un jus d'orange, s'il vous plaît."
-meaning = "Satu jus jeruk, tolong."
+citizen = "girard"
+text = "Bonjour ! Un jus d'orange, s'il vous plaît."
+meaning = "Halo! Minta satu jus jeruk, ya."
 mood = "friendly"
 wants = ["jus"]
 [[job.orders]]
 id = "five"
 citizen = "renaud"
-text = "Je voudrais une part de tarte, s'il vous plaît."
-meaning = "Saya mau sepotong pai, tolong."
+text = "Bonjour ! Je voudrais une part de tarte, s'il vous plaît."
+meaning = "Halo! Saya mau minta sepotong pai, ya."
 mood = "friendly"
 wants = ["tarte"]
 [[job.orders]]
 id = "six"
 citizen = "paul"
-text = "Deux cafés, s'il vous plaît."
-meaning = "Dua kopi, tolong."
+text = "Bonjour ! Deux cafés, s'il vous plaît."
+meaning = "Halo! Minta dua kopi, ya."
 mood = "friendly"
 wants = ["cafe", "cafe"]
 [[job.orders]]
 id = "seven"
 citizen = "renaud"
 text = "Bonjour ! Un thé et un croissant, s'il vous plaît."
-meaning = "Halo! Satu teh dan satu kroisan, tolong."
+meaning = "Halo! Minta satu teh dan satu kroisan, ya."
 mood = "friendly"
 wants = ["the", "croissant"]
 [[job.orders]]
 id = "eight"
 citizen = "girard"
-text = "Une carafe d'eau, s'il vous plaît."
-meaning = "Satu teko air, tolong."
+text = "Bonjour ! Une carafe d'eau, s'il vous plaît."
+meaning = "Halo! Minta satu teko air, ya."
 mood = "friendly"
 wants = ["eau"]
 
@@ -617,7 +617,7 @@ id = "bike"
 kind = "talk"
 target = "bike"
 title = "Dua roda di tepi sungai"
-text = "Paul menyewakan sepeda di alun-alun. Sebutkan nama dan asalmu supaya boleh meminjam satu."
+text = "Paul menyewakan sepeda di alun-alun dekat sungai. Sebutkan nama dan asalmu supaya boleh meminjam satu."
 place = "bikes"
 needs = ["class"]
 [[quests]]
@@ -648,7 +648,7 @@ optional = true
 id = "duel"
 kind = "duel"
 title = "Penjaga halaman terakhir"
-text = "Monsieur Girard menyimpan halaman terakhir lukisan ini di toko bukunya. Ia tidak lagi percaya kepada orang asing. Buka hatinya dengan kata-katamu."
+text = "Monsieur Girard menyimpan halaman terakhir lukisan ini di toko bukunya. Ia tidak lagi mudah percaya kepada orang yang belum dikenalnya. Buka hatinya dengan kata-katamu."
 place = "books"
 needs = ["bread", "bike", "shift"]
 [[quests]]
@@ -745,16 +745,16 @@ id = "two"
 text = "Hm, bonjour. On se connaît ?"
 meaning = "Hm, halo. Kita saling kenal?"
 moment = "name"
-hint = "Ia belum tahu siapa kamu. Perkenalkan dirimu."
+hint = "On se connaît ? berarti “Kita saling kenal?”. Ia belum tahu siapa kamu, jadi perkenalkan dirimu."
 replies = [
   { text = "Non, monsieur. Je m'appelle Budi.", meaning = "Belum, Pak. Nama saya Budi." },
-  { text = "Oui, monsieur. Bonne journée !", meaning = "Ya, Pak. Semoga harimu menyenangkan!", slip = "Kalian belum saling kenal, dan Bonne journée diucapkan saat berpisah." },
+  { text = "Oui, monsieur. Bonne journée !", meaning = "Ya, Pak. Semoga hari Anda menyenangkan!", slip = "Kalian belum saling kenal, dan Bonne journée diucapkan saat berpisah." },
   { text = "Comment tu t'appelles ?", meaning = "Siapa namamu?", slip = "Ia bertanya lebih dulu. Lagi pula, kepada Monsieur Girard pakai vous, bukan tu." },
 ]
 [[duel.turns]]
 id = "three"
-text = "Et vous arrivez d'où, Budi ?"
-meaning = "Dan Anda datang dari mana, Budi?"
+text = "Et vous venez d'où, Budi ?"
+meaning = "Dan Anda berasal dari mana, Budi?"
 moment = "origin"
 hint = "D'où berarti “dari mana”."
 replies = [
@@ -767,7 +767,7 @@ id = "four"
 text = "C'est loin, l'Indonésie ! Vous parlez français ?"
 meaning = "Indonesia itu jauh! Anda bisa berbahasa Prancis?"
 mood = "surprised"
-hint = "Français berarti “bahasa Prancis”. Jawab dengan jujur."
+hint = "Vous parlez français ? berarti “Anda bisa berbahasa Prancis?”. Un peu berarti “sedikit”."
 replies = [
   { text = "Oui, un peu.", meaning = "Ya, sedikit." },
   { text = "Non, merci.", meaning = "Tidak, terima kasih.", slip = "Non, merci menolak tawaran. Ia bertanya apakah kamu bisa berbahasa Prancis." },
@@ -779,7 +779,7 @@ text = "Et moi, vous connaissez mon nom ?"
 meaning = "Kalau saya, Anda tahu nama saya?"
 mood = "friendly"
 moment = "ask"
-hint = "Nom berarti “nama”. Tanyakan dengan bentuk yang sopan."
+hint = "Mon nom berarti “nama saya”, jadi ia bicara tentang namanya sendiri. Tanyakan dengan bentuk yang sopan."
 replies = [
   { text = "Non. Comment vous appelez-vous, monsieur ?", meaning = "Belum. Siapa nama Anda, Pak?" },
   { text = "Non. Comment tu t'appelles ?", meaning = "Belum. Siapa namamu?", slip = "Kepada orang yang belum akrab, pakai vous: Comment vous appelez-vous ?" },
@@ -791,11 +791,11 @@ text = "Je m'appelle Girard. Alors, vous cherchez un livre ?"
 meaning = "Nama saya Girard. Jadi, Anda mencari buku?"
 mood = "friendly"
 moment = "request"
-hint = "Livre berarti “buku”. Mintalah dengan sopan."
+hint = "Livre berarti “buku”, dan sur berarti “tentang”. Mintalah dengan sopan."
 replies = [
-  { text = "Oui, un livre sur Lyon, s'il vous plaît.", meaning = "Ya, buku tentang Lyon, tolong." },
-  { text = "Oui, une baguette, s'il vous plaît.", meaning = "Ya, satu baguette, tolong.", slip = "Ini toko buku. Livre berarti buku." },
-  { text = "Oui. Donnez !", meaning = "Ya. Berikan!", slip = "Itu terdengar seperti perintah. Tambahkan s'il vous plaît saat meminta." },
+  { text = "Oui, un livre sur Lyon, s'il vous plaît.", meaning = "Ya, saya minta buku tentang Lyon." },
+  { text = "Oui, une baguette, s'il vous plaît.", meaning = "Ya, saya minta satu baguette.", slip = "Ini toko buku. Livre berarti buku." },
+  { text = "Oui. Donnez !", meaning = "Ya. Berikan!", slip = "Itu terdengar seperti perintah. Sebutkan apa yang kamu minta, lalu tambahkan s'il vous plaît." },
 ]
 [[duel.turns]]
 id = "seven"
@@ -806,16 +806,16 @@ moment = "thank"
 hint = "Cadeau berarti “hadiah”."
 replies = [
   { text = "Oh, merci beaucoup, monsieur !", meaning = "Oh, terima kasih banyak, Pak!" },
-  { text = "C'est combien ?", meaning = "Berapa harganya?", slip = "Cadeau berarti hadiah, jadi tidak ada harganya." },
+  { text = "C'est combien ?", meaning = "Berapa harganya?", slip = "Cadeau berarti hadiah, jadi kamu tidak perlu membayar." },
   { text = "Enchanté, monsieur.", meaning = "Senang berkenalan, Pak.", slip = "Enchanté diucapkan saat berkenalan. Untuk hadiah, ucapkan terima kasih." },
 ]
 [[duel.turns]]
 id = "eight"
 text = "Revenez me voir, Budi. À bientôt !"
-meaning = "Datanglah lagi menemui saya, Budi. Sampai bertemu lagi!"
+meaning = "Mampir lagi, ya, Budi. Sampai bertemu lagi!"
 mood = "happy"
 moment = "leave"
-hint = "Ia sedang berpamitan."
+hint = "À bientôt berarti “sampai bertemu lagi”. Ia sedang berpamitan."
 replies = [
   { text = "Au revoir, monsieur. Bonne journée !", meaning = "Sampai jumpa, Pak. Semoga hari Anda menyenangkan!" },
   { text = "Bonjour, monsieur.", meaning = "Halo, Pak.", slip = "Bonjour membuka percakapan. Sekarang kalian berpisah." },
@@ -825,7 +825,7 @@ replies = [
 [[calls]]
 id = "go"
 text = "On y va ?"
-meaning = "Ayo berangkat?"
+meaning = "Yuk, kita berangkat?"
 mood = "friendly"
 [[calls]]
 id = "here"

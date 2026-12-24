@@ -6,7 +6,7 @@ uniform sampler2D painting : source_color, repeat_enable, filter_linear_mipmap_a
 uniform float glass = 0.0; // how much the dark panes of a window shine at night
 uniform float cut = 0.0; // pictures with holes
 uniform float sway = 0.0; // leaves and cloth in the wind
-uniform vec4 tone : source_color = vec4(1.0);
+uniform vec4 glow : source_color = vec4(0.0); // lamps at night
 global uniform float night;
 varying vec3 world;
 varying vec3 facing;
@@ -26,17 +26,20 @@ void fragment() {
 		ALPHA = p.a;
 		ALPHA_SCISSOR_THRESHOLD = 0.5;
 	}
-	vec3 c = p.rgb * tone.rgb * COLOR.rgb;
+	vec3 c = p.rgb * COLOR.rgb * 2.0;
 	// The same painting twice at another size hides that it repeats.
-	c *= 0.90 + 0.20 * strokes(world, facing, 0.11);
-	ALBEDO = c;
+	float stroke = strokes(world, facing, 0.11);
+	c *= 0.90 + 0.20 * stroke;
+	vec2 life = alive(world, stroke);
+	ALBEDO = mix(underdrawing(c), c, life.x);
+	EMISSION = vec3(1.0, 0.72, 0.30) * life.y * 1.4 + glow.rgb * glow.a * (0.15 + night * 2.4) * life.x;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
 	if (glass > 0.0) {
 		float pane = smoothstep(0.30, 0.10, max(p.r, p.g)) * p.a;
 		float lit = step(0.35, fract(sin(floor(COLOR.a * 255.0) * 12.9) * 43.7));
-		EMISSION = vec3(1.0, 0.66, 0.28) * pane * glass * night * lit * 1.5;
-		ALBEDO += vec3(0.10, 0.15, 0.20) * pane * (1.0 - night);
+		EMISSION += vec3(1.0, 0.66, 0.28) * pane * glass * night * lit * 1.5 * life.x;
+		ALBEDO += vec3(0.10, 0.15, 0.20) * pane * (1.0 - night) * life.x;
 	}
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;

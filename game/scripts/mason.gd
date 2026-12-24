@@ -12,13 +12,22 @@ static var paints := {}
 var at := Transform3D.IDENTITY
 var tint := Color.WHITE
 var parts := {}
+var solids: Array = [] # places that nobody can walk through
 
 
-## One material per painting and use. `look` may set tone, glass, cut and sway.
+## One material per painting and use. `look` may set glass, cut, sway and glow. A `tone` colours the
+## painting and is kept in the mesh, so any number of colours stays one thing to draw.
 static func paint(picture: String, look := {}) -> ShaderMaterial:
 	var name := picture + str(look)
 	if not paints.has(name):
 		var m := ShaderMaterial.new()
+		if look.has("tone"):
+			var rest := look.duplicate()
+			rest.erase("tone")
+			m.set_meta("tone", (look.tone as Color).srgb_to_linear())
+			m.set_meta("base", paint(picture, rest))
+			paints[name] = m
+			return m
 		m.shader = LEAVES if look.has("cut") or look.has("sway") else STREET
 		m.set_shader_parameter("painting", load("res://assets/street/%s.webp" % picture) if not picture.begins_with("res://") else load(picture))
 		m.set_shader_parameter("brush", BRUSH)
@@ -29,9 +38,18 @@ static func paint(picture: String, look := {}) -> ShaderMaterial:
 
 
 func _part(m: Material) -> Dictionary:
+	if m.has_meta("base"):
+		m = m.get_meta("base")
 	if not parts.has(m):
 		parts[m] = {v = PackedVector3Array(), n = PackedVector3Array(), u = PackedVector2Array(), w = PackedVector2Array(), c = PackedColorArray()}
 	return parts[m]
+
+
+## Colours are stored at half their strength, so that they can also brighten.
+func _shade(m: Material, light: float) -> Color:
+	var c: Color = tint * m.get_meta("tone", Color.WHITE) * light * 0.5
+	c.a = tint.a
+	return c
 
 
 ## Four corners seen from the front: bottom left, bottom right, top right, top left. `low` and
@@ -41,13 +59,13 @@ func quad(m: Material, corners: Array, uv := Rect2(0, 0, 1, 1), low := 1.0, high
 	var q: Array = corners.map(func(c): return at * c)
 	var n: Vector3 = (at.basis * normal).normalized() if normal != Vector3.ZERO else (q[1] - q[0]).cross(q[3] - q[0]).normalized()
 	var uvs := [Vector2(uv.position.x, uv.end.y), uv.end, Vector2(uv.end.x, uv.position.y), uv.position]
-	var colours := [tint * low, tint * low, tint * high, tint * high]
+	var colours := [_shade(m, low), _shade(m, low), _shade(m, high), _shade(m, high)]
 	for i in [0, 3, 2, 0, 2, 1]:
 		p.v.append(q[i])
 		p.n.append(n)
 		p.u.append(uvs[i])
 		p.w.append(Vector2(loose.x if i < 2 else loose.y, 0))
-		p.c.append(Color(colours[i], tint.a))
+		p.c.append(colours[i])
 
 
 ## A box standing on `foot`. `tile` is how many metres one repeat of the painting covers.
@@ -82,7 +100,52 @@ func turned(m: Material, foot: Vector3, outline: Array, sides := 10, tile := 1.0
 				p.n.append((at.basis * Vector3(cos(angle) * slope.x, slope.y, -sin(angle) * slope.x)).normalized())
 				p.u.append(Vector2(angle / TAU * maxf(1, roundf(TAU * maxf(a.x, b.x) / tile)), -spots[i].y / tile))
 				p.w.append(Vector2.ZERO)
-				p.c.append(Color(tint * lerpf(low, 1.0, clampf(spots[i].y - foot.y, 0, 1)), tint.a))
+				p.c.append(_shade(m, lerpf(low, 1.0, clampf(spots[i].y - foot.y, 0, 1))))
+
+
+## A straight rod between two points.
+func tube(m: Material, a: Vector3, b: Vector3, radius: float, sides := 6, end := -1.0) -> void:
+	var keep := at
+	var up := (b - a).normalized()
+	var side := up.cross(Vector3.RIGHT if absf(up.x) < 0.9 else Vector3.BACK).normalized()
+	at = keep * Transform3D(Basis(side, up, side.cross(up)), a)
+	turned(m, Vector3.ZERO, [Vector2(radius, 0), Vector2(radius if end < 0 else end, a.distance_to(b))], sides, 0.5)
+	at = keep
+
+
+## A ring around the local x axis, such as a wheel.
+func ring(m: Material, centre: Vector3, radius: float, thick: float, sides := 20) -> void:
+	for s in sides:
+		var p := [TAU * s / sides, TAU * (s + 1) / sides]
+		var on := func(t: float, r: float, x: float) -> Vector3: return centre + Vector3(x, cos(t) * r, sin(t) * r)
+		var o := radius + thick
+		var i := radius - thick
+		quad(m, [on.call(p[0], o, thick), on.call(p[1], o, thick), on.call(p[1], o, -thick), on.call(p[0], o, -thick)])
+		quad(m, [on.call(p[0], i, thick), on.call(p[1], i, thick), on.call(p[1], o, thick), on.call(p[0], o, thick)])
+		quad(m, [on.call(p[0], o, -thick), on.call(p[1], o, -thick), on.call(p[1], i, -thick), on.call(p[0], i, -thick)])
+
+
+## A picture standing upright that is seen from both sides, such as a plant. `loose` moves its top.
+func card(m: Material, foot: Vector3, size: Vector2, turn := 0.0, loose := 1.0, uv := Rect2(0, 0, 1, 1)) -> void:
+	var side := Vector3(cos(turn), 0, sin(turn)) * size.x / 2
+	quad(m, [foot - side, foot + side, foot + side + Vector3.UP * size.y, foot - side + Vector3.UP * size.y], uv, 0.8, 1.0, Vector2(0, loose), at.basis.inverse() * Vector3(0.45, 0.75, 0.45))
+
+
+## Nobody walks through this box. `foot` is the middle of its bottom.
+func solid(foot: Vector3, size: Vector3) -> void:
+	solids.append([at * Transform3D(Basis.IDENTITY, foot + Vector3.UP * size.y / 2), size])
+
+
+func body() -> StaticBody3D:
+	var b := StaticBody3D.new()
+	for s in solids:
+		var shape := CollisionShape3D.new()
+		shape.shape = BoxShape3D.new()
+		shape.shape.size = s[1]
+		shape.transform = s[0]
+		b.add_child(shape)
+	solids = []
+	return b
 
 
 ## Finishes the mesh. Everything built so far becomes one node.
