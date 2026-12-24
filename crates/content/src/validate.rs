@@ -1,7 +1,8 @@
 use std::collections::BTreeSet;
 
 use crate::{
-    Dialog, Exercise, Kind, LanguagePack, Match, Mood, Object, Place, Source, Story, Unit, compare,
+    Dialog, Exercise, Kind, LanguagePack, Match, Mood, Object, Place, QuestKind, Source, Story,
+    Unit, compare,
 };
 
 /// Returns every problem found, so an author can fix them in one pass.
@@ -52,8 +53,81 @@ pub fn validate(unit: &Unit) -> Vec<String> {
     check_place(&unit.place, &pack, &mut problems);
     check_dialog(&unit.dialog, &pack, &mut problems);
     check_city(unit, &pack, &mut problems);
+    check_chapter(unit, &pack, &mut problems);
     check_moods(unit, &mut problems);
     problems
+}
+
+/// Every sentence that a learner meets before the duel, ready to be compared.
+fn practised(unit: &Unit) -> Vec<String> {
+    let said = dialogs(unit).flat_map(|d| &d.nodes);
+    let lines = said.flat_map(|n| {
+        std::iter::once(n.text.clone()).chain(n.replies.iter().map(|r| r.text.clone()))
+    });
+    let orders = unit.job.iter().flat_map(|j| &j.orders);
+    lines
+        .chain(unit.items.iter().map(|i| i.text.clone()))
+        .chain(orders.map(|o| o.text.clone()))
+        .collect()
+}
+
+fn check_chapter(unit: &Unit, pack: &LanguagePack, problems: &mut Vec<String>) {
+    let mut known = BTreeSet::new();
+    for quest in &unit.quests {
+        let target = match quest.kind {
+            QuestKind::Lesson => quest.part > 0,
+            QuestKind::Talk => unit.talks.iter().any(|t| t.id == quest.target),
+            QuestKind::Shift => unit.job.is_some(),
+            QuestKind::Duel => unit.duel.is_some(),
+        };
+        if !target {
+            problems.push(format!("quest {} leads nowhere", quest.id));
+        }
+        // Only earlier quests may be needed, so a chapter can never lock itself.
+        if !quest.needs.iter().all(|n| known.contains(n.as_str())) {
+            problems.push(format!("quest {} needs a later quest", quest.id));
+        }
+        if !known.insert(quest.id.as_str()) {
+            problems.push(format!("quest {} appears twice", quest.id));
+        }
+    }
+    unique("card", unit.cards.iter().map(|c| c.id.as_str()), problems);
+    for card in &unit.cards {
+        if card.from.is_empty() || (pack.needs_reading && card.reading.is_none()) {
+            problems.push(format!("card {} needs a source and a reading", card.id));
+        }
+    }
+    let Some(duel) = &unit.duel else { return };
+    if !unit.citizens.iter().any(|c| c.id == duel.citizen) {
+        problems.push("the duel is with nobody we know".into());
+    }
+    let practised = practised(unit);
+    unique(
+        "duel turn",
+        duel.turns.iter().map(|t| t.id.as_str()),
+        problems,
+    );
+    for turn in &duel.turns {
+        let fitting: Vec<_> = turn.replies.iter().filter(|r| r.slip.is_none()).collect();
+        if turn.replies.len() < 3 || fitting.len() != 1 {
+            problems.push(format!(
+                "duel turn {} needs three replies and one that fits",
+                turn.id
+            ));
+        }
+        let new = std::iter::once(&turn.text).chain(fitting.iter().map(|r| &r.text));
+        for line in new.filter(|l| compare(l, &practised) != Match::Wrong) {
+            problems.push(format!("duel turn {}: {line} is not new", turn.id));
+        }
+        let unread = turn.reading.is_none() || turn.replies.iter().any(|r| r.reading.is_none());
+        if pack.needs_reading && unread {
+            problems.push(format!("duel turn {} needs readings", turn.id));
+        }
+    }
+    // Half of the answers may need help, and cards are never necessary.
+    if duel.heart == 0 || duel.heart as usize > duel.turns.len() * 3 / 2 {
+        problems.push("the duel asks for too much or nothing".into());
+    }
 }
 
 fn web(url: &str) -> bool {
@@ -133,6 +207,14 @@ fn check_moods(unit: &Unit, problems: &mut Vec<String>) {
     }
     for order in unit.job.iter().flat_map(|j| &j.orders) {
         early(&format!("order {}", order.id), order.mood);
+    }
+    for turn in unit.duel.iter().flat_map(|d| &d.turns) {
+        if let Some(mood) = turn.mood {
+            early(&format!("duel turn {}", turn.id), mood);
+        }
+    }
+    for call in &unit.calls {
+        early(&format!("call {}", call.id), call.mood);
     }
     for item in &unit.items {
         if let Some(mood) = item.mood {
@@ -381,6 +463,33 @@ mod tests {
         }
         unit.job.as_mut().unwrap().orders[0].wants[0] = "moon".into();
         assert_eq!(validate(&unit).len(), 3);
+    }
+
+    #[test]
+    fn a_duel_brings_new_sentences_and_a_chapter_never_locks_itself() {
+        let french = include_str!("../../../content/a1-01/french.toml");
+        let unit = || -> Unit { toml::from_str(french).unwrap() };
+        assert!(validate(&unit()).is_empty(), "{:?}", validate(&unit()));
+
+        let mut u = unit();
+        let seen = u.items[3].text.clone();
+        u.duel.as_mut().unwrap().turns[0].text = seen;
+        assert!(validate(&u)[0].contains("is not new"));
+
+        let mut u = unit();
+        for reply in &mut u.duel.as_mut().unwrap().turns[1].replies {
+            reply.slip = None;
+        }
+        assert!(validate(&u).iter().any(|p| p.contains("one that fits")));
+
+        let mut u = unit();
+        let last = u.quests.last().unwrap().id.clone();
+        u.quests[0].needs.push(last);
+        assert!(validate(&u)[0].contains("needs a later quest"));
+
+        let mut u = unit();
+        u.duel.as_mut().unwrap().heart = 40;
+        assert!(validate(&u)[0].contains("too much"));
     }
 
     #[test]

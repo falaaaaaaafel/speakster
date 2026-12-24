@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize};
 
-use crate::{Keepsake, Memory, Rating, ScheduleError, Scheduler};
+use crate::{Keepsake, Memory, Rating, ScheduleError, Scheduler, Skill};
 
 /// One answered exercise. Events are never edited or removed.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -15,6 +15,9 @@ pub struct Event {
     pub at_day: f64,
     pub correct: bool,
     pub helped: bool,
+    /// Absent in logs written before the character had skills.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub skill: Option<Skill>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -133,6 +136,7 @@ mod tests {
             at_day,
             correct,
             helped: false,
+            skill: None,
         }
     }
 

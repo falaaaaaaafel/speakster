@@ -134,12 +134,13 @@ impl Progress {
         self.with(|l| named(&language).map_or_else(GString::new, |x| json(&l.today(x, now))))
     }
 
-    /// `kind` is lesson, review, talk or shift; `name` says which talk, or which unit to work in.
+    /// `kind` is lesson, review, glint, talk or shift; `name` says which talk, or which unit to work in.
     #[func]
     fn start(&mut self, language: String, kind: String, name: String, now: f64) -> bool {
         let plan = match kind.as_str() {
             "lesson" => SessionPlan::Lesson,
             "review" => SessionPlan::Review,
+            "glint" => SessionPlan::Glint,
             "talk" => SessionPlan::Talk(&name),
             "shift" => SessionPlan::Shift(&name),
             _ => return false,
@@ -165,9 +166,97 @@ impl Progress {
     }
 
     #[func]
-    fn finish(&mut self, id: String, now: f64, correct: bool, helped: bool) {
+    fn finish(&mut self, id: String, now: f64, correct: bool, helped: bool, said: bool) {
         if let Some(l) = &mut self.learner
-            && let Err(e) = l.finish(id, now, correct, helped)
+            && let Err(e) = l.finish(id, now, correct, helped, said)
+        {
+            godot_error!("the answer was not saved: {e}");
+        }
+    }
+
+    /// Level, skills and words of the character.
+    #[func]
+    fn hero(&self, language: String) -> GString {
+        self.with(|l| named(&language).map_or_else(GString::new, |x| json(&l.hero(x))))
+    }
+
+    /// How much the city helps: gentle, steady or bold.
+    #[func]
+    fn ease(&self, language: String) -> GString {
+        self.with(|l| {
+            named(&language)
+                .and_then(|x| {
+                    serde_json::to_value(l.ease(x))
+                        .ok()?
+                        .as_str()
+                        .map(GString::from)
+                })
+                .unwrap_or_default()
+        })
+    }
+
+    /// Quests of a unit with their state, as pairs.
+    #[func]
+    fn chapter(&self, unit: String) -> GString {
+        self.with(|l| json(&l.chapter(&unit)))
+    }
+
+    #[func]
+    fn cards(&self, unit: String) -> PackedStringArray {
+        let cards = self.learner.as_ref().map(|l| l.cards(&unit));
+        cards
+            .unwrap_or_default()
+            .iter()
+            .map(GString::from)
+            .collect()
+    }
+
+    #[func]
+    fn challenge(&mut self, unit: String, hand: PackedStringArray, now: f64) -> bool {
+        self.learner
+            .as_mut()
+            .is_some_and(|l| l.challenge(&unit, &strings(&hand), now))
+    }
+
+    /// Everything the duel screen shows.
+    #[func]
+    fn duel(&self) -> GString {
+        self.with(|l| {
+            l.duel().map_or_else(GString::new, |d| {
+                let ((heart, goal), (at, all)) = (d.heart(), d.position());
+                json(&serde_json::json!({
+                    "turn": d.turn(), "order": d.order(), "hand": d.hand(), "heart": heart,
+                    "goal": goal, "at": at, "all": all, "over": d.over(), "won": d.won(),
+                }))
+            })
+        })
+    }
+
+    /// Plays a card: 1 when it fits, 0 when it does not, -1 when it cannot be played now.
+    #[func]
+    fn duel_card(&mut self, card: String) -> i64 {
+        let duel = self.learner.as_mut().and_then(Learner::duel_mut);
+        duel.and_then(|d| d.play(&card)).map_or(-1, i64::from)
+    }
+
+    #[func]
+    fn duel_reply(&mut self, reply: i64) -> GString {
+        let duel = self.learner.as_mut().and_then(Learner::duel_mut);
+        duel.map_or_else(GString::new, |d| {
+            step(d.reply(usize::try_from(reply).unwrap_or(usize::MAX)))
+        })
+    }
+
+    #[func]
+    fn duel_help(&mut self) -> GString {
+        let duel = self.learner.as_mut().and_then(Learner::duel_mut);
+        duel.map_or_else(GString::new, |d| step(d.help()))
+    }
+
+    #[func]
+    fn duel_next(&mut self, id: String, now: f64, said: bool) {
+        if let Some(l) = &mut self.learner
+            && let Err(e) = l.duel_next(id, now, said)
         {
             godot_error!("the answer was not saved: {e}");
         }

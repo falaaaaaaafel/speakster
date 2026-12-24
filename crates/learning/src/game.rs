@@ -112,6 +112,7 @@ mod tests {
                 at_day: 1.0,
                 correct: *correct,
                 helped: *helped,
+                skill: None,
             });
         }
         log
@@ -135,6 +136,7 @@ mod tests {
                 at_day,
                 correct: true,
                 helped: false,
+                skill: None,
             });
         }
         assert_eq!(log.coins(), 2);

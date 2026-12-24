@@ -11,8 +11,9 @@ pub use answer::{Match, compare, heard, without_harakat};
 pub use keys::keys;
 pub use langpack::LanguagePack;
 pub use unit::{
-    Citizen, Dialog, Exercise, Fact, Item, Job, Kind, Language, Node, Object, Order, Photo, Place,
-    Question, Reply, Source, Speaker, Status, Story, Talk, Unit, UnitError,
+    Call, Card, Citizen, Dialog, Duel, DuelReply, DuelTurn, Exercise, Fact, Item, Job, Kind,
+    Language, Moment, Node, Object, Order, Photo, Place, Quest, QuestKind, Question, Reply, Source,
+    Speaker, Status, Story, Talk, Unit, UnitError,
 };
 pub use validate::validate;
 pub use voice::{Level, Mood, NEUTRAL, Pace};

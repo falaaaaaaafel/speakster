@@ -96,6 +96,7 @@ mod tests {
                     at_day: now,
                     correct,
                     helped: false,
+                    skill: None,
                 };
                 apply(&mut state, &e, &s).unwrap();
             }
@@ -107,6 +108,7 @@ mod tests {
                     at_day: now,
                     correct: rng.unit() < 0.8,
                     helped: false,
+                    skill: None,
                 };
                 apply(&mut state, &e, &s).unwrap();
             }
@@ -153,6 +155,7 @@ mod tests {
                 at_day: 0.0,
                 correct: true,
                 helped: false,
+                skill: None,
             };
             apply(&mut state, &e, &s).unwrap();
         }

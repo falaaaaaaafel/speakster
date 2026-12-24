@@ -13,7 +13,11 @@ pub const DIALOG: &str = "dialog";
 /// Log name of a unit's culture story. It is told once and never scheduled.
 pub const STORY: &str = "story";
 /// HYPOTHESIS: a shift is over before it gets dull.
-const ORDERS_PER_SHIFT: usize = 5;
+pub(crate) const ORDERS_PER_SHIFT: usize = 5;
+/// Log name of the duel that closes a chapter. Its turns are logged as `duel-<turn>`.
+pub const DUEL: &str = "duel";
+/// HYPOTHESIS: a few reviews at a time fit into a walk through the city.
+const REVIEWS_PER_GLINT: usize = 3;
 
 /// One screen of a session. Choices are item ids; the page shows their text or meaning.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -387,6 +391,14 @@ impl Course<'_> {
         Session::new(Purpose::Review, screens)
     }
 
+    /// The first few reviews of today, for one spot in the city that wants its colour back.
+    pub fn glint(&self, state: &State, day: f64, scheduler: &impl Scheduler) -> Session {
+        let mut session = self.review(state, day, scheduler);
+        session.screens.truncate(REVIEWS_PER_GLINT);
+        session.first_pass = session.screens.len();
+        session
+    }
+
     /// One conversation with a citizen.
     pub fn talk(&self, talk: &str) -> Option<Session> {
         let has = |u: &&Unit| u.talks.iter().any(|t| t.id == talk);
@@ -465,6 +477,18 @@ fn parts(unit: &Unit) -> Vec<&[Item]> {
     unit.items.chunks(size).collect()
 }
 
+/// Whether everything of this part was answered, counting from one.
+pub(crate) fn part_done(unit: &Unit, part: usize, state: &State) -> bool {
+    let parts = parts(unit);
+    let did = |name: &str| state.contains_key(&key(&unit.id, name));
+    let Some(items) = part.checked_sub(1).and_then(|n| parts.get(n)) else {
+        return false;
+    };
+    items.iter().all(|i| did(&i.id))
+        && (part > 1 || did(STORY))
+        && (part < parts.len() || did(DIALOG))
+}
+
 /// FNV-1a. Only used to vary an order, so that a session can be repeated in a test.
 fn shuffle_key(seed: u64, a: &str, b: &str) -> u64 {
     let bytes = a.bytes().chain([0]).chain(b.bytes());
@@ -513,6 +537,7 @@ mod tests {
                     at_day: day,
                     correct: ok,
                     helped: false,
+                    skill: None,
                 };
                 apply(state, &e, &scheduler()).unwrap();
             }

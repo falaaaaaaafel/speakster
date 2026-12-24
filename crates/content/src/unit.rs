@@ -56,6 +56,133 @@ pub struct Unit {
     #[serde(default)]
     pub talks: Vec<Talk>,
     pub job: Option<Job>,
+    /// The chapter: what there is to do in the city, in order.
+    #[serde(default)]
+    pub quests: Vec<Quest>,
+    /// Phrases that can be played in a duel once they are mastered.
+    #[serde(default)]
+    pub cards: Vec<Card>,
+    /// The big conversation that closes the chapter.
+    pub duel: Option<Duel>,
+    /// What the persona calls out while walking along.
+    #[serde(default)]
+    pub calls: Vec<Call>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum QuestKind {
+    /// The part of the unit's lessons with the number `part`.
+    Lesson,
+    /// The talk with the name `target`.
+    Talk,
+    /// One shift of the unit's job.
+    Shift,
+    Duel,
+}
+
+/// One entry of the journal. Doing it brings the colours back to `place`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Quest {
+    pub id: String,
+    pub kind: QuestKind,
+    #[serde(default)]
+    pub target: String,
+    #[serde(default)]
+    pub part: usize,
+    pub title: String,
+    /// Indonesian: what to do and why it matters in the story.
+    pub text: String,
+    pub place: String,
+    /// Quests that have to be done before.
+    #[serde(default)]
+    pub needs: Vec<String>,
+    /// Not needed to finish the chapter.
+    #[serde(default)]
+    pub optional: bool,
+}
+
+/// What someone does with a phrase. A card only helps in the moment that it is made for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Moment {
+    Greet,
+    Name,
+    Origin,
+    Ask,
+    Request,
+    Thank,
+    Leave,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Card {
+    pub id: String,
+    pub text: String,
+    pub reading: Option<String>,
+    pub meaning: String,
+    pub moment: Moment,
+    /// Indonesian: when to use the phrase.
+    pub tip: String,
+    /// Mastering any one of these, by its name in the log, gives the card.
+    pub from: Vec<String>,
+}
+
+/// A conversation with somebody whose heart has to be opened. Its sentences are new, so it shows
+/// what the learner can do without having practised them (E6).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Duel {
+    pub citizen: String,
+    pub title: String,
+    pub goal: String,
+    pub scene: String,
+    /// How much of the heart has to open.
+    pub heart: u32,
+    /// Said when an answer does not fit, and when one does.
+    pub puzzled: Call,
+    pub pleased: Call,
+    /// Indonesian: what happens after winning, and after not quite winning.
+    pub won: String,
+    pub lost: String,
+    pub turns: Vec<DuelTurn>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DuelTurn {
+    pub id: String,
+    pub text: String,
+    pub reading: Option<String>,
+    pub meaning: String,
+    /// Absent while the speaker keeps their distance.
+    pub mood: Option<Mood>,
+    pub moment: Option<Moment>,
+    pub hint: String,
+    /// Exactly one of them fits. The others say why they do not.
+    pub replies: Vec<DuelReply>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct DuelReply {
+    pub text: String,
+    pub reading: Option<String>,
+    pub meaning: String,
+    pub slip: Option<String>,
+}
+
+/// A short line without an answer.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Call {
+    pub id: String,
+    pub text: String,
+    pub reading: Option<String>,
+    pub meaning: String,
+    pub mood: Mood,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

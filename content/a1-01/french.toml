@@ -251,7 +251,7 @@ id = "girard"
 name = "Monsieur Girard"
 role = "penjual buku"
 voice = "fr_girard"
-sounds = "a gentle old man of about seventy with a soft, slightly hoarse voice"
+sounds = "a dignified old man of about seventy with a deep, dry, slightly hoarse voice"
 
 [[talks]]
 id = "bread"
@@ -587,3 +587,278 @@ text = "Une carafe d'eau, s'il vous plaît."
 meaning = "Satu teko air, tolong."
 mood = "friendly"
 wants = ["eau"]
+
+# The chapter. Every quest brings the colours back to one place of the painted street.
+[[quests]]
+id = "hello"
+kind = "lesson"
+part = 1
+title = "Kata pertama"
+text = "Jalan ini pucat karena kata-katanya dilupakan. Camille menunggumu di depan sekolah untuk mengajarkan kata yang pertama."
+place = "school"
+[[quests]]
+id = "bread"
+kind = "talk"
+target = "bread"
+title = "Aroma roti yang hilang"
+text = "Toko roti Madame Renaud kehilangan warnanya. Sapa ia dulu, lalu beli satu baguette."
+place = "bakery"
+needs = ["hello"]
+[[quests]]
+id = "class"
+kind = "lesson"
+part = 2
+title = "Dari mana asalmu?"
+text = "Orang-orang di jalan ini ingin mengenalmu. Kembali ke Camille dan belajar menyebutkan asalmu."
+place = "school"
+needs = ["bread"]
+[[quests]]
+id = "bike"
+kind = "talk"
+target = "bike"
+title = "Dua roda di tepi sungai"
+text = "Paul menyewakan sepeda di alun-alun. Sebutkan nama dan asalmu supaya boleh meminjam satu."
+place = "bikes"
+needs = ["class"]
+[[quests]]
+id = "work"
+kind = "talk"
+target = "work"
+title = "Celemek pertama"
+text = "Kafe Antoine sepi dan kelabu. Tanyakan apakah kamu boleh bekerja di sana."
+place = "cafe"
+needs = ["class"]
+[[quests]]
+id = "shift"
+kind = "shift"
+title = "Kafe hidup lagi"
+text = "Dengarkan lima pesanan dan antar ke meja yang benar. Kafe akan ramai lagi."
+place = "cafe"
+needs = ["work"]
+[[quests]]
+id = "secret"
+kind = "talk"
+target = "traboule"
+title = "Pintu hijau"
+text = "Léa tahu sebuah jalan pintas yang tidak ada di peta. Tanyakan di mana letaknya."
+place = "passage"
+needs = ["class"]
+optional = true
+[[quests]]
+id = "duel"
+kind = "duel"
+title = "Penjaga halaman terakhir"
+text = "Monsieur Girard menyimpan halaman terakhir lukisan ini di toko bukunya. Ia tidak lagi percaya kepada orang asing. Buka hatinya dengan kata-katamu."
+place = "books"
+needs = ["bread", "bike", "shift"]
+[[quests]]
+id = "puppet"
+kind = "talk"
+target = "puppet"
+title = "Sahabat kayu"
+text = "Monsieur Girard ingin memperkenalkanmu kepada seseorang yang sangat kecil."
+place = "books"
+needs = ["duel"]
+optional = true
+
+[[cards]]
+id = "bonjour"
+text = "Bonjour, monsieur"
+meaning = "Halo, Pak"
+moment = "greet"
+tip = "Saat baru bertemu atau baru masuk."
+from = ["bonjour", "talk-bread"]
+[[cards]]
+id = "nom"
+text = "Je m'appelle Budi"
+meaning = "Nama saya Budi"
+moment = "name"
+tip = "Saat orang ingin tahu siapa kamu."
+from = ["je-mappelle", "talk-bike"]
+[[cards]]
+id = "origine"
+text = "Je viens d'Indonésie"
+meaning = "Saya berasal dari Indonesia"
+moment = "origin"
+tip = "Saat orang menanyakan asalmu."
+from = ["je-viens-dindonesie", "talk-traboule"]
+[[cards]]
+id = "question"
+text = "Comment vous appelez-vous ?"
+meaning = "Siapa nama Anda?"
+moment = "ask"
+tip = "Saat kamu ingin tahu nama orang yang lebih tua atau belum dikenal."
+from = ["vous-appelez"]
+[[cards]]
+id = "svp"
+text = "S'il vous plaît"
+meaning = "Tolong"
+moment = "request"
+tip = "Saat kamu meminta sesuatu."
+from = ["talk-bread"]
+[[cards]]
+id = "merci"
+text = "Merci beaucoup"
+meaning = "Terima kasih banyak"
+moment = "thank"
+tip = "Saat kamu menerima sesuatu."
+from = ["talk-work", "order-one", "order-two", "order-three", "order-four", "order-five"]
+[[cards]]
+id = "revoir"
+text = "Au revoir"
+meaning = "Sampai jumpa"
+moment = "leave"
+tip = "Saat kalian berpisah."
+from = ["au-revoir"]
+
+[duel]
+citizen = "girard"
+title = "Penjaga halaman terakhir"
+goal = "Buka hati Monsieur Girard dengan jawaban yang tepat dan sopan."
+scene = "Toko buku tua itu gelap. Monsieur Girard menutup bukunya dan menatapmu dari balik meja."
+heart = 10
+won = "Monsieur Girard membuka laci dan menyerahkan halaman terakhir. Di luar, jalan itu mulai bernapas lagi."
+lost = "Hati Monsieur Girard sudah terbuka sedikit. Ia masih di sini, jadi kamu bisa langsung mencoba lagi."
+[duel.puzzled]
+id = "puzzled"
+text = "Pardon ? Je ne comprends pas."
+meaning = "Maaf? Saya tidak mengerti."
+mood = "surprised"
+[duel.pleased]
+id = "pleased"
+text = "Ah, très bien !"
+meaning = "Ah, bagus sekali!"
+mood = "happy"
+[[duel.turns]]
+id = "one"
+text = "Oui ? C'est pour quoi ?"
+meaning = "Ya? Ada perlu apa?"
+moment = "greet"
+hint = "Kamu baru masuk dan ia belum mengenalmu. Apa yang selalu datang lebih dulu di Prancis?"
+replies = [
+  { text = "Bonjour, monsieur.", meaning = "Halo, Pak." },
+  { text = "Au revoir, monsieur.", meaning = "Sampai jumpa, Pak.", slip = "Au revoir dipakai saat berpisah. Kamu baru saja masuk." },
+  { text = "Un livre !", meaning = "Satu buku!", slip = "Terlalu cepat. Sapa dulu, baru meminta sesuatu." },
+]
+[[duel.turns]]
+id = "two"
+text = "Hm, bonjour. On se connaît ?"
+meaning = "Hm, halo. Kita saling kenal?"
+moment = "name"
+hint = "Ia belum tahu siapa kamu. Perkenalkan dirimu."
+replies = [
+  { text = "Non, monsieur. Je m'appelle Budi.", meaning = "Belum, Pak. Nama saya Budi." },
+  { text = "Oui, monsieur. Bonne journée !", meaning = "Ya, Pak. Semoga harimu menyenangkan!", slip = "Kalian belum saling kenal, dan Bonne journée diucapkan saat berpisah." },
+  { text = "Comment tu t'appelles ?", meaning = "Siapa namamu?", slip = "Ia bertanya lebih dulu. Lagi pula, kepada Monsieur Girard pakai vous, bukan tu." },
+]
+[[duel.turns]]
+id = "three"
+text = "Et vous arrivez d'où, Budi ?"
+meaning = "Dan Anda datang dari mana, Budi?"
+moment = "origin"
+hint = "D'où berarti “dari mana”."
+replies = [
+  { text = "Je viens d'Indonésie, monsieur.", meaning = "Saya berasal dari Indonesia, Pak." },
+  { text = "Je m'appelle Budi, monsieur.", meaning = "Nama saya Budi, Pak.", slip = "Namamu sudah ia ketahui. D'où menanyakan asalmu." },
+  { text = "Je voudrais un thé, monsieur.", meaning = "Saya mau teh, Pak.", slip = "Ia menanyakan asalmu, bukan pesananmu." },
+]
+[[duel.turns]]
+id = "four"
+text = "C'est loin, l'Indonésie ! Vous parlez français ?"
+meaning = "Indonesia itu jauh! Anda bisa berbahasa Prancis?"
+mood = "surprised"
+hint = "Français berarti “bahasa Prancis”. Jawab dengan jujur."
+replies = [
+  { text = "Oui, un peu.", meaning = "Ya, sedikit." },
+  { text = "Non, merci.", meaning = "Tidak, terima kasih.", slip = "Non, merci menolak tawaran. Ia bertanya apakah kamu bisa berbahasa Prancis." },
+  { text = "Oui, c'est là.", meaning = "Ya, di sana.", slip = "Itu menunjukkan tempat. Ia bertanya tentang bahasa." },
+]
+[[duel.turns]]
+id = "five"
+text = "Et moi, vous connaissez mon nom ?"
+meaning = "Kalau saya, Anda tahu nama saya?"
+mood = "friendly"
+moment = "ask"
+hint = "Nom berarti “nama”. Tanyakan dengan bentuk yang sopan."
+replies = [
+  { text = "Non. Comment vous appelez-vous, monsieur ?", meaning = "Belum. Siapa nama Anda, Pak?" },
+  { text = "Non. Comment tu t'appelles ?", meaning = "Belum. Siapa namamu?", slip = "Kepada orang yang belum akrab, pakai vous: Comment vous appelez-vous ?" },
+  { text = "Oui. Je m'appelle Budi.", meaning = "Ya. Nama saya Budi.", slip = "Ia menanyakan namanya sendiri, bukan namamu." },
+]
+[[duel.turns]]
+id = "six"
+text = "Je m'appelle Girard. Alors, vous cherchez un livre ?"
+meaning = "Nama saya Girard. Jadi, Anda mencari buku?"
+mood = "friendly"
+moment = "request"
+hint = "Livre berarti “buku”. Mintalah dengan sopan."
+replies = [
+  { text = "Oui, un livre sur Lyon, s'il vous plaît.", meaning = "Ya, buku tentang Lyon, tolong." },
+  { text = "Oui, une baguette, s'il vous plaît.", meaning = "Ya, satu baguette, tolong.", slip = "Ini toko buku. Livre berarti buku." },
+  { text = "Oui. Donnez !", meaning = "Ya. Berikan!", slip = "Itu terdengar seperti perintah. Tambahkan s'il vous plaît saat meminta." },
+]
+[[duel.turns]]
+id = "seven"
+text = "Tenez, c'est pour vous. C'est un cadeau."
+meaning = "Ini, untuk Anda. Ini hadiah."
+mood = "happy"
+moment = "thank"
+hint = "Cadeau berarti “hadiah”."
+replies = [
+  { text = "Oh, merci beaucoup, monsieur !", meaning = "Oh, terima kasih banyak, Pak!" },
+  { text = "C'est combien ?", meaning = "Berapa harganya?", slip = "Cadeau berarti hadiah, jadi tidak ada harganya." },
+  { text = "Enchanté, monsieur.", meaning = "Senang berkenalan, Pak.", slip = "Enchanté diucapkan saat berkenalan. Untuk hadiah, ucapkan terima kasih." },
+]
+[[duel.turns]]
+id = "eight"
+text = "Revenez me voir, Budi. À bientôt !"
+meaning = "Datanglah lagi menemui saya, Budi. Sampai bertemu lagi!"
+mood = "happy"
+moment = "leave"
+hint = "Ia sedang berpamitan."
+replies = [
+  { text = "Au revoir, monsieur. Bonne journée !", meaning = "Sampai jumpa, Pak. Semoga hari Anda menyenangkan!" },
+  { text = "Bonjour, monsieur.", meaning = "Halo, Pak.", slip = "Bonjour membuka percakapan. Sekarang kalian berpisah." },
+  { text = "Salut, Girard !", meaning = "Dah, Girard!", slip = "Itu terlalu santai untuk Monsieur Girard." },
+]
+
+[[calls]]
+id = "go"
+text = "On y va ?"
+meaning = "Ayo berangkat?"
+mood = "friendly"
+[[calls]]
+id = "here"
+text = "Par ici !"
+meaning = "Lewat sini!"
+mood = "friendly"
+[[calls]]
+id = "look"
+text = "Regarde ! Les couleurs reviennent !"
+meaning = "Lihat! Warnanya kembali!"
+mood = "happy"
+[[calls]]
+id = "bravo"
+text = "Bravo, Budi !"
+meaning = "Hebat, Budi!"
+mood = "happy"
+[[calls]]
+id = "luck"
+text = "Bonne chance !"
+meaning = "Semoga berhasil!"
+mood = "friendly"
+[[calls]]
+id = "nice"
+text = "C'est beau, non ?"
+meaning = "Indah, kan?"
+mood = "happy"
+[[calls]]
+id = "slow"
+text = "Doucement !"
+meaning = "Pelan-pelan!"
+mood = "surprised"
+[[calls]]
+id = "party"
+text = "C'est la fête !"
+meaning = "Waktunya berpesta!"
+mood = "happy"

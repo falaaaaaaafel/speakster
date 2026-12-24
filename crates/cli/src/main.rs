@@ -156,6 +156,34 @@ fn voice_lines(unit: &Unit) -> Vec<serde_json::Value> {
             lines.push(by(spoken, Some(&o.citizen)));
         }
     }
+    for card in &unit.cards {
+        let id = format!("card-{}", card.id);
+        lines.push(line(id, "", Speaker::Companion, &card.text, None));
+    }
+    for call in &unit.calls {
+        let id = format!("call-{}", call.id);
+        lines.push(line(id, "", Speaker::Persona, &call.text, Some(call.mood)));
+    }
+    if let Some(duel) = &unit.duel {
+        let mut say = |id: &str, text: &str, mood: Option<Mood>| {
+            let spoken = line(format!("duel-{id}"), "", Speaker::Persona, text, mood);
+            lines.push(by(spoken, Some(&duel.citizen)));
+        };
+        for call in [&duel.puzzled, &duel.pleased] {
+            say(&call.id, &call.text, Some(call.mood));
+        }
+        for turn in &duel.turns {
+            say(&turn.id, &turn.text, turn.mood);
+        }
+        // Only what fits is heard, so that nobody learns a wrong answer by ear.
+        for turn in &duel.turns {
+            for reply in turn.replies.iter().filter(|r| r.slip.is_none()) {
+                let id = format!("duel-{}-reply", turn.id);
+                let mood = Some(Mood::Friendly);
+                lines.push(line(id, "", Speaker::Companion, &reply.text, mood));
+            }
+        }
+    }
     lines
 }
 
