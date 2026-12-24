@@ -254,7 +254,7 @@ id = "girard"
 name = "Monsieur Girard"
 role = "penjual buku"
 voice = "fr_girard"
-sounds = "An old French man, very deep low male voice, dry and dignified"
+sounds = "An elderly French man in his seventies, deep hoarse raspy male voice, slow and dignified"
 
 [[talks]]
 id = "bread"

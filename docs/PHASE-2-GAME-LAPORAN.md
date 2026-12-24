@@ -9,7 +9,7 @@
 | Bab bisa ditamatkan dari awal sampai cap paspor | **Lulus oleh robot** | `game/tests/play.gd` memainkan seluruh bab dua kali: pemain teliti (146 pemeriksaan) dan pemain yang selalu salah dulu (181 pemeriksaan). Tidak ada yang gagal |
 | Aturan belajar benar | **Lulus** | 61 tes Rust di `crates/content`, `crates/ears`, dan `crates/learning`; clippy tanpa peringatan |
 | Fakta budaya bersumber | **Lulus, dua lewat ringkasan pencarian** | Lihat "Fakta" di bawah |
-| Lancar di laptop tanpa kartu grafis | **Belum diuji** | Mesin pembuatnya tidak punya layar atau GPU. Permainan mengukur dirinya sendiri di menit pertama dan memilih gambar Ringan bila di bawah 45 gambar per detik |
+| Lancar di laptop tanpa kartu grafis | **Belum diuji** | Mesin pembuatnya tidak punya layar atau GPU. Permainan mengukur dirinya sendiri dalam empat detik pertama dan memilih gambar Ringan bila di bawah 45 gambar per detik |
 | Pemilik mencoba dan menyetujui | **Belum** | Menunggu pemilik |
 
 Robot membuktikan bahwa alurnya tidak macet. Robot tidak membuktikan bahwa permainannya seru, nyaman, atau membuat orang mahir.
@@ -83,4 +83,4 @@ Biaya: Rp0.
 
 ## Keputusan yang dibutuhkan
 
-Pemilik mencoba Bab 1 di laptopnya, lalu menilai: apakah lancar, apakah seru, dan apakah gayanya sudah cocok. Peran, pelukis saingan, dan seluruh Lyon baru dibuat setelah itu.
+Pemilik mencoba Bab 1 di laptopnya, lalu menilai: apakah lancar, apakah seru, dan apakah gayanya sudah cocok. Setelah itu yang pertama dibuat adalah kawasan Lyon yang lebih luas dengan misi sampingan (dipilih pemilik pada 24 Desember 2026).

@@ -209,6 +209,10 @@ content/  prompts/  evals/  docs/
 
 Camille mengajar kata pertama → membeli roti → belajar menyebut asal → menyewa sepeda → bekerja di kafe → duel kata dengan Monsieur Girard → seluruh jalan berwarna, paspor dicap. Lorong rahasia dan boneka Guignol boleh dilewati.
 
+### Setelah Bab 1
+
+Urutan yang dipilih pemilik pada 24 Desember 2026: pemilik mencoba Bab 1, lalu **kawasan Lyon yang lebih luas dengan misi sampingan, warga baru, dan rahasia**; tiap misi mengajarkan kalimat baru [P]. Empat peran, pelukis saingan, serta kamar dan koleksi menyusul.
+
 ### Tokoh dan hadiah
 
 - Pengguna menyusun pelancongnya sendiri: tubuh, warna kulit, rambut atau hijab, dan pakaian. Namanya tampil di paspor dan sapaan. Kalimat latihan tetap memakai Budi, Dewi, dan Arif supaya sama dengan suaranya.
