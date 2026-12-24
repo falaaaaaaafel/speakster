@@ -30,7 +30,7 @@ for person in unit["citizens"]:
     v = varieties[code]
     others = {f.stem: fingerprint(sf.read(f, dtype="float32")[0]) for f in sorted(VOICES.glob(f"{code}_*.flac"))}
     best, text = None, v["citizens"][person["id"]]
-    for seed in range(8):
+    for seed in range(10):
         wave = speak(f"({person['sounds']}, {FLAT}){text}", None, seed)
         wrong = error(heard(wave, v["whisper"]), text)
         near = max((float(fingerprint(wave) @ o), name) for name, o in others.items())

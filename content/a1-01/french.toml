@@ -35,7 +35,10 @@ district = "Kota tua Lyon"
 id = "fourviere"
 name = "Basilika Fourvière"
 text = "Dibangun di atas bukit mulai 1872 dengan uang sumbangan warga, lalu diresmikan sebagai gereja pada 1896."
-sources = [{ name = "Kota Lyon", url = "https://www.lyon.fr/lieu/eglises-catholiques/basilique-de-fourviere" }]
+sources = [
+  { name = "Kota Lyon", url = "https://www.lyon.fr/lieu/eglises-catholiques/basilique-de-fourviere" },
+  { name = "Basilika Fourvière", url = "https://www.fourviere.org/en/discover/notre-dame-de-fourviere/basilica-2" },
+]
 [[place.sights]]
 id = "saint-jean"
 name = "Katedral Saint-Jean"
@@ -233,7 +236,7 @@ id = "paul"
 name = "Paul"
 role = "pemilik rental sepeda"
 voice = "fr_paul"
-sounds = "a cheerful, energetic man of about thirty-five with a bright voice"
+sounds = "A French man in his thirties, low relaxed male voice"
 [[citizens]]
 id = "antoine"
 name = "Antoine"
@@ -251,7 +254,7 @@ id = "girard"
 name = "Monsieur Girard"
 role = "penjual buku"
 voice = "fr_girard"
-sounds = "a dignified old man of about seventy with a deep, dry, slightly hoarse voice"
+sounds = "An old French man, very deep low male voice, dry and dignified"
 
 [[talks]]
 id = "bread"

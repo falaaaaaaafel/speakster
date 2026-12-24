@@ -140,6 +140,27 @@ static func label(text: String, size := 19, colour := INK, kind := "body", wrap 
 	return l
 
 
+## Where a fact comes from. Every name opens its page in the browser.
+static func sources(list: Array) -> HFlowContainer:
+	var row := HFlowContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_theme_constant_override("h_separation", 12)
+	row.add_child(label("Sumber:", 15, SOFT, "body", false))
+	for s in list:
+		var link := LinkButton.new()
+		link.text = s.name
+		link.uri = s.url
+		link.tooltip_text = s.url
+		link.underline = LinkButton.UNDERLINE_MODE_ALWAYS
+		link.add_theme_font_override("font", font("body"))
+		link.add_theme_font_size_override("font_size", 15)
+		link.add_theme_color_override("font_color", SOFT)
+		for state in ["font_hover_color", "font_pressed_color", "font_focus_color"]:
+			link.add_theme_color_override(state, RED)
+		row.add_child(link)
+	return row
+
+
 static func button(text: String, act: Callable, kind := "Button", picture_ := "") -> Button:
 	var b := Button.new()
 	b.text = text

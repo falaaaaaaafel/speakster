@@ -69,6 +69,8 @@ class VoiceLab(unittest.TestCase):
     def test_spelling_that_cannot_be_heard_is_ignored(self):
         self.assertEqual(error("ما اسمك", "مَا اسْمُكَ؟"), 0)
         self.assertEqual(error("你是哪國人", "你是哪国人？"), 0)
+        self.assertEqual(error("A plus tard !", "À plus tard !"), 0)
+        self.assertGreater(error("Au revoir", "À plus tard !"), 0.5)
         self.assertGreater(error("Wo ist der Hof", "Wo ist der Bahnhof?"), 0.2)
 
     def test_our_names_are_free_but_other_words_are_not(self):

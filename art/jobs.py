@@ -1,4 +1,4 @@
-"""Writes the list of pictures for generate.py: five cities, their people and the traveller.
+"""Writes the list of pictures for generate.py: five cities and their people.
 
 Usage: jobs.py jobs.json [city ...]
 The style was chosen by the owner: Renaissance panel painting, modern clothes with traditional
@@ -234,29 +234,6 @@ FACES = {
     "cheer": "now encouraging the viewer, kind smile, one fist raised a little in front of the chest",
 }
 
-BODIES = {"woman": "a young Indonesian woman with an oval face", "man": "a young Indonesian man with a square face"}
-HAIR = {
-    "woman": ["short black hair ending above the chin", "black hair tied in a neat bun at the back", "very curly short black hair", "a plain ivory hijab draped wide over the shoulders and the whole chest, hair, ears and neck fully covered"],
-    "man": ["short neat black hair with a side parting", "very curly short black hair", "a shaved head with very short black stubble", "short black hair under a black velvet peci cap"],
-}
-CLOTHES = {
-    "woman": {
-        "travel": "a modern indigo travel jacket over a brown batik parang blouse, dark trousers and walking shoes",
-        "shirt": "a modern cream shirt with an indigo batik kawung collar and cuffs, olive trousers and white shoes",
-        "kebaya": "a modern rose lace kebaya with a brown batik skirt and simple sandals",
-        "coat": "a long vermilion wool coat with gold buttons over a dark dress, and boots",
-        "songket": "festive traditional Minangkabau dress in deep red and gold songket cloth with a gold sash, and gold slippers",
-    },
-    "man": {
-        "travel": "a modern charcoal travel jacket over a brown batik parang shirt, dark trousers and walking shoes",
-        "shirt": "a modern cream shirt with an indigo batik kawung collar and cuffs, olive trousers and white shoes",
-        "beskap": "a modern navy beskap jacket with a brown batik cloth around the hips and dark sandals",
-        "coat": "a long dark blue wool coat with gold buttons over a grey shirt, dark trousers and boots",
-        "songket": "festive traditional Palembang dress in deep red and gold songket cloth around the hips over a red jacket and trousers",
-    },
-}
-
-
 def city(name: str) -> list[dict]:
     c = CITIES[name]
     job = lambda file, w, h, prompt, **more: {"file": f"{name}-{file}.png", "w": w, "h": h, "prompt": prompt, **more}
@@ -301,45 +278,9 @@ def citizens() -> list[dict]:
     return out
 
 
-def travellers() -> list[dict]:
-    out = []
-    still = "The same painting of the same person in exactly the same position, same pose, same size, same plain light cream background, "
-    for body, who in BODIES.items():
-        base = f"traveller-{body}.png"
-        look = f"{who}, warm brown skin, {HAIR[body][0]}, a gentle curious smile, looking at the viewer, wearing {CLOTHES[body]['travel']}"
-        plain = PERSON.replace("graceful pose", "standing upright and symmetrical, seen exactly from the front, arms hanging relaxed at the sides, hands empty")
-        out.append({"file": base, "w": 512, "h": 896, "prompt": plain.format(look)})
-        for n, hair in enumerate(HAIR[body]):  # traveller.py makes the other skin colours from this one
-            out.append({"file": f"head-{body}-{n}.png", "w": 512, "h": 896, "ref": [base],
-                        "prompt": still + f"same clothes, same warm brown skin, but now with {hair}."})
-        for name, clothes in CLOTHES[body].items():
-            if name != "travel":
-                out.append({"file": f"clothes-{body}-{name}.png", "w": 512, "h": 896, "ref": [base],
-                            "prompt": still + f"same head and hair, but now wearing {clothes}."})
-    return out
-
-
-def world() -> list[dict]:
-    things = {
-        "ship": "one small caravel sailing ship with white sails and a red cross-free pennant, seen from the side",
-        "whale": "one friendly spouting sea monster of an old sea chart, green scales, curled tail",
-        "wind": "one round cherub-like wind face with curly hair blowing air, as on an old map",
-        "cloud-1": "one soft white cumulus cloud with a gold edge", "cloud-2": "one long flat white cloud with a rose edge",
-        "coin": "one large old gold coin with a laurel wreath and a small star in the middle",
-    }
-    grounds = {
-        "grass": "short green meadow grass with tiny white and yellow flowers", "stone": "pale warm grey paving stones, large irregular slabs",
-        "sand": "warm honey coloured sandstone paving with fine sand", "road": "light cream cobblestones, small and even",
-        "water": "calm blue green water with small gentle painted waves and fine gold highlights",
-    }
-    above = ", filling the whole picture edge to edge, seen straight from above like a flat pattern, even density, no objects, no people, no text, no frame."
-    return [{"file": f"world-{k}.png", "w": 448, "h": 448, "prompt": PAINT.format(v) + ALONE} for k, v in things.items()] + [
-        {"file": f"ground-{k}.png", "w": 640, "h": 640, "prompt": PAINT.format(v) + above} for k, v in grounds.items()]
-
-
 def main() -> None:
     out, *names = sys.argv[1:]
-    groups = {"french": city("french"), "citizens": citizens(), "traveller": travellers(), "world": world(), **{c: city(c) for c in CITIES if c != "french"}}
+    groups = {"french": city("french"), "citizens": citizens(), **{c: city(c) for c in CITIES if c != "french"}}
     jobs = [j for n in names or groups for j in groups[n]]
     pathlib.Path(out).write_text(json.dumps(jobs, indent=1, ensure_ascii=False))
     print(len(jobs), "pictures")

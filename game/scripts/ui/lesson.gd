@@ -408,7 +408,7 @@ func _story() -> Dictionary:
 	_title("Kisah dari Prancis", story.title)
 	for p in story.text:
 		_add(Ui.label(p, 20))
-	_add(Ui.label("Sumber: " + ", ".join(story.sources.map(func(x): return x.name)), 15, Ui.SOFT))
+	_add(Ui.sources(story.sources))
 	var q: Dictionary = story.question
 	_add(Ui.label(q.prompt, 24, Ui.INK, "display"))
 	_question = Question.of(PackedStringArray([q.answer]))

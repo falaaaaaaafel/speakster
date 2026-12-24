@@ -159,7 +159,7 @@ Saat `safety_flag` menyala: latihan berhenti, layar bantuan dalam bahasa Indones
 Angka tempo adalah `HIPOTESIS`. Satu studi pada pelajar menengah bawah di Jepang (2016) menemukan jeda 450 ms membantu pemahaman, sedangkan ucapan yang dipelankan belum tentu; baru ringkasannya yang dibaca (status A). Setiap baris direkam sekali, lalu dipanjangkan dan jedanya diperlebar, jadi versi level dan tempo asli berasal dari rekaman yang sama. A1 dan A2 selalu punya tombol "Dengar tempo asli" (E13). Kalimat panjang di A2 butuh tanda batas frasa sebelum direkam.
 
 **Uji:** kecocokan kata, dengung, kemiripan suara tokoh dengan acuannya, dan beda suara dua tokoh diukur otomatis. Tebakan emosi oleh pemilik (24 klip, lulus bila ≥19 benar) dilewati atas keputusannya, jadi jangan menulis bahwa emosi atau kealamian suara sudah teruji.
-- **Bicara:** pengenalan suara berjalan di perangkat, tanpa internet, dan hanya mencocokkan ucapan dengan pilihan jawaban. Tidak ada nilai pelafalan (E7). Setiap tugas bicara bisa diganti dengan memilih atau mengetik, dan salah dengar tidak pernah dihitung sebagai salah. **Belum terpasang** di Bab 1.
+- **Bicara:** pengenalan suara berjalan di perangkat, tanpa internet, dan hanya mencocokkan ucapan dengan pilihan jawaban. Tidak ada nilai pelafalan (E7). Setiap tugas bicara bisa diganti dengan memilih atau mengetik, dan salah dengar tidak pernah dihitung sebagai salah. Memakai whisper.cpp dengan model Whisper small (MIT, 190 MB, di samping berkas permainan). Tanpa model itu, tombol "Ucapkan" tidak muncul. Baru diuji dengan suara rekaman, belum dengan mikrofon sungguhan.
 
 ## 9. Arsitektur
 
@@ -167,6 +167,7 @@ Angka tempo adalah `HIPOTESIS`. Satu studi pada pelajar menengah bawah di Jepang
 crates/
   learning/   penjadwal, model pelajar, sesi, duel, misi, kartu, koin
   content/    skema, paket bahasa, validasi, penilaian jawaban
+  ears/       pengenalan suara di perangkat
   bridge/     jembatan inti ke Godot
   tutor/      mode, konteks, validasi keluaran
   server/     hanya untuk Pro: akun, pembayaran, tutor

@@ -16,6 +16,7 @@ def plain(text):
     text = SIMPLIFIED.convert(unicodedata.normalize("NFKC", text).casefold())
     text = re.sub("[\u0640\u064b-\u0655\u0670]", "", text)
     text = re.sub("[أإآٱ]", "ا", text).replace("ة", "ه").replace("ى", "ي")
+    text = text.replace("à", "a").replace("où", "ou")  # the same sound in French
     return "".join(c for c in text if c.isalnum())
 
 

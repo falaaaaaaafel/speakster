@@ -892,7 +892,7 @@ func fact(kind: String, id: String, art: String, from := Vector3.INF, to := Vect
 	if t:
 		parts.append(Ui.image(t, Vector2(0, 250)))
 	parts.append(Ui.label(f.text, 21))
-	parts.append(Ui.label("Sumber: " + ", ".join(f.sources.map(func(s): return s.name)), 15, Ui.SOFT))
+	parts.append(Ui.sources(f.sources))
 	var s := Sheet.new()
 	layer.add_child(s)
 	s.open("star" if kind == "secrets" else "eye", f.name, parts, "Tutup")

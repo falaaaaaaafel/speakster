@@ -98,13 +98,11 @@ def main() -> None:
         name = path.stem
         if sys.argv[4:] and not name.startswith(tuple(sys.argv[4:])):
             continue
-        if name.startswith(("traveller-", "head-", "clothes-")):
-            continue  # traveller.py puts them together
         goal = out / f"{name}.webp"
         if goal.exists() and goal.stat().st_mtime > path.stat().st_mtime:
             continue
         picture = Image.open(path).convert("RGB")
-        if name.endswith("-back") or "-room-" in name or name.startswith("ground-"):
+        if name.endswith("-back") or "-room-" in name:
             if name.endswith("-back"):  # the painter likes worn edges
                 w, h = picture.size
                 picture = picture.crop((round(0.02 * w), round(0.02 * h), round(0.98 * w), round(0.98 * h)))
