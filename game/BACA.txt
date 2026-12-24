@@ -1,0 +1,22 @@
+SPEAKSTER, Bab 1: Jalan yang Pucat (versi uji untuk Linux)
+
+Menjalankan:  ./speakster.x86_64
+Bila gambarnya tersendat: Tas (B) > Atur > Kualitas gambar > Ringan.
+
+Tombol
+  Jalan            W A S D atau panah
+  Lari             Shift
+  Putar kamera     gerakkan tetikus
+  Bicara, masuk    E
+  Jawab            1 sampai 4, ketik, atau tombol "Ucapkan"
+  Dengar lagi      R
+  Tas, Peta        B, M
+  Langsung belajar L
+  Tunjukkan panah  tahan Alt
+  Tutup            Esc
+
+Kemajuanmu disimpan di komputermu sendiri, di ~/.local/share/godot/app_userdata/Speakster.
+Suaramu dikenali di komputermu sendiri, tidak direkam, dan tidak dikirim ke mana pun.
+
+Materi, suara, musik, dan lukisan dibuat dengan AI dan diperiksa oleh AI.
+Belum ada penutur asli yang memeriksanya.

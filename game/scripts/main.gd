@@ -623,7 +623,8 @@ func lesson(kind: String) -> bool:
 	if not App.core.start(App.LANGUAGE, kind, App.unit.id, App.now()):
 		return false
 	busy(true)
-	var here := camille.global_position.distance_to(player.global_position) < 5.0
+	var gap := camille.global_position.distance_to(player.global_position)
+	var here := gap > 0.4 and gap < 5.0
 	if here:
 		camille.talking = true
 		camille.face(player)

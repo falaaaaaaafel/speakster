@@ -43,3 +43,18 @@ vec3 underdrawing(vec3 c) {
 	float l = dot(c, vec3(0.30, 0.59, 0.11));
 	return mix(vec3(0.19, 0.145, 0.105), vec3(0.72, 0.60, 0.45), smoothstep(0.0, 0.46, l));
 }
+
+// A draughtsman shades with slanted lines: one set on every side away from the sun, a second one
+// across it low on the wall. Far away the lines melt into an even tone instead of flickering.
+float hatched(vec3 world, vec3 normal, float stroke) {
+	float away = smoothstep(0.30, -0.25, dot(normal, vec3(0.60, 0.73, 0.32)));
+	vec2 p = vec2(abs(normal.x) > abs(normal.z) ? world.z : world.x, world.y);
+	float bend = 0.10 * sin(p.x * 0.9 + p.y * 1.7) + stroke * 0.10;
+	vec2 at = vec2(p.x * 6.5 + p.y * 8.0, p.x * -7.5 + p.y * 6.0) + bend;
+	vec2 fine = fwidth(at);
+	vec2 line = smoothstep(vec2(0.20) + fine, vec2(0.06) - fine * 0.5, abs(fract(at) - 0.5));
+	line = mix(line, vec2(0.26), smoothstep(0.22, 0.6, fine));
+	float broken = smoothstep(0.25, 0.6, stroke);
+	float low = smoothstep(3.4, 0.4, world.y + stroke * 1.5);
+	return 1.0 - away * (line.x * 0.40 * mix(0.35, 1.0, broken) + line.y * 0.26 * low);
+}

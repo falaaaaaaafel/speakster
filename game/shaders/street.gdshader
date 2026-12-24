@@ -33,7 +33,11 @@ void fragment() {
 	vec2 life = alive(world, stroke);
 	// Without colour the drawing would exaggerate every shaded side, so it hears less of them.
 	vec3 plain = p.rgb * mix(vec3(0.5), COLOR.rgb, 0.45) * 2.0 * (0.90 + 0.20 * stroke);
-	ALBEDO = mix(underdrawing(plain), c, life.x);
+	vec3 drawing = underdrawing(plain);
+	if (life.x < 0.99) {
+		drawing *= hatched(world, facing, stroke);
+	}
+	ALBEDO = mix(drawing, c, life.x);
 	EMISSION = vec3(1.0, 0.72, 0.30) * life.y * 1.4 + glow.rgb * glow.a * (0.15 + night * 2.4) * life.x;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
