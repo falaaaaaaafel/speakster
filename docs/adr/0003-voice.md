@@ -1,6 +1,6 @@
 # 0003: VoxCPM2 menggantikan OmniVoice, dengan emosi dan tempo per level
 
-Status: diterima; menunggu telinga pemilik.
+Status: diterima. Uji telinga dilewati atas keputusan pemilik (24 Desember 2026), jadi emosi dan kealamiannya belum dinilai manusia.
 
 **OmniVoice gugur.** Pembuatnya menyatakan bobotnya CC-BY-NC, tidak boleh dipakai komersial, dan belum ada versi komersial (k2-fsa/OmniVoice, issue 60 dan 258). Klipnya tidak dipakai di aplikasi. Hasil uji 23 Desember 2026: 78 dari 80 cocok; Levant 9 dari 10, Mesir 9 dari 10. Klip Prancis dan Teluk punya latar -13 sampai -27 dB pada sebagian besar klip, kemungkinan dengung.
 
@@ -18,4 +18,4 @@ Status: diterima; menunggu telinga pemilik.
 
 **Rekaman yang jelek diulang, paling banyak 5 kali.** Diperiksa otomatis: kata yang dikenali, dengung, kemiripan suara, dan kecepatan. Yang sedikit terlalu cepat dipelankan paling banyak 1,2×. Batas kecepatan per bahasa adalah pilihan sendiri (`HIPOTESIS`), kira-kira median kecepatan di uji pertama, kecuali Mandarin yang sengaja dibuat lebih pelan karena mediannya terlalu cepat untuk pemula.
 
-**Pengenal emosi otomatis (emotion2vec+) hanya petunjuk.** Hasilnya sering tidak masuk akal, misalnya kalimat ramah dibaca sebagai takut. Lulus tidaknya emosi ditentukan telinga pemilik.
+**Pengenal emosi otomatis (emotion2vec+) hanya petunjuk.** Hasilnya sering tidak masuk akal, misalnya kalimat ramah dibaca sebagai takut. Emosi hanya bisa diluluskan oleh telinga manusia, dan itu belum terjadi.

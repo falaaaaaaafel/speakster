@@ -65,9 +65,10 @@ Status **A** = hanya abstrak atau ringkasan yang dibaca. Status **B** = dibaca l
 - **Model pelajar:** lacak mengenali, menghasilkan, dan memakai spontan secara terpisah. Kosakata disimpan sebagai arti dan gabungan kata. Jawaban dengan bantuan bukan penguasaan mandiri.
 - **Penjadwal:** crate `fsrs` di balik trait `Scheduler`, target ingatan awal 0,90. Butir baru berkurang saat tunggakan menumpuk; setelah jeda panjang, tunggakan disebar.
 - **Sesi 25 dan 45 menit** (`HIPOTESIS`, dapat dikonfigurasi): mengingat 20%, masukan 30%, bentuk 15%, produksi 30%, refleksi 5%.
+- **Sesi A1 sekarang:** satu bagian unit (paling banyak lima ungkapan baru) atau semua ulangan yang jatuh tempo, bukan pilihan menit. Setiap ungkapan dikenalkan, dikenali lewat suara, lalu dipakai. Yang salah muncul sekali lagi di akhir tanpa dihitung dua kali. Pilihan 10, 25, dan 45 menit dipasang setelah isinya cukup untuk mengisinya.
 - **Sesi 10 menit:** ulangan singkat + satu bacaan atau simakan yang diikuti satu tugas. Ini menjaga E3. Tampilkan sebagai penjaga kebiasaan, bukan jalur cepat.
 - **Tingkat kesulitan teks:** dari A2, sekitar 95–98% kata sudah dikenal. Di A1 aturan ini tidak mungkin berlaku; pakai dialog sangat pendek, maksimal lima butir baru, dengan gambar atau terjemahan (`HIPOTESIS`).
-- **Tujuan pengguna:** mengubah contoh, kosakata tambahan, dan skenario, bukan urutan inti.
+- **Tujuan pengguna:** mengubah contoh, kosakata tambahan, dan skenario, bukan urutan inti. Ditanyakan setelah ada isi yang bisa berubah karenanya.
 - **Perkiraan waktu:** tampilkan rentang jam dan lama kalendernya pada kecepatan pengguna. Angka FSI adalah jam kelas untuk penutur Inggris, bukan ramalan bagi penutur Indonesia.
 
 ### Tes
@@ -143,7 +144,7 @@ Saat `safety_flag` menyala: latihan berhenti, layar bantuan dalam bahasa Indones
 
 Angka tempo adalah `HIPOTESIS`. Satu studi pada pelajar menengah bawah di Jepang (2016) menemukan jeda 450 ms membantu pemahaman, sedangkan ucapan yang dipelankan belum tentu; baru ringkasannya yang dibaca (status A). Setiap baris direkam sekali, lalu dipanjangkan dan jedanya diperlebar, jadi versi level dan tempo asli berasal dari rekaman yang sama. A1 dan A2 selalu punya tombol "Dengar tempo asli" (E13). Kalimat panjang di A2 butuh tanda batas frasa sebelum direkam.
 
-**Uji lulus:** pemilik menebak emosi 24 klip acak; minimal 19 benar dan minimal 2 dari 3 di setiap ragam. Isi kalimatnya sejalan dengan emosinya, jadi hasil pada bahasa yang dipahami pemilik adalah bukti yang lebih lemah. Kecocokan kata, dengung, kemiripan suara tokoh dengan acuannya, dan beda suara dua tokoh diukur otomatis.
+**Uji:** kecocokan kata, dengung, kemiripan suara tokoh dengan acuannya, dan beda suara dua tokoh diukur otomatis. Tebakan emosi oleh pemilik (24 klip, lulus bila ≥19 benar) dilewati atas keputusannya, jadi jangan menulis bahwa emosi atau kealamian suara sudah teruji.
 - **Bicara:** pengguna merekam dan membandingkan sendiri. Rekaman tetap di perangkat. Tidak ada nilai pelafalan pada versi pertama. Setiap tugas bicara punya pilihan mengetik.
 
 ## 9. Arsitektur
@@ -177,7 +178,7 @@ Ruang baca yang tenang, bukan mesin permainan.
 - Umpan balik soal lokal di bawah 100 ms.
 - Tanpa nyawa, hitungan hari hangus, papan peringkat, atau pengingat bernada menyalahkan.
 
-Layar A1: perkenalan, pilih bahasa dan tujuan, Hari Ini, sesi, dialog, bacaan, kemajuan, prapesan Pro, pengaturan.
+Layar A1: pilih bahasa, Hari Ini, sesi, dialog, kemajuan, pengaturan. Menyusul di Fase 3: tujuan, bacaan, dan prapesan Pro.
 
 ## 11. Uang
 

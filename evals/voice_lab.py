@@ -1,4 +1,4 @@
-"""Measures and adapts recorded speech. Used by voice_test.py and tested by test_voice_lab.py."""
+"""Measures and adapts recorded speech. Used by voice_studio.py and tested by test_voice_lab.py."""
 
 import re
 import unicodedata
@@ -19,7 +19,7 @@ def plain(text):
     return "".join(c for c in text if c.isalnum())
 
 
-NAMES = ["Budi", "Dewi", "بودي", "ديوي", "布迪"]
+NAMES = ["Budi", "Dewi", "بودي", "ديوي", "布迪", "ليان", "林悦"]
 
 
 def error(heard, wanted):

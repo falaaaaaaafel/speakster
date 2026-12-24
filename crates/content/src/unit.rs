@@ -45,6 +45,8 @@ pub struct Unit {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Note {
+    /// Shown right after this item is met for the first time.
+    pub item: String,
     pub title: String,
     pub body: String,
 }

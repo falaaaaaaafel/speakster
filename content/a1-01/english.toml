@@ -8,6 +8,7 @@ persona = "Maya"
 companion = "Budi"
 
 [note]
+item = "im-from"
 title = "I'm, bukan I"
 body = "Dalam bahasa Indonesia kita bilang “saya dari Indonesia”. Dalam bahasa Inggris perlu kata kerja “am”: I am from Indonesia. Saat berbicara, bentuk singkat I'm lebih lazim."
 

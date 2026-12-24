@@ -5,11 +5,14 @@ export interface Pack {
   needs_reading: boolean;
   voices: [variety: string, locales: string[]][];
 }
-export interface Item {
-  id: string;
+/** Anything that can be shown and heard. */
+export interface Line {
   text: string;
   reading: string | null;
   meaning: string;
+}
+export interface Item extends Line {
+  id: string;
   mood: string | null;
   variety: string;
   words: string[];
@@ -26,24 +29,20 @@ export interface Task {
   hint: string;
   why: string;
 }
-export interface Reply {
-  text: string;
-  reading: string | null;
-  meaning: string;
+export interface Reply extends Line {
   mood: string;
   next: string;
 }
-export interface Turn {
+export interface Turn extends Line {
   id: string;
-  text: string;
-  reading: string | null;
-  meaning: string;
   mood: string;
   replies: Reply[];
 }
 export interface Course {
   pack: Pack;
   pace: { stretch: number; pause_ms: number };
+  /** Letters to tap per typed exercise, for phones without that keyboard. */
+  keys: Record<string, string[]>;
   unit: {
     id: string;
     language: string;
@@ -54,8 +53,31 @@ export interface Course {
     persona: string;
     companion: string;
     items: Item[];
-    note: { title: string; body: string };
+    note: { item: string; title: string; body: string };
     exercises: Task[];
     dialog: { scene: string; start: string; nodes: Turn[] };
   };
+}
+
+/** The rest mirrors what the learning core returns as JSON. */
+export interface Today {
+  next: "review" | "lesson" | "rest";
+  due: number;
+  deferred: number;
+  lesson: { unit: string; part: number; parts: number; new_items: number } | null;
+  wait_days: number | null;
+}
+export type Screen = { unit: string; done: number; total: number } & (
+  | { screen: "meet"; item: string }
+  | { screen: "note" }
+  | { screen: "listen"; item: string; choices: string[] }
+  | { screen: "recall"; item: string; choices: string[] }
+  | { screen: "exercise"; item: string; exercise: string }
+  | { screen: "dialog" }
+);
+export interface Known {
+  unit: string;
+  item: string;
+  strength: "new" | "growing" | "lasting";
+  due_in: number;
 }

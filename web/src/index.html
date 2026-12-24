@@ -2,73 +2,20 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>Uji Speakster</title>
-<meta name="claude:search" content="Halaman uji pelajaran bahasa untuk penutur Indonesia: unit berkenalan dalam bahasa Inggris, Arab, Jerman, Prancis, dan Mandarin. Orang menjawab soal, menjalani dialog bercabang, lalu mencoba suara dan papan ketik perangkatnya dan menyalin hasilnya. Tampil sebagai pelajaran dengan sapaan besar di bidang biru kehijauan; mirip aplikasi belajar bahasa.">
+<title>Speakster</title>
+<meta name="claude:search" content="Aplikasi belajar bahasa Inggris, Arab, Jerman, Prancis, dan Mandarin untuk penutur Indonesia. Orang memilih bahasa, mengerjakan pelajaran singkat dengan suara, menjalani dialog bercabang, lalu mengulang kalimat sesuai jadwal. Tampil dengan sapaan besar di bidang biru kehijauan; mirip aplikasi kartu ulang dan kursus bahasa.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600&family=Noto+Sans+SC:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="band top">
-  <div class="wrap">
-    <p class="brand">Speakster <span>halaman uji, isi masih draf buatan AI</span></p>
-    <nav id="languages" aria-label="Pilih bahasa"></nav>
-    <p id="greeting"></p>
-    <h1>Berkenalan</h1>
-    <p id="goal"></p>
-    <p id="persona"></p>
-  </div>
-</header>
-<main>
-  <div class="band" id="failed" role="alert" hidden><div class="wrap">
-    <h2>Halaman ini gagal dimuat</h2>
-    <p>Salin baris berikut dan kirim di percakapan kita:</p><p><code id="failed-reason"></code></p>
-  </div></div>
-  <section class="band" aria-labelledby="h-words"><div class="wrap">
-    <h2 id="h-words">Kalimat baru</h2>
-    <p class="switches">
-      <label id="harakat-row"><input type="checkbox" id="harakat" checked> Tampilkan harakat</label>
-      <label id="reading-row"><input type="checkbox" id="reading" checked> Tampilkan cara baca</label>
-    </p>
-    <ul id="items"></ul>
-    <aside><h3 id="note-title"></h3><p id="note-body"></p></aside>
-  </div></section>
-  <section class="band tint" aria-labelledby="h-practice"><div class="wrap narrow">
-    <h2 id="h-practice">Latihan</h2>
-    <div id="exercise"></div>
-  </div></section>
-  <section class="band" aria-labelledby="h-dialog"><div class="wrap narrow">
-    <h2 id="h-dialog">Dialog</h2>
-    <p id="dialog-scene"></p>
-    <ol id="dialog-log" aria-live="polite"></ol>
-    <div id="dialog-replies"></div>
-  </div></section>
-  <section class="band tint" aria-labelledby="h-device"><div class="wrap narrow">
-    <h2 id="h-device">Uji ponselmu</h2>
-    <p>Kerjakan setelah mencoba beberapa soal bahasa Arab dan Mandarin. Jawabanmu tidak dikirim ke mana pun sampai kamu menyalinnya. <span id="speed"></span></p>
-    <h3>Tulisan Arab</h3>
-    <p class="sample" lang="ar" dir="rtl"><bdi class="foreign" lang="ar">مَا اسْمُكَ؟ السَّلَامُ عَلَيْكُمْ</bdi></p>
-    <fieldset class="verdict"><legend>Tanda kecil (harakat) terlihat jelas dan tidak bertumpuk?</legend>
-      <label for="qh1"><input type="radio" id="qh1" name="q-harakat" value="ya"><span>Ya</span></label>
-      <label for="qh2"><input type="radio" id="qh2" name="q-harakat" value="tidak"><span>Tidak</span></label></fieldset>
-    <fieldset class="verdict"><legend>Tanda tanya berada di sebelah kiri kata yang ditanyakan?</legend>
-      <label for="qr1"><input type="radio" id="qr1" name="q-rtl" value="ya"><span>Ya</span></label>
-      <label for="qr2"><input type="radio" id="qr2" name="q-rtl" value="tidak"><span>Tidak</span></label></fieldset>
-    <h3>Papan ketik</h3>
-    <label class="field" for="kb-ar"><span>Ketik <bdi class="foreign" lang="ar" dir="rtl">مرحبا</bdi> dengan papan ketik Arab</span>
-      <input type="text" id="kb-ar" dir="auto" lang="ar" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <p class="result" id="kb-ar-result" role="status"></p>
-    <label class="field" for="kb-zh"><span>Ketik nihao dengan papan ketik Pinyin, lalu pilih <bdi class="foreign" lang="zh-CN">你好</bdi></span>
-      <input type="text" id="kb-zh" lang="zh-CN" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <p class="result" id="kb-zh-result" role="status"></p>
-    <h3>Suara bawaan ponsel</h3>
-    <p>Ini suara ponselmu, bukan suara akhir aplikasi.</p>
-    <ul id="voices"></ul>
-    <div class="actions"><button type="button" class="primary" id="copy">Salin hasil uji</button></div>
-    <p class="result" id="copied" role="status"></p>
-    <textarea id="report" rows="8" readonly hidden aria-label="Hasil uji"></textarea>
-  </div></section>
-</main>
+<div class="wrap" id="failed" role="alert" hidden>
+  <h1>Aplikasi gagal dimuat</h1>
+  <p>Muat ulang halaman ini. Kalau tetap gagal, kirimkan baris berikut:</p>
+  <p><code id="failed-reason"></code></p>
+</div>
+<main id="view"></main>
+<nav id="nav" aria-label="Menu utama" hidden></nav>
 <script type="module" src="main.js"></script>
 </body>
 </html>

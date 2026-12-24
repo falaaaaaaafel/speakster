@@ -9,7 +9,7 @@ use std::path::Path;
 use std::process::ExitCode;
 use std::{env, fs};
 
-use content::{Match, Mood, NEUTRAL, Unit, compare};
+use content::{Match, Mood, NEUTRAL, Unit, compare, keys};
 use serde_json::json;
 
 fn main() -> ExitCode {
@@ -40,7 +40,11 @@ fn run(args: &[&str]) -> Result<bool, Box<dyn Error>> {
         ["export", dir, out] => {
             let units: Vec<_> = load(dir)?
                 .into_iter()
-                .map(|u| json!({"pack": u.language.pack(), "pace": u.level.pace(), "unit": u}))
+                .map(|u| {
+                    let keys: BTreeMap<_, _> =
+                        u.exercises.iter().map(|e| (&e.id, keys(&u, e))).collect();
+                    json!({"pack": u.language.pack(), "pace": u.level.pace(), "keys": keys, "unit": u})
+                })
                 .collect();
             fs::write(out, serde_json::to_string(&units)?)?;
         }
@@ -100,6 +104,7 @@ fn voice_lines(unit: &Unit) -> Vec<serde_json::Value> {
             "language": unit.language,
             "variety": variety,
             "speaker": speaker,
+            "voice": unit.language.pack().recorded_voice(variety, speaker == unit.companion),
             "text": text,
             "direction": mood.map_or(NEUTRAL, Mood::direction),
             "pace": unit.level.pace(),

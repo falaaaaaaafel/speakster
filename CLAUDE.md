@@ -1,6 +1,6 @@
 # Speakster (nama kerja)
 
-Aplikasi web belajar Inggris, Arab, Jerman, Prancis, dan Mandarin untuk penutur Indonesia dewasa, dari nol sampai perkiraan B1. Spesifikasi lengkap: `docs/SPEC.md`. Fase aktif: `docs/PHASE-0.md`.
+Aplikasi web belajar Inggris, Arab, Jerman, Prancis, dan Mandarin untuk penutur Indonesia dewasa, dari nol sampai perkiraan B1. Spesifikasi lengkap: `docs/SPEC.md`. Fase aktif: 2, lihat `docs/PHASE-2-LAPORAN.md`.
 
 Bicara dengan pemilik dalam bahasa Indonesia. Kode, nama variabel, dan komentar dalam bahasa Inggris.
 

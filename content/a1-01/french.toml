@@ -8,6 +8,7 @@ persona = "Camille"
 companion = "Budi"
 
 [note]
+item = "vous-appelez"
 title = "tu atau vous"
 body = "Bahasa Prancis membedakan “kamu” (tu) dan “Anda” (vous). Pakai tu dengan teman dan sesama pelajar, vous dengan orang dewasa yang belum dikenal dan dalam situasi resmi. Sesama rekan kerja sering memakai tu. Bila ragu, mulai dengan vous."
 

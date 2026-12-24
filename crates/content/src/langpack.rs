@@ -12,6 +12,12 @@ pub struct LanguagePack {
     pub needs_reading: bool,
     /// Voice locales per variety, best first. A dialect is never read by another variety's voice.
     pub voices: &'static [(&'static str, &'static [&'static str])],
+    /// Cast of recorded voices per variety, as named in `content/voices`.
+    #[serde(skip)]
+    pub casts: &'static [(&'static str, &'static str)],
+    /// Letters that an Indonesian keyboard lacks. Empty when the whole script is missing.
+    #[serde(skip)]
+    pub special_letters: &'static str,
     #[serde(skip)]
     pub in_script: fn(char) -> bool,
 }
@@ -28,6 +34,15 @@ fn han(c: char) -> bool {
     matches!(c, '\u{3400}'..='\u{9fff}')
 }
 
+impl LanguagePack {
+    /// Recorded voice for a line, for example `apc_main`.
+    pub fn recorded_voice(&self, variety: &str, companion: bool) -> String {
+        let cast = |name| self.casts.iter().find(|(v, _)| *v == name);
+        let code = cast(variety).or_else(|| cast("")).map_or("", |(_, c)| *c);
+        format!("{code}_{}", if companion { "second" } else { "main" })
+    }
+}
+
 impl Language {
     pub fn pack(self) -> LanguagePack {
         let latin_pack = LanguagePack {
@@ -36,6 +51,8 @@ impl Language {
             rtl: false,
             needs_reading: false,
             voices: &[("", &["en-US", "en-GB", "en-AU", "en-IN"])],
+            casts: &[("", "en")],
+            special_letters: "",
             in_script: latin,
         };
         match self {
@@ -44,12 +61,16 @@ impl Language {
                 name: "Jerman",
                 tag: "de-DE",
                 voices: &[("", &["de-DE", "de-AT", "de-CH"])],
+                casts: &[("", "de")],
+                special_letters: "äöüß",
                 ..latin_pack
             },
             Self::French => LanguagePack {
                 name: "Prancis",
                 tag: "fr-FR",
                 voices: &[("", &["fr-FR", "fr-BE", "fr-CA"])],
+                casts: &[("", "fr")],
+                special_letters: "àâçèéêëîïôùû",
                 ..latin_pack
             },
             Self::Mandarin => LanguagePack {
@@ -57,6 +78,7 @@ impl Language {
                 tag: "zh-CN",
                 needs_reading: true,
                 voices: &[("", &["zh-CN", "cmn-CN", "cmn-Hans-CN", "zh-TW"])],
+                casts: &[("", "zh")],
                 in_script: han,
                 ..latin_pack
             },
@@ -69,6 +91,8 @@ impl Language {
                     ("Levant", &["ar-LB", "ar-SY", "ar-JO", "ar-PS"]),
                     ("", &["ar-SA", "ar", "ar-001", "ar-XA"]),
                 ],
+                casts: &[("Levant", "apc"), ("", "arb")],
+                special_letters: "",
                 in_script: arabic,
             },
         }

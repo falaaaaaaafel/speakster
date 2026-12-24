@@ -4,6 +4,7 @@ edition.workspace = true
 version.workspace = true
 publish.workspace = true
 [dependencies]
+content.workspace = true
 fsrs.workspace = true
 serde.workspace = true
 thiserror.workspace = true

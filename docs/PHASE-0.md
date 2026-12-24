@@ -13,7 +13,7 @@ Tujuan: menemukan alasan rencana ini gagal sebelum banyak yang dibangun. Tidak a
 
 ## Yang dibutuhkan dari pemilik
 
-1. Membuka halaman uji telinga dan menebak 24 klip untuk uji 1, sekitar 10 menit.
+1. Uji telinga 24 klip untuk uji 1: **dilewati** atas keputusan pemilik, 24 Desember 2026.
 2. Membuka halaman uji di ponsel untuk uji 2, 3, dan 5.
 
 ## Batas uji

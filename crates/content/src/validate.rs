@@ -43,6 +43,9 @@ pub fn validate(unit: &Unit) -> Vec<String> {
         }
         check_exercise(exercise, &mut problems);
     }
+    if !items.contains(unit.note.item.as_str()) {
+        problems.push(format!("the note explains unknown item {}", unit.note.item));
+    }
     if pack.needs_reading {
         for node in &unit.dialog.nodes {
             if node.reading.is_none() || node.replies.iter().any(|r| r.reading.is_none()) {

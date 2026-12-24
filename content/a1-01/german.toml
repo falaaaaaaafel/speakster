@@ -8,6 +8,7 @@ persona = "Jonas"
 companion = "Dewi"
 
 [note]
+item = "wie-heissen-sie"
 title = "du atau Sie"
 body = "Bahasa Jerman membedakan “kamu” (du) dan “Anda” (Sie). Pakai du dengan teman dan sesama pelajar, Sie dengan orang dewasa yang belum dikenal dan dalam urusan resmi. Di banyak tempat kerja, sesama rekan memakai du. Kata kerjanya ikut berubah: du heißt, Sie heißen."
 

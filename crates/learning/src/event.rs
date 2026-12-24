@@ -10,7 +10,8 @@ pub struct Event {
     /// Globally unique, so two devices can merge logs without losing progress.
     pub id: String,
     pub item: String,
-    /// Fractional days since the Unix epoch.
+    /// Fractional days since the Unix epoch on the learner's own clock, so that a day ends at
+    /// their midnight.
     pub at_day: f64,
     pub correct: bool,
     pub helped: bool,
@@ -24,6 +25,7 @@ pub struct EventLog {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ItemProgress {
     pub memory: Memory,
+    pub first_day: f64,
     pub last_day: f64,
     pub due_day: f64,
     pub reviews: u32,
@@ -74,6 +76,7 @@ pub(crate) fn apply(
         event.item.clone(),
         ItemProgress {
             memory: review.memory,
+            first_day: previous.map_or(event.at_day, |p| p.first_day),
             last_day: event.at_day,
             due_day: event.at_day + f64::from(review.interval_days),
             reviews: previous.map_or(0, |p| p.reviews) + 1,
