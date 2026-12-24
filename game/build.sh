@@ -13,11 +13,7 @@ for who in french antoine girard lea paul renaud; do
   cp content/img/$who-*.webp game/content/img/
 done
 # The open speech recogniser (whisper.cpp, MIT). Without it the microphone is not offered.
-ear=game/bin/ggml-small-q5_1.bin
-if [ ! -f "$ear" ]; then
-  curl -fL -o "$ear.part" https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin
-  echo "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb  $ear.part" | sha256sum -c - && mv "$ear.part" "$ear"
-fi
+sh game/fetch-ear.sh game/bin
 if [ -n "$1" ]; then
   "$1" --headless --path game --import
 fi

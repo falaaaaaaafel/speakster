@@ -1,6 +1,6 @@
 SPEAKSTER, Bab 1: Jalan yang Pucat (versi uji untuk Linux)
 
-Menjalankan:  ./speakster.x86_64
+Menjalankan:  ./mulai.sh   (pertama kali mengunduh pengenal suara 190 MB)
 Bila gambarnya tersendat: Tas (B) > Atur > Kualitas gambar > Ringan.
 
 Tombol
