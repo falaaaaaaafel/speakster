@@ -108,7 +108,7 @@ kind = "choose"
 prompt = "Dalam Fusha, bagaimana menanyakan nama seorang laki-laki?"
 options = ["شُو اسْمَك؟", "مِنْ أَيْنَ أَنْتَ؟", "مَا اسْمُكَ؟"]
 answers = ["مَا اسْمُكَ؟"]
-hint = "Kata “apa” dalam Fusha berbeda dengan dalam dialek Levant."
+hint = "شُو adalah kata “apa” dalam dialek Levant, bukan Fusha."
 why = "مَا اسْمُكَ؟ adalah Fusha. Bunyi i pada اسْم luluh setelah مَا: mā smuka. شُو اسْمَك؟ berarti sama, tetapi dialek Levant."
 [[exercises]]
 id = "ar-4"

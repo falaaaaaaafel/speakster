@@ -80,7 +80,7 @@ prompt = "Susun: Siapa namamu?"
 options = ["your", "What's", "name"]
 answers = ["What's your name?"]
 hint = "Mulai dari kata tanya."
-why = "Bahasa Inggris menanyakan nama dengan what (apa), bukan who (siapa)."
+why = "Dalam bahasa Inggris, nama ditanyakan dengan what (apa), bukan who (siapa)."
 [[exercises]]
 id = "en-3"
 item = "my-name-is"

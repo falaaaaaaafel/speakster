@@ -24,7 +24,7 @@ id = "ni-jiao-shenme"
 text = "你叫什么名字？"
 reading = "nǐ jiào shénme míngzi?"
 meaning = "Siapa namamu?"
-variety = "netral, dengan teman sebaya"
+variety = "kepada teman sebaya"
 mood = "friendly"
 words = ["你", "叫", "什么", "名字"]
 [[items]]

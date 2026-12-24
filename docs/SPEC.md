@@ -130,7 +130,7 @@ Saat `safety_flag` menyala: latihan berhenti, layar bantuan dalam bahasa Indones
 ## 8. Suara
 
 - **Pelajaran:** audio dibuat sekali, disimpan sebagai berkas statis. Calon model: VoxCPM2, kode dan bobot Apache-2.0 menurut pembuatnya, emosi dan tempo bisa diarahkan. Data latihnya dirahasiakan, dan dialek Arab tidak disebut di dokumentasinya. Alasan meninggalkan OmniVoice ada di `docs/adr/0003-voice.md`.
-- **Tokoh:** dua per bahasa. Tokoh utama adalah lawan bicara; tokoh kedua membacakan bagian pelajar (Budi atau Dewi). Suaranya dirancang dari deskripsi, lalu satu klip acuan bernada datar dipakai untuk semua audio, karena emosi acuan terbawa ke semua rekaman. Dilarang meniru suara orang nyata tanpa izin tertulis.
+- **Tokoh:** dua per bahasa. Tokoh utama adalah lawan bicara; tokoh kedua membacakan bagian pelajar (Budi, Dewi, atau Arif). Suaranya dirancang dari deskripsi, lalu satu klip acuan bernada datar dipakai untuk semua audio, karena emosi acuan terbawa ke semua rekaman. Dilarang meniru suara orang nyata tanpa izin tertulis.
 - **Ekspresi:** setiap baris dialog dan kalimat contoh punya satu `mood` yang sejalan dengan isinya. Model mengikuti isi kalimat lebih kuat daripada arahan gaya, jadi emosi yang berlawanan dengan kata-katanya tidak akan terdengar. Kata yang berdiri sendiri dibaca netral dan jelas (`HIPOTESIS`; satu studi pada penutur asli dewasa menemukan emosi mengganggu belajar kata benda, dan itu bukan studi bahasa kedua).
 - **Dialek yang gagal uji** ditunda. Tidak diganti suara Fusha.
 
