@@ -5,7 +5,8 @@
   "heard": "Bonjour !",
   "error": 0.0,
   "likeness": 0.49,
-  "pace": 0.4
+  "pace": 0.4,
+  "tone": 1.11
  },
  "tu-tappelles": {
   "text": "Comment tu t'appelles ?",
@@ -13,7 +14,8 @@
   "heard": "Comment tu t'appelles ?",
   "error": 0.0,
   "likeness": 0.71,
-  "pace": 1.08
+  "pace": 1.08,
+  "tone": 1.1
  },
  "vous-appelez": {
   "text": "Comment vous appelez-vous ?",
@@ -21,7 +23,8 @@
   "heard": "Comment vous appelez-vous ?",
   "error": 0.0,
   "likeness": 0.72,
-  "pace": 1.16
+  "pace": 1.16,
+  "tone": 1.08
  },
  "je-mappelle": {
   "text": "Je m'appelle Budi.",
@@ -29,7 +32,8 @@
   "heard": "Je m'appelle Budi.",
   "error": 0.0,
   "likeness": 0.78,
-  "pace": 0.95
+  "pace": 0.95,
+  "tone": 0.99
  },
  "tu-viens-dou": {
   "text": "Tu viens d'où ?",
@@ -37,7 +41,8 @@
   "heard": "Tu viens d'où ?",
   "error": 0.0,
   "likeness": 0.7,
-  "pace": 0.36
+  "pace": 0.36,
+  "tone": 0.9
  },
  "je-viens-dindonesie": {
   "text": "Je viens d'Indonésie.",
@@ -45,7 +50,8 @@
   "heard": "Je viens d'Indonésie.",
   "error": 0.0,
   "likeness": 0.57,
-  "pace": 1.19
+  "pace": 1.19,
+  "tone": 1.26
  },
  "au-revoir": {
   "text": "Au revoir",
@@ -53,7 +59,8 @@
   "heard": "Au revoir.",
   "error": 0.0,
   "likeness": 0.46,
-  "pace": 0.77
+  "pace": 0.77,
+  "tone": 1.05
  },
  "dialog-a-1": {
   "text": "Bonjour ! Je m'appelle Budi.",
@@ -61,7 +68,8 @@
   "heard": "Bonjour, je m'appelle Budi.",
   "error": 0.0,
   "likeness": 0.81,
-  "pace": 1.03
+  "pace": 1.03,
+  "tone": 1.09
  },
  "dialog-a-2": {
   "text": "Je m'appelle Budi. Tu viens d'où ?",
@@ -69,7 +77,8 @@
   "heard": "Je m'appelle Budi. Tu viens d'où ?",
   "error": 0.0,
   "likeness": 0.81,
-  "pace": 1.11
+  "pace": 1.11,
+  "tone": 1.1
  },
  "dialog-a": {
   "text": "Bonjour ! Je m'appelle Camille. Comment tu t'appelles ?",
@@ -77,7 +86,8 @@
   "heard": "Bonjour, je m'appelle Camille. Comment tu t'appelles ?",
   "error": 0.0,
   "likeness": 0.81,
-  "pace": 1.02
+  "pace": 1.02,
+  "tone": 1.04
  },
  "dialog-b-1": {
   "text": "Je viens d'Indonésie.",
@@ -85,7 +95,8 @@
   "heard": "Je viens d'Indonésie.",
   "error": 0.0,
   "likeness": 0.57,
-  "pace": 1.19
+  "pace": 1.19,
+  "tone": 1.26
  },
  "dialog-b": {
   "text": "Tu viens d'où, Budi ?",
@@ -93,7 +104,8 @@
   "heard": "Tu viens d'où, Budi ?",
   "error": 0.0,
   "likeness": 0.77,
-  "pace": 1.02
+  "pace": 1.02,
+  "tone": 1.06
  },
  "dialog-c-1": {
   "text": "Je viens d'Indonésie.",
@@ -101,7 +113,8 @@
   "heard": "Je viens d'Indonésie.",
   "error": 0.0,
   "likeness": 0.57,
-  "pace": 1.19
+  "pace": 1.19,
+  "tone": 1.26
  },
  "dialog-c": {
   "text": "Je viens de Lyon. Et toi ?",
@@ -109,7 +122,8 @@
   "heard": "Je viens de Lyon, et toi ?",
   "error": 0.0,
   "likeness": 0.72,
-  "pace": 0.85
+  "pace": 0.85,
+  "tone": 1.18
  },
  "dialog-d-1": {
   "text": "Au revoir, Camille !",
@@ -117,7 +131,8 @@
   "heard": "Au revoir, Camille.",
   "error": 0.0,
   "likeness": 0.59,
-  "pace": 0.95
+  "pace": 0.95,
+  "tone": 1.09
  },
  "dialog-d": {
   "text": "Ah, super ! Mon cours va commencer. À plus tard !",
@@ -125,7 +140,8 @@
   "heard": "Ah, super ! Mon cours va commencer. À plus tard !",
   "error": 0.0,
   "likeness": 0.65,
-  "pace": 0.88
+  "pace": 0.88,
+  "tone": 1.12
  },
  "dialog-e": {
   "text": "Au revoir, Budi !",
@@ -133,7 +149,8 @@
   "heard": "Au revoir, Budi.",
   "error": 0.0,
   "likeness": 0.58,
-  "pace": 0.72
+  "pace": 0.72,
+  "tone": 1.02
  },
  "object-pain": {
   "text": "le pain",
@@ -141,7 +158,8 @@
   "heard": "le pain",
   "error": 0.0,
   "likeness": 0.64,
-  "pace": 0.41
+  "pace": 0.41,
+  "tone": 1.09
  },
  "object-cafe": {
   "text": "le café",
@@ -149,7 +167,8 @@
   "heard": "Le café.",
   "error": 0.0,
   "likeness": 0.66,
-  "pace": 0.41
+  "pace": 0.41,
+  "tone": 1.02
  },
  "object-livre": {
   "text": "le livre",
@@ -157,7 +176,8 @@
   "heard": "Le livre...",
   "error": 0.0,
   "likeness": 0.66,
-  "pace": 0.35
+  "pace": 0.35,
+  "tone": 1.11
  },
  "object-cle": {
   "text": "la clé",
@@ -165,7 +185,8 @@
   "heard": "La clé.",
   "error": 0.0,
   "likeness": 0.69,
-  "pace": 0.43
+  "pace": 0.43,
+  "tone": 0.99
  },
  "talk-bread-a-1": {
   "text": "Bonjour ! Une baguette, s'il vous plaît.",
@@ -173,7 +194,8 @@
   "heard": "Bonjour, une baguette s'il vous plaît.",
   "error": 0.0,
   "likeness": 0.72,
-  "pace": 1.65
+  "pace": 1.65,
+  "tone": 1.68
  },
  "talk-bread-a-2": {
   "text": "Une baguette, s'il vous plaît.",
@@ -181,7 +203,8 @@
   "heard": "Une baguette, s'il vous plaît.",
   "error": 0.0,
   "likeness": 0.78,
-  "pace": 1.12
+  "pace": 1.12,
+  "tone": 1.1
  },
  "talk-bread-a": {
   "text": "Bonjour !",
@@ -189,7 +212,8 @@
   "heard": "Bonjour!",
   "error": 0.0,
   "likeness": 0.54,
-  "pace": 0.54
+  "pace": 0.54,
+  "tone": 1.1
  },
  "talk-bread-c-1": {
   "text": "Bonjour, madame !",
@@ -197,7 +221,8 @@
   "heard": "« Bonjour, madame. »",
   "error": 0.0,
   "likeness": 0.68,
-  "pace": 0.93
+  "pace": 0.93,
+  "tone": 1.53
  },
  "talk-bread-c": {
   "text": "D'abord, on dit bonjour !",
@@ -205,23 +230,28 @@
   "heard": "D'abord, on dit bonjour.",
   "error": 0.0,
   "likeness": 0.55,
-  "pace": 1.05
+  "pace": 1.05,
+  "tone": 1.23
  },
  "talk-bread-b-1": {
   "text": "Merci ! Au revoir !",
+  "voice": "08474e16",
   "ok": true,
   "heard": "Merci, au revoir.",
   "error": 0.0,
-  "likeness": 0.53,
-  "pace": 1.18
+  "likeness": 0.62,
+  "pace": 1.03,
+  "tone": 0.93
  },
  "talk-bread-b-2": {
   "text": "Salut !",
+  "voice": "08474e16",
   "ok": true,
   "heard": "Salut !",
   "error": 0.0,
-  "likeness": 0.71,
-  "pace": 0.45
+  "likeness": 0.62,
+  "pace": 0.8,
+  "tone": 0.9
  },
  "talk-bread-b": {
   "text": "Voilà, une baguette. Bonne journée !",
@@ -229,7 +259,8 @@
   "heard": "Voilà, une baguette. Bonne journée !",
   "error": 0.0,
   "likeness": 0.76,
-  "pace": 1.11
+  "pace": 1.11,
+  "tone": 1.2
  },
  "talk-bread-d": {
   "text": "Au revoir !",
@@ -237,7 +268,8 @@
   "heard": "Au revoir.",
   "error": 0.0,
   "likeness": 0.47,
-  "pace": 0.42
+  "pace": 0.42,
+  "tone": 1.28
  },
  "talk-bike-a-1": {
   "text": "Bonjour ! Oui, un vélo, s'il vous plaît.",
@@ -245,7 +277,8 @@
   "heard": "« Bonjour. Oui, un vélo, s'il vous plaît. »",
   "error": 0.0,
   "likeness": 0.7,
-  "pace": 1.31
+  "pace": 1.31,
+  "tone": 1.27
  },
  "talk-bike-a-2": {
   "text": "Salut ! Oui, un vélo.",
@@ -253,15 +286,18 @@
   "heard": "« Salut ! » « Oui, un vélo. »",
   "error": 0.0,
   "likeness": 0.74,
-  "pace": 1.12
+  "pace": 1.12,
+  "tone": 1.04
  },
  "talk-bike-a": {
   "text": "Bonjour ! Vous voulez un vélo ?",
-  "ok": false,
-  "heard": "Bonjour ! Vous voulez un vélo ?",
+  "voice": "975225bd",
+  "ok": true,
+  "heard": "Bonjour, vous voulez un vélo ?",
   "error": 0.0,
-  "likeness": 0.67,
-  "pace": 1.01
+  "likeness": 0.64,
+  "pace": 1.35,
+  "tone": 0.98
  },
  "talk-bike-b-1": {
   "text": "Je m'appelle Budi.",
@@ -269,7 +305,8 @@
   "heard": "Je m'appelle Budi.",
   "error": 0.0,
   "likeness": 0.78,
-  "pace": 0.95
+  "pace": 0.95,
+  "tone": 0.99
  },
  "talk-bike-b-2": {
   "text": "Je viens d'Indonésie.",
@@ -277,15 +314,18 @@
   "heard": "Je viens d'Indonésie.",
   "error": 0.0,
   "likeness": 0.57,
-  "pace": 1.19
+  "pace": 1.19,
+  "tone": 1.26
  },
  "talk-bike-b": {
   "text": "Comment vous appelez-vous ?",
-  "ok": false,
+  "voice": "975225bd",
+  "ok": true,
   "heard": "Comment vous appelez-vous ?",
   "error": 0.0,
-  "likeness": 0.68,
-  "pace": 1.57
+  "likeness": 0.7,
+  "pace": 1.61,
+  "tone": 1.51
  },
  "talk-bike-c-1": {
   "text": "Je m'appelle Budi.",
@@ -293,15 +333,18 @@
   "heard": "Je m'appelle Budi.",
   "error": 0.0,
   "likeness": 0.78,
-  "pace": 0.95
+  "pace": 0.95,
+  "tone": 0.99
  },
  "talk-bike-c": {
   "text": "D'accord. Et votre nom ?",
-  "ok": false,
+  "voice": "975225bd",
+  "ok": true,
   "heard": "D'accord. Et votre nom ?",
   "error": 0.0,
-  "likeness": 0.61,
-  "pace": 0.49
+  "likeness": 0.71,
+  "pace": 1.22,
+  "tone": 0.94
  },
  "talk-bike-d-1": {
   "text": "Je viens d'Indonésie.",
@@ -309,15 +352,18 @@
   "heard": "Je viens d'Indonésie.",
   "error": 0.0,
   "likeness": 0.57,
-  "pace": 1.19
+  "pace": 1.19,
+  "tone": 1.26
  },
  "talk-bike-d": {
   "text": "Enchanté, Budi ! Vous venez d'où ?",
-  "ok": false,
-  "heard": "Un chanté boudi, vous venez d'où?",
+  "voice": "975225bd",
+  "ok": true,
+  "heard": "Enchanté Budi, vous venez d'où ?",
   "error": 0.0,
-  "likeness": 0.71,
-  "pace": 1.14
+  "likeness": 0.67,
+  "pace": 1.08,
+  "tone": 1.13
  },
  "talk-bike-e-1": {
   "text": "Merci ! Au revoir !",
@@ -325,23 +371,28 @@
   "heard": "Merci, au revoir.",
   "error": 0.0,
   "likeness": 0.58,
-  "pace": 0.76
+  "pace": 0.76,
+  "tone": 1.55
  },
  "talk-bike-e": {
   "text": "Super ! Voilà votre vélo. Bonne route !",
-  "ok": false,
+  "voice": "975225bd",
+  "ok": true,
   "heard": "Super ! Voilà votre vélo. Bonne route !",
   "error": 0.0,
-  "likeness": 0.76,
-  "pace": 0.9
+  "likeness": 0.81,
+  "pace": 1.06,
+  "tone": 1.09
  },
  "talk-bike-f": {
   "text": "Au revoir !",
-  "ok": false,
-  "heard": "Au revoir !",
+  "voice": "975225bd",
+  "ok": true,
+  "heard": "Au revoir.",
   "error": 0.0,
-  "likeness": 0.51,
-  "pace": 0.59
+  "likeness": 0.46,
+  "pace": 0.73,
+  "tone": 0.95
  },
  "talk-work-a-1": {
   "text": "Bonjour ! Oui, je cherche du travail.",
@@ -349,7 +400,8 @@
   "heard": "« Bonjour ! Oui, je cherche du travail. »",
   "error": 0.0,
   "likeness": 0.74,
-  "pace": 0.89
+  "pace": 0.89,
+  "tone": 0.94
  },
  "talk-work-a": {
   "text": "Bonjour et bienvenue ! Vous cherchez du travail ?",
@@ -357,7 +409,8 @@
   "heard": "Bonjour et bienvenue ! Vous cherchez du travail ?",
   "error": 0.0,
   "likeness": 0.71,
-  "pace": 1.44
+  "pace": 1.44,
+  "tone": 1.22
  },
  "talk-work-b-1": {
   "text": "Je m'appelle Budi. Et vous ?",
@@ -365,7 +418,8 @@
   "heard": "« Je m'appelle Budi. Et vous ? »",
   "error": 0.0,
   "likeness": 0.76,
-  "pace": 1.06
+  "pace": 1.06,
+  "tone": 1.18
  },
  "talk-work-b-2": {
   "text": "Je m'appelle Budi. Et toi ?",
@@ -373,7 +427,8 @@
   "heard": "« Je m'appelle Budi. Et toi ? »",
   "error": 0.0,
   "likeness": 0.77,
-  "pace": 1.16
+  "pace": 1.16,
+  "tone": 1.26
  },
  "talk-work-b": {
   "text": "Comment vous appelez-vous ?",
@@ -381,7 +436,8 @@
   "heard": "Comment vous appelez-vous ?",
   "error": 0.0,
   "likeness": 0.7,
-  "pace": 1.57
+  "pace": 1.57,
+  "tone": 0.88
  },
  "talk-work-c-1": {
   "text": "D'accord, merci !",
@@ -389,7 +445,8 @@
   "heard": "D'accord, merci.",
   "error": 0.0,
   "likeness": 0.74,
-  "pace": 0.62
+  "pace": 0.62,
+  "tone": 1.31
  },
  "talk-work-c": {
   "text": "Je m'appelle Antoine. Voilà votre tablier. Écoutez bien les clients !",
@@ -397,7 +454,8 @@
   "heard": "Je m'appelle Antoine. Voilà votre tablier. Écoutez bien les clients.",
   "error": 0.0,
   "likeness": 0.7,
-  "pace": 1.17
+  "pace": 1.17,
+  "tone": 1.61
  },
  "talk-work-d": {
   "text": "Alors, au travail !",
@@ -405,7 +463,8 @@
   "heard": "Alors au travail !",
   "error": 0.0,
   "likeness": 0.57,
-  "pace": 0.96
+  "pace": 0.96,
+  "tone": 1.1
  },
  "talk-traboule-a-1": {
   "text": "Salut ! Je viens d'Indonésie.",
@@ -413,7 +472,8 @@
   "heard": "Salut, je viens d'Indonésie.",
   "error": 0.0,
   "likeness": 0.66,
-  "pace": 1.23
+  "pace": 1.23,
+  "tone": 1.13
  },
  "talk-traboule-a-2": {
   "text": "Salut ! Je m'appelle Budi.",
@@ -421,7 +481,8 @@
   "heard": "Salut, je m'appelle Budi.",
   "error": 0.0,
   "likeness": 0.74,
-  "pace": 1.15
+  "pace": 1.15,
+  "tone": 0.91
  },
  "talk-traboule-a": {
   "text": "Salut ! Tu viens d'où ?",
@@ -429,7 +490,8 @@
   "heard": "Salut ! Tu viens d'où ?",
   "error": 0.0,
   "likeness": 0.76,
-  "pace": 0.59
+  "pace": 0.59,
+  "tone": 0.98
  },
  "talk-traboule-b-1": {
   "text": "Je viens d'Indonésie.",
@@ -437,7 +499,8 @@
   "heard": "Je viens d'Indonésie.",
   "error": 0.0,
   "likeness": 0.57,
-  "pace": 1.19
+  "pace": 1.19,
+  "tone": 1.26
  },
  "talk-traboule-b": {
   "text": "Enchantée, Budi ! Et tu viens d'où ?",
@@ -445,7 +508,8 @@
   "heard": "Chanté, Woody ! Et tu viens d'où ?",
   "error": 0.1,
   "likeness": 0.57,
-  "pace": 0.83
+  "pace": 0.83,
+  "tone": 1.15
  },
  "talk-traboule-c-1": {
   "text": "Non. C'est où ?",
@@ -453,7 +517,8 @@
   "heard": "Non. C'est où ?",
   "error": 0.0,
   "likeness": 0.63,
-  "pace": 1.21
+  "pace": 1.21,
+  "tone": 1.59
  },
  "talk-traboule-c-2": {
   "text": "Au fait, comment tu t'appelles ?",
@@ -461,7 +526,8 @@
   "heard": "Au fait, comment tu t'appelles ?",
   "error": 0.0,
   "likeness": 0.69,
-  "pace": 1.36
+  "pace": 1.36,
+  "tone": 1.39
  },
  "talk-traboule-c": {
   "text": "Super ! Moi, je viens de Lyon. Il y a une traboule ici. Tu connais ?",
@@ -469,7 +535,8 @@
   "heard": "Super ! Moi, je viens de Lyon. Il y a une traboule ici. Tu connais ?",
   "error": 0.0,
   "likeness": 0.73,
-  "pace": 0.89
+  "pace": 0.89,
+  "tone": 1.03
  },
  "talk-traboule-d-1": {
   "text": "Non. C'est où ?",
@@ -477,7 +544,8 @@
   "heard": "Non. C'est où ?",
   "error": 0.0,
   "likeness": 0.63,
-  "pace": 1.21
+  "pace": 1.21,
+  "tone": 1.59
  },
  "talk-traboule-d": {
   "text": "Je m'appelle Léa ! Et la traboule, tu connais ?",
@@ -485,23 +553,28 @@
   "heard": "Je m'appelle Léa. Léa Traboule, tu connais ?",
   "error": 0.09,
   "likeness": 0.67,
-  "pace": 1.12
+  "pace": 1.12,
+  "tone": 0.98
  },
  "talk-traboule-e-1": {
   "text": "Merci, Léa ! À plus tard !",
+  "voice": "08474e16",
   "ok": true,
-  "heard": "Merci Léa, à plus tard !",
+  "heard": "Merci Léa, à plus tard.",
   "error": 0.0,
-  "likeness": 0.53,
-  "pace": 0.72
+  "likeness": 0.74,
+  "pace": 1.04,
+  "tone": 1.49
  },
  "talk-traboule-e-2": {
   "text": "Merci ! Au revoir !",
+  "voice": "08474e16",
   "ok": true,
   "heard": "Merci, au revoir.",
   "error": 0.0,
-  "likeness": 0.53,
-  "pace": 1.18
+  "likeness": 0.62,
+  "pace": 1.03,
+  "tone": 0.93
  },
  "talk-traboule-e": {
   "text": "C'est là, la porte verte ! Regarde !",
@@ -509,15 +582,18 @@
   "heard": "C'est là la porte verte, regarde !",
   "error": 0.0,
   "likeness": 0.81,
-  "pace": 0.83
+  "pace": 0.83,
+  "tone": 1.08
  },
  "talk-traboule-f": {
   "text": "À plus tard !",
-  "ok": false,
+  "voice": "1c96898d",
+  "ok": true,
   "heard": "A plus tard !",
-  "error": 0.11,
+  "error": 0.0,
   "likeness": 0.65,
-  "pace": 0.4
+  "pace": 0.4,
+  "tone": 1.0
  },
  "talk-puppet-a-1": {
   "text": "Bonjour, monsieur ! Oui, beaucoup.",
@@ -525,23 +601,28 @@
   "heard": "« Bonjour, monsieur. » « Oui, beaucoup. »",
   "error": 0.0,
   "likeness": 0.67,
-  "pace": 1.26
+  "pace": 1.26,
+  "tone": 1.46
  },
  "talk-puppet-a-2": {
   "text": "Salut ! Oui, beaucoup.",
+  "voice": "08474e16",
   "ok": true,
-  "heard": "Salut ! Oui, beaucoup !",
+  "heard": "Salut ? Oui, beaucoup.",
   "error": 0.0,
-  "likeness": 0.59,
-  "pace": 1.58
+  "likeness": 0.71,
+  "pace": 1.43,
+  "tone": 1.15
  },
  "talk-puppet-a": {
   "text": "Ah, bonjour, Budi ! Vous aimez les livres ?",
-  "ok": false,
-  "heard": "Ah, bonjour, Boudi ! Vous aimez les livres ?",
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "Ah, bonjour Boudy ! Vous aimez les livres ?",
   "error": 0.0,
   "likeness": 0.79,
-  "pace": 1.04
+  "pace": 1.0,
+  "tone": 1.21
  },
  "talk-puppet-b-1": {
   "text": "Oh ! Bonjour, Guignol !",
@@ -549,39 +630,48 @@
   "heard": "Oh, bonjour, Guignol !",
   "error": 0.0,
   "likeness": 0.69,
-  "pace": 0.69
+  "pace": 0.69,
+  "tone": 1.05
  },
  "talk-puppet-b-2": {
   "text": "Il vient d'où ?",
+  "voice": "08474e16",
   "ok": true,
   "heard": "Il vient d'où ?",
   "error": 0.0,
-  "likeness": 0.46,
-  "pace": 0.73
+  "likeness": 0.73,
+  "pace": 0.85,
+  "tone": 0.99
  },
  "talk-puppet-b": {
   "text": "Alors, regardez ! C'est Guignol.",
-  "ok": false,
-  "heard": "Alors, regardez, ces guignols !",
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "Alors, regardez ces guignols.",
   "error": 0.08,
-  "likeness": 0.73,
-  "pace": 0.91
+  "likeness": 0.69,
+  "pace": 0.81,
+  "tone": 1.39
  },
  "talk-puppet-c-1": {
   "text": "Bonjour, Guignol !",
+  "voice": "08474e16",
   "ok": true,
-  "heard": "Bonjour Guignol !",
+  "heard": "Bonjour, Guignol.",
   "error": 0.0,
-  "likeness": 0.67,
-  "pace": 1.25
+  "likeness": 0.59,
+  "pace": 1.01,
+  "tone": 0.91
  },
  "talk-puppet-c": {
   "text": "Il vient de Lyon, comme moi !",
-  "ok": false,
-  "heard": "Il vient de Lyon, comme moi ! »",
-  "error": 0.0,
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "Et vient de Lyon, comme moi.",
+  "error": 0.1,
   "likeness": 0.67,
-  "pace": 1.12
+  "pace": 1.11,
+  "tone": 1.56
  },
  "talk-puppet-d-1": {
   "text": "Merci, monsieur. Au revoir !",
@@ -589,23 +679,28 @@
   "heard": "Merci, monsieur. Au revoir.",
   "error": 0.0,
   "likeness": 0.78,
-  "pace": 1.19
+  "pace": 1.19,
+  "tone": 0.9
  },
  "talk-puppet-d": {
   "text": "Ah, il est content ! Bonne journée !",
-  "ok": false,
-  "heard": "Ah, il est content. Bonne journée !",
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "Ah, il est content ! Bonne journée !",
   "error": 0.0,
-  "likeness": 0.78,
-  "pace": 1.39
+  "likeness": 0.69,
+  "pace": 0.82,
+  "tone": 1.39
  },
  "talk-puppet-e": {
   "text": "Au revoir !",
-  "ok": false,
+  "voice": "62835da2",
+  "ok": true,
   "heard": "Au revoir.",
   "error": 0.0,
-  "likeness": 0.61,
-  "pace": 0.63
+  "likeness": 0.51,
+  "pace": 0.59,
+  "tone": 1.11
  },
  "good-cafe": {
   "text": "le café",
@@ -613,7 +708,8 @@
   "heard": "Le café.",
   "error": 0.0,
   "likeness": 0.66,
-  "pace": 0.41
+  "pace": 0.41,
+  "tone": 1.02
  },
  "good-the": {
   "text": "le thé",
@@ -621,7 +717,8 @@
   "heard": "Le thé.",
   "error": 0.0,
   "likeness": 0.63,
-  "pace": 0.47
+  "pace": 0.47,
+  "tone": 1.02
  },
  "good-croissant": {
   "text": "le croissant",
@@ -629,7 +726,8 @@
   "heard": "Le croissant.",
   "error": 0.0,
   "likeness": 0.65,
-  "pace": 0.61
+  "pace": 0.61,
+  "tone": 1.0
  },
  "good-jus": {
   "text": "le jus d'orange",
@@ -637,7 +735,8 @@
   "heard": "le jus d'orange",
   "error": 0.0,
   "likeness": 0.64,
-  "pace": 0.58
+  "pace": 0.58,
+  "tone": 1.04
  },
  "good-eau": {
   "text": "l'eau",
@@ -645,7 +744,8 @@
   "heard": "L'eau.",
   "error": 0.0,
   "likeness": 0.6,
-  "pace": 0.38
+  "pace": 0.38,
+  "tone": 1.08
  },
  "good-tarte": {
   "text": "la tarte",
@@ -653,39 +753,48 @@
   "heard": "La tarte.",
   "error": 0.0,
   "likeness": 0.59,
-  "pace": 0.47
+  "pace": 0.47,
+  "tone": 1.08
  },
  "order-one": {
   "text": "Bonjour ! Un café, s'il vous plaît.",
+  "voice": "cdc15fe6",
   "ok": true,
-  "heard": "Bonjour, un café s'il vous plaît.",
+  "heard": "Bonjour. Un café, s'il vous plaît ?",
   "error": 0.0,
-  "likeness": 0.55,
-  "pace": 1.42
+  "likeness": 0.79,
+  "pace": 1.17,
+  "tone": 1.2
  },
  "order-two": {
   "text": "Bonjour ! Un thé, s'il vous plaît.",
-  "ok": false,
+  "voice": "62835da2",
+  "ok": true,
   "heard": "Bonjour. Un thé, s'il vous plaît.",
   "error": 0.0,
-  "likeness": 0.74,
-  "pace": 1.19
+  "likeness": 0.76,
+  "pace": 1.02,
+  "tone": 1.07
  },
  "order-three": {
   "text": "Bonjour ! Un café et un croissant, s'il vous plaît.",
-  "ok": false,
-  "heard": "Bonjour ! Un café et un croissant, s'il vous plaît !",
+  "voice": "975225bd",
+  "ok": true,
+  "heard": "Bonjour, un café et un croissant s'il vous plaît ?",
   "error": 0.0,
-  "likeness": 0.74,
-  "pace": 1.16
+  "likeness": 0.72,
+  "pace": 1.33,
+  "tone": 1.08
  },
  "order-four": {
   "text": "Bonjour ! Un jus d'orange, s'il vous plaît.",
-  "ok": false,
-  "heard": "« Bonjour, un jus d'orange, s'il vous plaît. »",
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "Bonjour, un jus d'orange, s'il vous plaît.",
   "error": 0.0,
-  "likeness": 0.73,
-  "pace": 1.19
+  "likeness": 0.75,
+  "pace": 1.61,
+  "tone": 0.99
  },
  "order-five": {
   "text": "Bonjour ! Je voudrais une part de tarte, s'il vous plaît.",
@@ -693,15 +802,18 @@
   "heard": "« Bonjour, je voudrais une part de tarte, s'il vous plaît. »",
   "error": 0.0,
   "likeness": 0.81,
-  "pace": 1.15
+  "pace": 1.15,
+  "tone": 0.98
  },
  "order-six": {
   "text": "Bonjour ! Deux cafés, s'il vous plaît.",
-  "ok": false,
-  "heard": "Bonjour ! Deux cafés, s'il vous plaît !",
+  "voice": "975225bd",
+  "ok": true,
+  "heard": "Bonjour. Deux cafés, s'il vous plaît.",
   "error": 0.0,
-  "likeness": 0.75,
-  "pace": 1.09
+  "likeness": 0.72,
+  "pace": 1.46,
+  "tone": 1.41
  },
  "order-seven": {
   "text": "Bonjour ! Un thé et un croissant, s'il vous plaît.",
@@ -709,15 +821,18 @@
   "heard": "Bonjour. Un thé et un croissant, s'il vous plaît.",
   "error": 0.0,
   "likeness": 0.81,
-  "pace": 1.1
+  "pace": 1.1,
+  "tone": 1.23
  },
  "order-eight": {
   "text": "Bonjour ! Une carafe d'eau, s'il vous plaît.",
-  "ok": false,
-  "heard": "« Bonjour. Une carafe d'eau, s'il vous plaît. »",
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "Bonjour. Une carafe d'eau, s'il vous plaît.",
   "error": 0.0,
-  "likeness": 0.78,
-  "pace": 1.07
+  "likeness": 0.76,
+  "pace": 1.26,
+  "tone": 1.08
  },
  "card-bonjour": {
   "text": "Bonjour, monsieur",
@@ -725,7 +840,8 @@
   "heard": "« Bonjour, monsieur. »",
   "error": 0.0,
   "likeness": 0.66,
-  "pace": 1.21
+  "pace": 1.21,
+  "tone": 1.05
  },
  "card-nom": {
   "text": "Je m'appelle Budi",
@@ -733,7 +849,8 @@
   "heard": "« Je m'appelle Budi. »",
   "error": 0.0,
   "likeness": 0.71,
-  "pace": 0.92
+  "pace": 0.92,
+  "tone": 0.89
  },
  "card-origine": {
   "text": "Je viens d'Indonésie",
@@ -741,7 +858,8 @@
   "heard": "V, je viens d'Indonésie.",
   "error": 0.06,
   "likeness": 0.77,
-  "pace": 0.7
+  "pace": 0.7,
+  "tone": 0.93
  },
  "card-question": {
   "text": "Comment vous appelez-vous ?",
@@ -749,7 +867,8 @@
   "heard": "Comment vous appelez-vous ?",
   "error": 0.0,
   "likeness": 0.76,
-  "pace": 1.54
+  "pace": 1.54,
+  "tone": 0.96
  },
  "card-svp": {
   "text": "S'il vous plaît",
@@ -757,7 +876,8 @@
   "heard": "S'il vous plaît.",
   "error": 0.0,
   "likeness": 0.62,
-  "pace": 0.92
+  "pace": 0.92,
+  "tone": 0.79
  },
  "card-merci": {
   "text": "Merci beaucoup",
@@ -765,7 +885,8 @@
   "heard": "Merci beaucoup.",
   "error": 0.0,
   "likeness": 0.6,
-  "pace": 0.98
+  "pace": 0.98,
+  "tone": 0.87
  },
  "card-revoir": {
   "text": "Au revoir",
@@ -773,7 +894,8 @@
   "heard": "Au revoir.",
   "error": 0.0,
   "likeness": 0.51,
-  "pace": 0.78
+  "pace": 0.78,
+  "tone": 1.02
  },
  "call-go": {
   "text": "On y va ?",
@@ -781,7 +903,8 @@
   "heard": "On y va ?",
   "error": 0.0,
   "likeness": 0.65,
-  "pace": 0.34
+  "pace": 0.34,
+  "tone": 0.97
  },
  "call-here": {
   "text": "Par ici !",
@@ -789,7 +912,8 @@
   "heard": "Par ici !",
   "error": 0.0,
   "likeness": 0.52,
-  "pace": 0.42
+  "pace": 0.42,
+  "tone": 1.7
  },
  "call-look": {
   "text": "Regarde ! Les couleurs reviennent !",
@@ -797,7 +921,8 @@
   "heard": "Regarde, les couleurs reviennent !",
   "error": 0.0,
   "likeness": 0.58,
-  "pace": 1.37
+  "pace": 1.37,
+  "tone": 1.66
  },
  "call-bravo": {
   "text": "Bravo, Budi !",
@@ -805,7 +930,8 @@
   "heard": "Bravo, Boudi !",
   "error": 0.0,
   "likeness": 0.59,
-  "pace": 0.57
+  "pace": 0.57,
+  "tone": 1.24
  },
  "call-luck": {
   "text": "Bonne chance !",
@@ -813,7 +939,8 @@
   "heard": "Bonne chance !",
   "error": 0.0,
   "likeness": 0.48,
-  "pace": 0.86
+  "pace": 0.86,
+  "tone": 1.07
  },
  "call-nice": {
   "text": "C'est beau, non ?",
@@ -821,7 +948,8 @@
   "heard": "C'est beau, non ?",
   "error": 0.0,
   "likeness": 0.53,
-  "pace": 0.86
+  "pace": 0.86,
+  "tone": 1.18
  },
  "call-slow": {
   "text": "Doucement !",
@@ -829,7 +957,8 @@
   "heard": "Doucement.",
   "error": 0.0,
   "likeness": 0.59,
-  "pace": 0.25
+  "pace": 0.25,
+  "tone": 1.09
  },
  "call-party": {
   "text": "C'est la fête !",
@@ -837,87 +966,108 @@
   "heard": "C'est la fête ?",
   "error": 0.0,
   "likeness": 0.53,
-  "pace": 0.77
+  "pace": 0.77,
+  "tone": 1.33
  },
  "duel-puzzled": {
   "text": "Pardon ? Je ne comprends pas.",
-  "ok": false,
-  "heard": "« Pardon, je ne comprends pas ! »",
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "Pardon, je ne comprends pas.",
   "error": 0.0,
-  "likeness": 0.75,
-  "pace": 1.04
+  "likeness": 0.69,
+  "pace": 1.24,
+  "tone": 1.24
  },
  "duel-pleased": {
   "text": "Ah, très bien !",
-  "ok": false,
-  "heard": "Ah, très bien !",
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "Ah, très bien.",
   "error": 0.0,
   "likeness": 0.64,
-  "pace": 1.04
+  "pace": 0.73,
+  "tone": 1.1
  },
  "duel-one": {
   "text": "Oui ? C'est pour quoi ?",
-  "ok": false,
-  "heard": "Oui ! C'est pourquoi ?",
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "Oui, c'est pourquoi ?",
   "error": 0.0,
-  "likeness": 0.52,
-  "pace": 1.33
+  "likeness": 0.65,
+  "pace": 1.28,
+  "tone": 1.39
  },
  "duel-two": {
   "text": "Hm, bonjour. On se connaît ?",
-  "ok": false,
-  "heard": "« Hum, bonjour. On se connaît ? »",
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "Hum, bonjour. On se connaît ?",
   "error": 0.05,
-  "likeness": 0.69,
-  "pace": 1.09
+  "likeness": 0.75,
+  "pace": 0.84,
+  "tone": 0.96
  },
  "duel-three": {
   "text": "Et vous venez d'où, Budi ?",
-  "ok": false,
+  "voice": "62835da2",
+  "ok": true,
   "heard": "Et vous venez d'où, Budi ?",
   "error": 0.0,
   "likeness": 0.65,
-  "pace": 1.17
+  "pace": 1.13,
+  "tone": 0.99
  },
  "duel-four": {
   "text": "C'est loin, l'Indonésie ! Vous parlez français ?",
-  "ok": false,
-  "heard": "C'est loin l'Indonésie ! Vous parlez français !",
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "C'est loin l'Indonésie. Vous parlez français ?",
   "error": 0.0,
-  "likeness": 0.73,
-  "pace": 1.24
+  "likeness": 0.75,
+  "pace": 1.05,
+  "tone": 1.27
  },
  "duel-five": {
   "text": "Et moi, vous connaissez mon nom ?",
-  "ok": false,
+  "voice": "62835da2",
+  "ok": true,
   "heard": "Et moi, vous connaissez mon nom ?",
   "error": 0.0,
-  "likeness": 0.74,
-  "pace": 1.46
+  "likeness": 0.77,
+  "pace": 1.27,
+  "tone": 1.02
  },
  "duel-six": {
   "text": "Je m'appelle Girard. Alors, vous cherchez un livre ?",
-  "ok": false,
+  "voice": "62835da2",
+  "ok": true,
   "heard": "Je m'appelle Girard. Alors, vous cherchez un livre ?",
   "error": 0.0,
-  "likeness": 0.76,
-  "pace": 1.35
+  "likeness": 0.81,
+  "pace": 1.29,
+  "tone": 1.09
  },
  "duel-seven": {
   "text": "Tenez, c'est pour vous. C'est un cadeau.",
-  "ok": false,
-  "heard": "Tenez, c'est pour vous. C'est un cadeau.",
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "Tenez, c'est pour vous, c'est un cadeau.",
   "error": 0.0,
-  "likeness": 0.78,
-  "pace": 1.22
+  "likeness": 0.69,
+  "pace": 1.31,
+  "tone": 1.6
  },
  "duel-eight": {
   "text": "Revenez me voir, Budi. À bientôt !",
-  "ok": false,
-  "heard": "Revenez me voir, Budi. À bientôt.",
+  "voice": "62835da2",
+  "ok": true,
+  "heard": "Venez me voir, Budi. À bientôt !",
   "error": 0.0,
-  "likeness": 0.74,
-  "pace": 0.86
+  "likeness": 0.73,
+  "pace": 1.21,
+  "tone": 1.47
  },
  "duel-one-reply": {
   "text": "Bonjour, monsieur.",
@@ -925,7 +1075,8 @@
   "heard": "« Bonjour, monsieur. »",
   "error": 0.0,
   "likeness": 0.66,
-  "pace": 1.12
+  "pace": 1.12,
+  "tone": 1.03
  },
  "duel-two-reply": {
   "text": "Non, monsieur. Je m'appelle Budi.",
@@ -933,7 +1084,8 @@
   "heard": "« Non, monsieur, je m'appelle Budi. »",
   "error": 0.0,
   "likeness": 0.66,
-  "pace": 1.36
+  "pace": 1.36,
+  "tone": 1.15
  },
  "duel-three-reply": {
   "text": "Je viens d'Indonésie, monsieur.",
@@ -941,7 +1093,8 @@
   "heard": "« Je viens d'Indonésie, monsieur. »",
   "error": 0.0,
   "likeness": 0.6,
-  "pace": 1.47
+  "pace": 1.47,
+  "tone": 0.96
  },
  "duel-four-reply": {
   "text": "Oui, un peu.",
@@ -949,7 +1102,8 @@
   "heard": "Oui, un peu.",
   "error": 0.0,
   "likeness": 0.64,
-  "pace": 0.62
+  "pace": 0.62,
+  "tone": 0.78
  },
  "duel-five-reply": {
   "text": "Non. Comment vous appelez-vous, monsieur ?",
@@ -957,7 +1111,8 @@
   "heard": "« Non ? Comment vous appelez-vous, monsieur ? »",
   "error": 0.0,
   "likeness": 0.81,
-  "pace": 1.51
+  "pace": 1.51,
+  "tone": 1.11
  },
  "duel-six-reply": {
   "text": "Oui, un livre sur Lyon, s'il vous plaît.",
@@ -965,7 +1120,8 @@
   "heard": "Oui, un livre sur Lyon, s'il vous plaît.",
   "error": 0.0,
   "likeness": 0.53,
-  "pace": 1.53
+  "pace": 1.53,
+  "tone": 1.51
  },
  "duel-seven-reply": {
   "text": "Oh, merci beaucoup, monsieur !",
@@ -973,7 +1129,8 @@
   "heard": "« Oh, merci beaucoup, monsieur. »",
   "error": 0.0,
   "likeness": 0.64,
-  "pace": 1.13
+  "pace": 1.13,
+  "tone": 1.57
  },
  "duel-eight-reply": {
   "text": "Au revoir, monsieur. Bonne journée !",
@@ -981,6 +1138,7 @@
   "heard": "Au revoir, monsieur. Bonne journée.",
   "error": 0.0,
   "likeness": 0.74,
-  "pace": 1.16
+  "pace": 1.16,
+  "tone": 1.45
  }
 }

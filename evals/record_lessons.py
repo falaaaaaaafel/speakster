@@ -15,7 +15,7 @@ import sys
 import soundfile as sf
 
 from voice_lab import even, to_level, trim
-from voice_studio import RATE, flaw, record, setup
+from voice_studio import HIGHEST, RATE, flaw, record, setup
 
 ROOT = pathlib.Path(__file__).parent.parent
 setup(*sys.argv[1:3])
@@ -33,7 +33,7 @@ for line in plan["lines"]:
     cast = ROOT / f"content/voices/{line['voice']}.flac"
     sound = hashlib.sha256(cast.read_bytes()).hexdigest()[:8]
     same = old.get("text") == line["text"] and old.get("voice", sound) == sound
-    if (sys.argv[4:] and unit not in sys.argv[4:]) or (old.get("ok") and same and (folder / f"{name}.mp3").exists()):
+    if (sys.argv[4:] and unit not in sys.argv[4:]) or (old.get("ok") and same and old.get("tone", 1) <= HIGHEST and (folder / f"{name}.mp3").exists()):
         continue
     take = record(line["text"], line["direction"], varieties[line["voice"].split("_")[0]], cast)
     for ending, pace in (("", line["pace"]), ("-asli", {"stretch": 1, "pause_ms": 0})):
@@ -41,6 +41,6 @@ for line in plan["lines"]:
         file.unlink(missing_ok=True)
         if take["ok"]:
             sf.write(file, even(trim(to_level(take["wave"], RATE, line["text"], **pace), RATE)), RATE, format="MP3")
-    checks[unit][name] = {"text": line["text"], "voice": sound, "ok": take["ok"], "heard": take["said"], "error": round(take["error"], 2), "likeness": round(take["like"], 2), "pace": round(take["pace"], 2)}
+    checks[unit][name] = {"text": line["text"], "voice": sound, "ok": take["ok"], "heard": take["said"], "error": round(take["error"], 2), "likeness": round(take["like"], 2), "pace": round(take["pace"], 2), "tone": round(take["tone"], 2)}
     known.write_text(json.dumps(checks[unit], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("ok" if take["ok"] else "FAILED", flaw(line["id"], take).strip(), flush=True)

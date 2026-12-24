@@ -42,9 +42,17 @@ Ini diuji dengan suara buatan yang bersih, bukan dengan mikrofon, logat Indonesi
 
 ## Suara
 
-SUARA_DI_SINI
+123 kalimat Prancis direkam oleh 7 suara buatan (VoxCPM2), masing-masing dalam tempo pelan dan tempo asli. Setiap kalimat diperiksa mesin; yang gagal direkam lagi:
 
-Pemeriksaan ini menguji apakah kata-katanya terbaca mesin dan siapa yang terdengar berbicara, bukan apakah suaranya alami. Tidak ada manusia yang mendengarkannya.
+| Yang diperiksa | Batas | Hasil |
+|---|---|---|
+| Kata-katanya terbaca oleh pengenal suara lain | salah paling banyak 10% | 123 dari 123 lolos, 117 di antaranya tanpa salah satu huruf pun |
+| Terdengar seperti tokoh yang sama | kemiripan minimal 0,45 | terendah 0,46, tengah 0,67 |
+| Nadanya tidak melompat jauh dari suara asli tokoh | paling tinggi 1,7 kali | tertinggi 1,70 |
+
+Suara Paul dan Monsieur Girard dirancang ulang karena yang pertama terdengar terlalu tinggi untuk pria. Girard masih sedikit mirip suara Budi (0,46, tepat di atas batas 0,45). Batas nada adalah aturan baru dan baru diterapkan pada bahasa Prancis; suara empat bahasa lain diperiksa dengan aturan ini saat kotanya dibuat.
+
+Pemeriksaan ini menguji kata, tokoh, dan nada, bukan apakah suaranya alami. Tidak ada manusia yang mendengarkannya.
 
 ## Fakta
 

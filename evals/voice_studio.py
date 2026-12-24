@@ -24,6 +24,8 @@ RATE = 48_000
 FLAT = "neutral, matter-of-fact, no emotion, slow pace"
 # Voice likeness. In 77 takes this limit refused 4% of the right voices and let 1% of the wrong ones pass.
 SAME_PERSON = 0.45
+# A line may rise with its feeling, but not to where a man turns into somebody else.
+HIGHEST = 1.7  # times the middle pitch of the reference voice
 FASTEST = 1.4  # times the calm speed in voice_sentences.json; a little faster is slowed to this
 
 MODELS = OUT = None
@@ -113,16 +115,16 @@ def cast(v, who, other=None):
     return best[1]
 
 
-def record(text, direction, v, voice, tries=5):
+def record(text, direction, v, voice, tries=8):
     """Records a whole line at once, so the feeling carries through, and keeps the best of a few tries."""
-    best = None
+    best, own = None, sf.read(voice, dtype="float32")[0]
     for seed in range(tries):
         wave = speak(f"({direction}){text}", voice, seed)
         wave = said_once(wave, RATE, text)
         said = heard(wave, v["whisper"])
-        like = float(fingerprint(wave) @ fingerprint(sf.read(voice, dtype="float32")[0]))
-        take = {"error": error(said, text), "hum": background(wave, RATE), "like": like, "pace": speed(wave, RATE, text) / v["speed"], "said": said, "wave": wave}
-        take["ok"] = take["error"] <= v["limit"] and take["hum"] <= -20 and like >= SAME_PERSON and take["pace"] <= 1.2 * FASTEST
+        like = float(fingerprint(wave) @ fingerprint(own))
+        take = {"error": error(said, text), "hum": background(wave, RATE), "like": like, "pace": speed(wave, RATE, text) / v["speed"], "tone": pitch(wave, RATE) / pitch(own, RATE), "said": said, "wave": wave}
+        take["ok"] = take["error"] <= v["limit"] and take["hum"] <= -20 and like >= SAME_PERSON and take["pace"] <= 1.2 * FASTEST and take["tone"] <= HIGHEST
         take["pauses"] = len(gaps(wave, RATE)) >= len(sentences(text)) - 1
         rank = (not take["ok"], not take["pauses"], take["error"], -like)
         if best is None or rank < best["rank"]:
@@ -135,4 +137,4 @@ def record(text, direction, v, voice, tries=5):
 
 
 def flaw(name, take):
-    return f"  {name} -> {take['said']} (salah {take['error']:.0%}, latar {take['hum']:.0f} dB, mirip suara {take['like']:.2f}, tempo {take['pace']:.1f}x)"
+    return f"  {name} -> {take['said']} (salah {take['error']:.0%}, latar {take['hum']:.0f} dB, mirip suara {take['like']:.2f}, tempo {take['pace']:.1f}x, nada {take['tone']:.1f}x)"
