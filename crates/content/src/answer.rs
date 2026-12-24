@@ -25,7 +25,8 @@ pub fn compare(typed: &str, accepted: &[String]) -> Match {
         if typed == answer || typed == without_harakat(&answer) {
             return Match::Exact;
         }
-        if without_marks(&typed) == without_marks(&answer) {
+        let bare = without_marks(&typed);
+        if bare == without_marks(&answer) || bare == without_marks(&spelled_out(&answer)) {
             best = Match::Marks;
         }
     }
@@ -69,6 +70,13 @@ fn without_marks(text: &str) -> String {
         })
         .collect::<String>()
         .replace('ß', "ss")
+}
+
+/// The usual German spelling on a keyboard without umlauts.
+fn spelled_out(text: &str) -> String {
+    text.replace('ä', "ae")
+        .replace('ö', "oe")
+        .replace('ü', "ue")
 }
 
 fn is_harakat(c: char) -> bool {
@@ -121,6 +129,8 @@ mod tests {
         assert_eq!(check("enchante", "Enchanté"), Match::Marks);
         assert_eq!(check("ich heisse", "Ich heiße"), Match::Marks);
         assert_eq!(check("tschuss", "Tschüss"), Match::Marks);
+        assert_eq!(check("Tschuess", "Tschüss"), Match::Marks);
+        assert_eq!(check("neu", "nü"), Match::Wrong);
         assert_eq!(check("ni hao", "nǐ hǎo"), Match::Marks);
     }
 

@@ -151,10 +151,8 @@ Angka tempo adalah `HIPOTESIS`. Satu studi pada pelajar menengah bawah di Jepang
 
 ```text
 crates/
-  domain/     tipe inti, tanpa I/O
   learning/   penjadwal, model pelajar, sesi, tes
-  content/    skema, validasi, pemuat isi
-  langpack/   lima paket bahasa
+  content/    skema, paket bahasa, validasi, penilaian jawaban
   tutor/      mode, konteks, validasi keluaran
   wasm/       jembatan inti ke web
   server/     hanya untuk Pro: akun, pembayaran, tutor

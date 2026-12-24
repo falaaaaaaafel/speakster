@@ -42,6 +42,27 @@ impl EventLog {
         &self.events
     }
 
+    /// Adds an answer and brings `state` up to date without replaying years of history. Items do
+    /// not influence each other, so only a late or simultaneous answer needs the full replay.
+    pub fn record(
+        &mut self,
+        event: Event,
+        state: &mut State,
+        scheduler: &impl Scheduler,
+    ) -> Result<(), ScheduleError> {
+        let newest = state
+            .get(&event.item)
+            .is_none_or(|p| p.last_day < event.at_day);
+        if newest {
+            apply(state, &event, scheduler)?;
+            self.push(event);
+        } else {
+            self.push(event);
+            *state = self.replay(scheduler)?;
+        }
+        Ok(())
+    }
+
     /// Union of both logs. Duplicated ids are kept once.
     pub fn merge(&mut self, other: Self) {
         let known: BTreeSet<String> = self.events.iter().map(|e| e.id.clone()).collect();
@@ -116,6 +137,26 @@ mod tests {
             events: events.iter().rev().cloned().collect(),
         };
         assert_eq!(forward.replay(&s).unwrap(), backward.replay(&s).unwrap());
+    }
+
+    #[test]
+    fn recording_gives_the_same_state_as_a_replay() {
+        let s = FsrsScheduler::new(0.9).unwrap();
+        let (mut log, mut state) = (EventLog::default(), State::new());
+        let answers = [
+            ("a", "x", 1.0, true),
+            ("b", "y", 1.0, false),
+            ("d", "x", 4.0, true),
+            ("c", "x", 4.0, false), // same moment
+            ("e", "y", 0.5, true),  // the clock was set back
+            ("f", "x", 9.0, true),
+        ];
+        for (id, item, day, correct) in answers {
+            log.record(event(id, item, day, correct), &mut state, &s)
+                .unwrap();
+            assert_eq!(state, log.replay(&s).unwrap(), "after {id}");
+        }
+        assert_eq!(log.events().len(), 6);
     }
 
     #[test]

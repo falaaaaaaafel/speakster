@@ -38,21 +38,30 @@ function start(): void {
   let tag = read(LANG);
   const own = () => courses.filter((c) => c.pack.tag === tag);
 
+  let written = read(LOG);
+  const keep = (log: string) => {
+    written = log;
+    write(LOG, log);
+  };
+
   const app: App = {
     get learner() { return learner; },
     view: main,
     now,
     course: (unit) => courses.find((c) => c.unit.id === unit)!,
     save() {
-      try { learner.import_log(read(LOG)); } catch { /* another tab left something unreadable */ }
-      write(LOG, learner.export_log());
+      const saved = read(LOG);
+      if (saved !== written) {
+        try { learner.import_log(saved); } catch { /* another tab left something unreadable */ }
+      }
+      keep(learner.export_log());
     },
     home: () => open("today"),
   };
 
   for (const [view, name] of Object.entries(VIEWS)) nav.append(button(name, () => open(view as View)));
 
-  function open(view: View): void {
+  function open(view: View, move = true): void {
     silence();
     const first = own()[0];
     document.body.dataset.view = first ? view : "welcome";
@@ -70,15 +79,15 @@ function start(): void {
       backup: () => learner.export_log(),
       restore: (text) => {
         const added = learner.import_log(text);
-        write(LOG, learner.export_log());
+        keep(learner.export_log());
         return added;
       },
       erase: () => {
         learner = fresh("");
-        write(LOG, "");
+        keep("");
       },
     }));
-    main.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
+    if (move) main.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
     scrollTo(0, 0);
   }
 
@@ -184,7 +193,7 @@ function start(): void {
       })));
   }
 
-  open("today");
+  open("today", false); // nothing has changed yet, so the focus stays where it is
   document.body.dataset.ready = "true";
 }
 

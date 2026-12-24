@@ -113,11 +113,18 @@ def cast(v, who, other=None):
     return best[1]
 
 
+def closed(text):
+    """Without a full stop the model tends to say a single word twice."""
+    if text[-1] in ".!?؟。！？":
+        return text
+    return text + ("。" if "\u3400" <= text[-1] <= "\u9fff" else ".")
+
+
 def record(text, direction, v, voice, tries=5):
     """Records a whole line at once, so the feeling carries through, and keeps the best of a few tries."""
     best = None
     for seed in range(tries):
-        wave = speak(f"({direction}){text}", voice, seed)
+        wave = speak(f"({direction}){text if seed < 5 else closed(text)}", voice, seed)
         said = heard(wave, v["whisper"])
         like = float(fingerprint(wave) @ fingerprint(sf.read(voice, dtype="float32")[0]))
         take = {"error": error(said, text), "hum": background(wave, RATE), "like": like, "pace": speed(wave, RATE, text) / v["speed"], "said": said, "wave": wave}

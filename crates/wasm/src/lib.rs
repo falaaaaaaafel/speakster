@@ -204,14 +204,16 @@ impl Learner {
         let counts = session.counts();
         session.advance(correct);
         if let (true, Some(item)) = (counts, item) {
-            self.log.push(Event {
+            let event = Event {
                 id,
                 item,
                 at_day: now,
                 correct,
                 helped,
-            });
-            self.state = self.log.replay(&self.scheduler).map_err(js)?;
+            };
+            self.log
+                .record(event, &mut self.state, &self.scheduler)
+                .map_err(js)?;
         }
         Ok(())
     }

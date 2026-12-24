@@ -62,7 +62,7 @@ body[data-view="welcome"] main { display: grid; grid-template-rows: auto 1fr; }
 .intro { padding-block: 20px 28px; width: 100%; }
 .intro h1 { margin-block: 20px 8px; }
 .greetings { display: grid; }
-.greetings button { width: 100%; height: 100%; min-height: 92px; border: 0; border-radius: 0; background: none; color: inherit; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 8px; padding-inline: calc(max(0px, (100vw - 760px) / 2) + max(5vw, 16px)); font-size: 1.125rem; }
+.greetings button { width: 100%; height: 100%; min-height: 92px; border: 0; border-radius: 0; background: none; color: inherit; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 8px; padding-inline: calc(max(0px, (100% - 760px) / 2) + max(5vw, 16px)); font-size: 1.125rem; }
 .greetings .foreign { font-size: clamp(2rem, 9vw, 3.5rem); line-height: 1.25; text-align: start; }
 .greetings .foreign:lang(ar) { font-size: clamp(1.75rem, 8vw, 3.25rem); line-height: 1.6; }
 .greetings li:nth-child(1) { background: #0b4f55; color: #fff; }
