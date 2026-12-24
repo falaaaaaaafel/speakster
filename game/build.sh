@@ -8,6 +8,7 @@ mkdir -p game/bin game/content/audio game/content/img
 cp target/release/libbridge.so game/bin/
 cp content/a1-01/french.toml game/content/
 cp content/audio/fr-a1-01/*.mp3 game/content/audio/
+cp content/audio/fr-a1-01/lips.json game/content/
 cp content/audio/music/*.mp3 game/content/audio/
 for who in french antoine girard lea paul renaud; do
   cp content/img/$who-*.webp game/content/img/

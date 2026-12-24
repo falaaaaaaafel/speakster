@@ -27,6 +27,10 @@ func _init() -> void:
 	figure.play("idle")
 
 
+func _ready() -> void:
+	figure.regard(leader)
+
+
 func place(at: Vector3, turn: float) -> void:
 	global_position = at
 	velocity = Vector3.ZERO
@@ -85,9 +89,8 @@ func _physics_process(delta: float) -> void:
 	figure.rotation.y = lerp_angle(figure.rotation.y, _facing, 1.0 - exp(-9.0 * delta))
 	if talking:
 		return
-	if real > 2.6:
-		figure.play("jog", clampf(real / 3.6, 0.8, 1.7))
-	elif real > 0.25:
-		figure.play("walk", clampf(real / 1.25, 0.7, 1.8))
-	else:
-		figure.play("idle")
+	figure.go(real if real > 0.25 else 0.0)
+
+
+func eyes() -> Vector3:
+	return figure.eyes()

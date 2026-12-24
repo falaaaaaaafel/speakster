@@ -1,11 +1,11 @@
 class_name Stage
 extends Control
-## A talk with somebody: the painted face, the line that is said, and what can be answered.
+## A talk with somebody: the face, the line that is said, and what can be answered.
 ## The learner chooses, types or speaks; all three lead to the same place.
 
 signal picked(n: int, said: bool)
 
-var portrait: Portrait
+var portrait: Portrait # only where nobody stands before the camera
 var helped := false # the written meaning was opened
 var left := false
 var _listening := false
@@ -50,18 +50,18 @@ func _ready() -> void:
 	dim.anchor_top = 0.35
 	dim.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(dim)
-	portrait = Portrait.new()
-	portrait.anchor_top = 1.0
-	portrait.anchor_bottom = 1.0
-	portrait.offset_left = 26
-	portrait.offset_right = 386
-	portrait.offset_top = -470
-	portrait.offset_bottom = 0
-	add_child(portrait)
+	if figure == null:
+		portrait = Portrait.new()
+		portrait.anchor_top = 1.0
+		portrait.anchor_bottom = 1.0
+		portrait.offset_right = 430
+		portrait.offset_top = -620
+		add_child(portrait)
+	App.voiced.connect(_on_voice)
 	frame = Frame.new(Vector2(34, 22))
 	_pile = VBoxContainer.new()
 	_pile.set_anchors_preset(PRESET_FULL_RECT)
-	_pile.offset_left = 372
+	_pile.offset_left = 404
 	_pile.offset_right = -34
 	_pile.offset_bottom = -26
 	_pile.alignment = BoxContainer.ALIGNMENT_END
@@ -110,7 +110,7 @@ func leave() -> void:
 ## Somebody says a line. `clip` is its recording, when there is one.
 func speak(person: Dictionary, clip: String, line: Dictionary, mood := "") -> void:
 	var id: String = person.get("id", "camille")
-	portrait.show_mood(id, mood if mood != "" else str(line.get("mood", "friendly")))
+	feel(id, mood if mood != "" else str(line.get("mood", "friendly")))
 	_name.text = person.get("name", "Camille")
 	_role.text = person.get("role", "")
 	_line.text = "Dengarkan baik-baik…" if by_ear else str(line.text)
@@ -123,13 +123,24 @@ func speak(person: Dictionary, clip: String, line: Dictionary, mood := "") -> vo
 	_clip = clip
 	_line.visible_ratio = 0.0
 	var long := App.say(clip)
-	portrait.speaks(long > 0)
 	_tools.get_child(0).visible = long > 0
-	if figure:
-		figure.speak(long if long > 0 else clampf(str(line.text).length() * 0.06, 0.8, 4.0))
-		figure.smile({"happy": 1.0, "friendly": 0.6, "puzzled": -0.6, "surprised": 0.3}.get(mood if mood != "" else str(line.get("mood", "friendly")), 0.5))
+	if long == 0.0: # nobody recorded this line, so the lips only move for as long as it takes to read
+		(figure if figure else portrait.figure).speak(clampf(str(line.text).length() * 0.06, 0.8, 4.0))
 	var t := create_tween()
 	t.tween_property(_line, "visible_ratio", 1.0, clampf(long * 0.8, 0.35, 3.0) if not App.settings.still else 0.01)
+
+
+## Shows a mood on the face of whoever is talking here.
+func feel(id: String, mood: String) -> void:
+	if figure:
+		figure.feel(mood)
+	else:
+		portrait.show_mood(id, mood)
+
+
+func _on_voice(line: String, long: float, lips: Array) -> void:
+	if figure and not App.mine(line):
+		figure.speak(long, lips)
 
 
 ## For a line in Indonesian: there is nothing to translate and nothing to hear again.
@@ -313,7 +324,7 @@ func converse(dialog: Dictionary, person: Dictionary, clips: String) -> Dictiona
 		if reply.get("slip") != null:
 			slips += 1
 			App.sound("hint", -4)
-			portrait.show_mood(person.get("id", "camille"), "puzzled")
+			feel(person.get("id", "camille"), "puzzled")
 			note(reply.slip, false)
 			if not await go_on("Mengerti"):
 				return {}

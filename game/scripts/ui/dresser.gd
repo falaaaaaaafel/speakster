@@ -1,6 +1,7 @@
 class_name Dresser
 extends VBoxContainer
-## Rows to choose how the traveller looks. Used at the start and in front of the mirror at home.
+## Rows to choose who is travelling and how they look. Used at the start and in front of the
+## mirror at home.
 
 signal changed
 
@@ -22,9 +23,14 @@ func look() -> Dictionary:
 
 
 func _put(key: String, value) -> void:
-	look()[key] = value
-	if key == "body":
-		look().clothes = "travel"
+	var l := look()
+	l[key] = value
+	if key == "person": # they first look as they do on their picture
+		l.merge({skin = -1, hair = -1, colour = -1}, true)
+		var body: String = l.body
+		Cast.complete(l)
+		if l.body != body:
+			l.clothes = "travel"
 	changed.emit()
 	_build.call_deferred()
 
@@ -32,11 +38,9 @@ func _put(key: String, value) -> void:
 func _build() -> void:
 	Ui.clear(self)
 	var l := look()
-	_words("Tubuh", ["Perempuan", "Laki-laki"], ["woman", "man"].find(l.body), func(k): _put("body", ["woman", "man"][k]))
+	_faces()
 	_dots("Kulit", Cast.SKIN, Cast.SKIN_NAMES, l.skin, func(k): _put("skin", k))
-	if l.body == "woman":
-		_words("Kepala", ["Rambut", "Hijab"], 1 if l.hijab else 0, func(k): _put("hijab", k == 1))
-	if l.hijab and l.body == "woman":
+	if l.hijab:
 		_dots("Warna hijab", Cast.HIJAB, Cast.HIJAB_NAMES, l.hair, func(k): _put("hair", k))
 	else:
 		_dots("Rambut", Cast.HAIR, Cast.HAIR_NAMES, l.hair, func(k): _put("hair", k))
@@ -68,6 +72,29 @@ func _row(title: String) -> HFlowContainer:
 	return flow
 
 
+## The people to choose from, each with their own face.
+func _faces() -> void:
+	var flow := _row("Orangnya")
+	for id in Cast.TRAVELLERS:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(76, 88)
+		b.tooltip_text = Cast.TRAVELLERS[id]
+		_frame(b, Ui.CARD, id == look().person, 8, Vector2(3, 3))
+		var face := Ui.image(load("res://assets/figures/face-%s.webp" % id), Vector2.ZERO)
+		face.set_anchors_preset(PRESET_FULL_RECT)
+		face.set_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 5)
+		b.add_child(face)
+		b.pressed.connect(func(): _put("person", id))
+		flow.add_child(b)
+
+
+func _frame(b: Button, fill: Color, now: bool, round_: int, pad: Vector2) -> void:
+	for state in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(state, Ui.box(fill, Ui.RED if now else Ui.LINE, 4 if now else 2, round_, pad))
+	b.pressed.connect(func(): App.sound("tap", -8))
+	Ui.press(b)
+
+
 func _words(title: String, names: Array, now: int, act: Callable) -> void:
 	var flow := _row(title)
 	for k in names.size():
@@ -77,15 +104,18 @@ func _words(title: String, names: Array, now: int, act: Callable) -> void:
 		flow.add_child(b)
 
 
+## The first choice, -1, is the colour that this person has by nature.
 func _dots(title: String, colours: Array, names: Array, now: int, act: Callable) -> void:
 	var flow := _row(title)
+	var own := Ui.button("Asli", act.bind(-1), "Tab")
+	own.toggle_mode = true
+	own.button_pressed = now < 0
+	own.tooltip_text = "Warna aslinya"
+	flow.add_child(own)
 	for k in colours.size():
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(42, 42)
 		b.tooltip_text = names[k]
-		for state in ["normal", "hover", "pressed"]:
-			b.add_theme_stylebox_override(state, Ui.box(colours[k], Ui.RED if k == now else Ui.LINE, 4 if k == now else 2, 21, Vector2.ZERO))
-		b.pressed.connect(func(): App.sound("tap", -8))
+		_frame(b, colours[k], k == now, 21, Vector2.ZERO)
 		b.pressed.connect(act.bind(k))
-		Ui.press(b)
 		flow.add_child(b)

@@ -130,14 +130,8 @@ func _walk(wish: Vector3, push: float, delta: float) -> void:
 	figure.rotation.y = lerp_angle(figure.rotation.y, facing, 1.0 - exp(-12.0 * delta))
 	var speed := get_real_velocity().slide(Vector3.UP).length()
 	_emote = maxf(0.0, _emote - delta)
-	if carrying:
-		figure.play("carry", clampf(speed / 1.25, 0.0, 1.8))
-	elif speed > 2.6:
-		figure.play("jog", clampf(speed / 3.6, 0.8, 1.5))
-	elif speed > 0.25:
-		figure.play("walk", clampf(speed / 1.25, 0.6, 1.8))
-	elif _emote == 0.0:
-		figure.play("idle")
+	if carrying or speed > 0.25 or _emote == 0.0:
+		figure.go(speed if speed > 0.25 else 0.0, carrying)
 	_steps(speed, delta)
 
 
@@ -166,3 +160,7 @@ func _steps(speed: float, delta: float) -> void:
 	if _stride > (0.75 if speed < 2.6 else 1.35):
 		_stride = 0.0
 		stepped.emit()
+
+
+func eyes() -> Vector3:
+	return figure.eyes()

@@ -73,12 +73,14 @@ func _ready() -> void:
 		p.position = HOMES[id][0]
 		p.rotation.y = HOMES[id][1]
 		p.play("idle", randf_range(0.9, 1.1))
+		p.regard(player)
 		people[id] = p
 	for k in [["antoine", rooms.cafe, Vector3(-0.4, 0, -2.75)], ["girard", rooms.books, Vector3(0.2, 0, -2.35)]]:
 		var p := Cast.citizen(k[0])
 		k[1].add_child(p)
 		p.position = k[2]
 		p.play("idle")
+		p.regard(player)
 		people[k[0]] = p
 	for k in PATHS.size():
 		var w := Walker.new(k, PATHS[k])
@@ -259,7 +261,7 @@ func welcome() -> void:
 	camille.talking = true
 	camille.place(Vector3(0.9, 0, -29.6), PI)
 	eye.talk(player, camille)
-	camille.figure.once("interact")
+	camille.figure.once("interact", "talk")
 	var story := [
 		["friendly", "Halo, %s! Aku Camille. Selamat datang di Lyon." % App.traveller_name()],
 		["surprised", "Lihat jalan ini. Dulu warnanya paling indah di seluruh lukisan. Lalu orang berhenti saling menyapa, dan warnanya ikut pergi."],
@@ -274,6 +276,7 @@ func welcome() -> void:
 		if not await stage.go_on():
 			break
 	stage.close()
+	camille.figure.play("idle")
 	camille.talking = false
 
 
@@ -562,6 +565,8 @@ func begin_talk(who: Person, movement := "talk") -> Stage:
 		var to := player.global_position - who.global_position
 		who.rotation.y = atan2(to.x, to.z) - (who.get_parent() as Node3D).global_rotation.y
 	who.play(movement)
+	who.regard(player)
+	player.figure.regard(who)
 	eye.talk(player, who)
 	var stage := Stage.new()
 	stage.figure = who
@@ -572,6 +577,8 @@ func begin_talk(who: Person, movement := "talk") -> Stage:
 func end_talk(stage: Stage, who: Person, movement := "idle") -> void:
 	stage.close()
 	who.play(movement)
+	who.smile(0.25)
+	player.figure.regard(null)
 	eye.follow(player)
 	busy(false)
 
@@ -623,20 +630,15 @@ func lesson(kind: String) -> bool:
 	if not App.core.start(App.LANGUAGE, kind, App.unit.id, App.now()):
 		return false
 	busy(true)
-	var gap := camille.global_position.distance_to(player.global_position)
-	var here := gap > 0.4 and gap < 5.0
-	if here:
-		camille.talking = true
-		camille.face(player)
-		camille.figure.play("talk")
-		player.look_at_person(camille)
-		eye.talk(player, camille)
+	camille.visible = false # she is on the page now
+	hud.modulate.a = 0.0
+	for k in 2:
+		await get_tree().process_frame
 	var page := Lesson.new()
 	layer.add_child(page)
 	var whole := await page.run()
 	page.close()
-	camille.talking = false
-	eye.follow(player)
+	camille.visible = true
 	busy(false)
 	await _news(cards)
 	return whole
@@ -696,7 +698,8 @@ func duel() -> void:
 	call_out("luck")
 	var who: Person = people.girard
 	player.look_at_person(who)
-	who.play("idle")
+	who.play("talk")
+	player.figure.regard(who)
 	eye.talk(player, who, true)
 	var stage := DuelStage.new()
 	stage.figure = who
@@ -704,6 +707,7 @@ func duel() -> void:
 	App.music(true)
 	var end := await stage.fight()
 	stage.close()
+	who.play("idle")
 	eye.follow(player)
 	busy(false)
 	if end == "left":

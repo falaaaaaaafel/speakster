@@ -1,42 +1,55 @@
-extends Node3D
-## Close pictures of the faces. Usage: godot --path game res://tests/faces.tscn -- <picture>
+extends Node
+## Makes the pictures from which the traveller is chosen, and one sheet with everybody's moods.
+## Usage: godot --path game res://tests/faces.tscn -- <folder for the pictures> [sheet]
+
+const SIZE := Vector2i(156, 180)
+
 
 func _ready() -> void:
 	App.test = true
 	RenderingServer.global_shader_parameter_set("bloom", 1.0)
-	var env := WorldEnvironment.new()
-	env.environment = Environment.new()
-	env.environment.background_mode = Environment.BG_COLOR
-	env.environment.background_color = Color(0.62, 0.52, 0.40)
-	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.environment.ambient_light_color = Color(0.68, 0.72, 0.86)
-	env.environment.ambient_light_energy = 0.46
-	add_child(env)
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-40, 40, 0)
-	sun.light_color = Color(1.0, 0.90, 0.74)
-	add_child(sun)
-	var veil: Dictionary = Cast.DEFAULT.duplicate()
-	veil.hijab = true
-	var man: Dictionary = Cast.DEFAULT.duplicate()
-	man.body = "man"
-	var people := [Cast.companion(), Cast.traveller(Cast.DEFAULT), Cast.traveller(veil), Cast.traveller(man), Cast.citizen("renaud"), Cast.citizen("paul"), Cast.citizen("antoine"), Cast.citizen("lea"), Cast.citizen("girard"), Cast.passer(3)]
-	for k in people.size():
-		var p: Person = people[k]
-		add_child(p)
-		p.position = Vector3((k % 5) * 0.52 - 1.04, -(k / 5) * 0.62, 0)
-		p.rotation.y = 0.35 if k % 2 else -0.2
-		p.play("idle")
-		p.position.z = -(k / 5) * 0.0
-	var eye := Camera3D.new()
-	eye.fov = 24
-	add_child(eye)
-	eye.look_at_from_position(Vector3(0, 1.36, 3.35), Vector3(0, 1.33, 0))
-	for k in range(5, 10): # the lower row stands in a pit, so hide the bodies of the upper row
-		people[k].position.z = 0.6
-		people[k].scale = Vector3.ONE * 0.84
-		people[k].position.y = -0.32
-	await get_tree().create_timer(0.6).timeout
-	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(OS.get_cmdline_user_args()[0])
+	var args := OS.get_cmdline_user_args()
+	var booth := Booth.new()
+	booth.custom_minimum_size = SIZE * 2
+	add_child(booth)
+	if args.size() > 1:
+		await _sheet(booth, args[1])
+		get_tree().quit()
+		return
+	for id in Cast.TRAVELLERS:
+		var picture := await _shoot(booth, Cast.traveller(Cast.DEFAULT.merged({person = id}, true)), "friendly")
+		picture.save_webp("%s/face-%s.webp" % [args[0], id], true, 0.92)
 	get_tree().quit()
+
+
+func _shoot(booth: Booth, p: Person, mood: String) -> Image:
+	booth.welcome(p)
+	p.play("idle")
+	p.feel(mood)
+	var head := p.rest_eyes()
+	booth.eye.fov = 20
+	booth.eye.look_at_from_position(head + Vector3(0.24, 0.03, 1.14), head + Vector3(0, -0.02, 0))
+	await get_tree().create_timer(0.9).timeout
+	await RenderingServer.frame_post_draw
+	var bust := booth._view.get_texture().get_image()
+	bust.convert(Image.FORMAT_RGBA8)
+	var ground := Image.create_empty(bust.get_width(), bust.get_height(), false, Image.FORMAT_RGBA8)
+	for y in ground.get_height(): # a dark, warm wall that is lighter behind the shoulder
+		for x in ground.get_width():
+			var near := Vector2(x, y).distance_to(Vector2(0.72, 0.62) * Vector2(ground.get_size())) / ground.get_height()
+			ground.set_pixel(x, y, Color("a98a63").lerp(Color("4a3626"), clampf(near * 1.25, 0.0, 1.0)))
+	ground.blend_rect(bust, Rect2i(Vector2i.ZERO, bust.get_size()), Vector2i.ZERO)
+	ground.resize(SIZE.x, SIZE.y, Image.INTERPOLATE_LANCZOS)
+	return ground
+
+
+func _sheet(booth: Booth, file: String) -> void:
+	var all := Image.create_empty(SIZE.x * 8, SIZE.y * 3, false, Image.FORMAT_RGBA8)
+	var moods: Array = Person.MOODS.keys()
+	var row := 0
+	for id in ["camille", "girard", "paul"]:
+		for k in moods.size():
+			var picture := await _shoot(booth, Cast.citizen(id), moods[k])
+			all.blit_rect(picture, Rect2i(Vector2i.ZERO, SIZE), Vector2i(k * SIZE.x, row * SIZE.y))
+		row += 1
+	all.save_png(file)

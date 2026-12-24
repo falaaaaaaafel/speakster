@@ -189,7 +189,6 @@ func _serve(step: String) -> bool:
 	if ok:
 		App.sound("right")
 		_carry(false)
-		stage.portrait.show_mood(_order.citizen, "happy")
 		stage.speak(person, "", {text = "Merci !", meaning = "Terima kasih!", mood = "happy"})
 		await stage.go_on()
 	else:

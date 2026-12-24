@@ -14,6 +14,7 @@ const PADS := {run = JOY_BUTTON_LEFT_STICK, use = JOY_BUTTON_A, bell = JOY_BUTTO
 const STICKS := {left = [JOY_AXIS_LEFT_X, -1.0], right = [JOY_AXIS_LEFT_X, 1.0], forward = [JOY_AXIS_LEFT_Y, -1.0], back = [JOY_AXIS_LEFT_Y, 1.0], look_left = [JOY_AXIS_RIGHT_X, -1.0], look_right = [JOY_AXIS_RIGHT_X, 1.0], look_up = [JOY_AXIS_RIGHT_Y, -1.0], look_down = [JOY_AXIS_RIGHT_Y, 1.0]}
 
 signal progressed
+signal voiced(line: String, long: float, lips: Array) # a recorded line begins
 
 var core: Progress
 var unit: Dictionary
@@ -28,6 +29,7 @@ var _music: AudioStreamPlayer
 var _effects: Array[AudioStreamPlayer] = []
 var _loops := {}
 var _duck: Tween
+var _lips := {} # when the mouth forms which sound, for every recording
 
 
 func _ready() -> void:
@@ -55,6 +57,8 @@ func _ready() -> void:
 	_music = _speaker("Music")
 	for k in 6:
 		_effects.append(_speaker("Effects"))
+	if FileAccess.file_exists("res://content/lips.json"):
+		_lips = JSON.parse_string(FileAccess.get_file_as_string("res://content/lips.json"))
 	_read_settings()
 	open(FileAccess.get_file_as_string(SAVE) if FileAccess.file_exists(SAVE) else "")
 
@@ -141,6 +145,9 @@ func _read_settings() -> void:
 	for k in look:
 		if settings.look.has(k):
 			look[k] = int(settings.look[k]) if look[k] is int else settings.look[k]
+	if not settings.look.is_empty() and not settings.look.has("person"):
+		look.person = "" # from before people could be chosen
+	Cast.complete(look)
 	settings.look = look
 	_apply()
 
@@ -206,6 +213,12 @@ func hand() -> PackedStringArray:
 
 # Sound
 
+## Lines that the traveller says: answers in talks and duels, and sentences of the study friend.
+func mine(line: String) -> bool:
+	var tail := line.get_slice("-", line.get_slice_count("-") - 1)
+	return tail == "reply" or tail.is_valid_int() or find(unit.items, line).get("speaker") == "companion"
+
+
 func has_voice(line: String) -> bool:
 	return ResourceLoader.exists("res://content/audio/%s.mp3" % line)
 
@@ -221,6 +234,7 @@ func say(line: String, slow := true) -> float:
 	_voice.stream = load(file)
 	_voice.play()
 	var long := _voice.stream.get_length()
+	voiced.emit(line, long, _lips.get(file.get_file().get_basename(), []))
 	_quiet(long)
 	return long
 
@@ -231,6 +245,11 @@ func hush() -> void:
 
 func speaking() -> bool:
 	return _voice.playing
+
+
+## How far the voice is, as it is heard: a loudspeaker is always a little behind.
+func voice_time() -> float:
+	return _voice.get_playback_position() + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
 
 
 ## Music and city step back while somebody speaks.

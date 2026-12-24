@@ -29,6 +29,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	_freeze()
 	var dim := ColorRect.new()
 	dim.color = Color(Ui.NIGHT, 0.38)
 	dim.set_anchors_preset(PRESET_FULL_RECT)
@@ -39,8 +40,7 @@ func _ready() -> void:
 	portrait.anchor_bottom = 1.0
 	portrait.anchor_left = 0.0
 	portrait.anchor_right = 0.36
-	portrait.offset_left = 10
-	portrait.offset_top = -600
+	portrait.offset_top = -700
 	add_child(portrait)
 	page = Frame.new(Vector2(36, 26))
 	page.anchor_left = 0.36
@@ -80,6 +80,26 @@ func _ready() -> void:
 	actions.alignment = BoxContainer.ALIGNMENT_END
 	column.add_child(actions)
 	Ui.enter(page, 0.05, Vector2(60, 0), 0.45)
+
+
+## The city waits as a soft picture, so that a small computer has one thing less to draw.
+func _freeze() -> void:
+	var now := get_viewport().get_texture().get_image()
+	if now == null or now.is_empty():
+		return
+	now.resize(maxi(now.get_width() / 6, 1), maxi(now.get_height() / 6, 1), Image.INTERPOLATE_BILINEAR)
+	var picture := TextureRect.new()
+	picture.texture = ImageTexture.create_from_image(now)
+	picture.set_anchors_preset(PRESET_FULL_RECT)
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	add_child(picture)
+	get_viewport().disable_3d = true
+
+
+func _exit_tree() -> void:
+	get_viewport().disable_3d = false
 
 
 func leave() -> void:
@@ -174,7 +194,6 @@ func _next(result: Dictionary, text := "Lanjut") -> void:
 
 func _meet(item: Dictionary) -> Dictionary:
 	portrait.show_mood("camille", "friendly")
-	portrait.speaks(true)
 	_title("Kalimat baru", "Dengarkan, lalu ucapkan ulang.")
 	_sentence(item)
 	# Saying it after her is practice, not a test, so nothing is written down.
@@ -202,7 +221,6 @@ func _note() -> Dictionary:
 
 func _listen(item: Dictionary, choices: Array) -> Dictionary:
 	portrait.show_mood("camille", "listening")
-	portrait.speaks(true)
 	_title("Dengarkan", "Apa artinya?")
 	_add(_sounds(item.id))
 	var list: Array = choices.map(func(id): return App.find(App.unit.items, id))
@@ -438,6 +456,7 @@ func _talk(dialog: Dictionary, person: Dictionary, clips: String) -> Dictionary:
 
 func close() -> void:
 	App.hush()
+	get_viewport().disable_3d = false
 	Ui.leave(self, 0.25)
 
 

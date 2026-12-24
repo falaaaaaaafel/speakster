@@ -85,7 +85,7 @@ func _play(card: Dictionary) -> void:
 	App.say("card-" + card.id)
 	_deal(state().hand)
 	note("Tepat! %s membuka jalan. Sekarang jawab dengan kalimat lengkap." % card.text if r == 1 else "Ungkapan itu dipakai untuk hal lain: %s Simpan jawabanmu, tidak ada yang hilang." % card.tip, r == 1)
-	portrait.show_mood(App.unit.duel.citizen, "friendly" if r == 1 else "puzzled")
+	feel(App.unit.duel.citizen, "friendly" if r == 1 else "puzzled")
 
 
 func _help() -> void:

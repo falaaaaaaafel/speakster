@@ -44,18 +44,20 @@ func follow(who: Node3D, snap := false) -> void:
 		global_transform = _behind()
 
 
-## Over the shoulder of `me`, with the face of `other` in the middle. In a duel (`tight`) the
-## heart fills the middle, so the face stands to the right of it.
+## Beside the shoulder of `me`, close to the face of `other`, who stands on the left of the picture:
+## the words stand on the right. In a duel (`tight`) the face comes closer still.
 func talk(me: Node3D, other: Node3D, tight := false) -> void:
 	mode = Mode.TALK
-	var a := me.global_position
-	var b := other.global_position
-	var along := (b - a).slide(Vector3.UP).normalized()
+	var head: Vector3 = other.eyes() if other.has_method("eyes") else other.global_position + Vector3.UP * 1.6
+	var along := (other.global_position - me.global_position).slide(Vector3.UP).normalized()
 	var side := along.cross(Vector3.UP)
-	var place := b - along * (2.05 if tight else 2.5) + side * (0.35 if tight else 1.05) + Vector3.UP * 1.62
-	# The panel covers the lower part of the picture, so the face goes a little higher.
-	_goal = Transform3D(Basis.IDENTITY, place).looking_at(b + Vector3.UP * (1.20 if tight else 1.10) - side * (0.92 if tight else 0.12))
-	_lens = 40.0 if tight else 46.0
+	var place := head - along * (1.45 if tight else 1.6) - side * 0.42 + Vector3.UP * 0.04
+	_lens = 32.0 if tight else 36.0
+	var high := tan(deg_to_rad(_lens / 2.0))
+	var shape := get_viewport().get_visible_rect().size
+	var turned := Basis.looking_at(head - place)
+	turned = Basis(Vector3.UP, -atan(0.60 * high * shape.x / shape.y)) * turned * Basis(Vector3.RIGHT, -atan(0.36 * high))
+	_goal = Transform3D(turned, place)
 
 
 func glide(from: Vector3, to: Vector3, lens := 60.0) -> void:

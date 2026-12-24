@@ -1,4 +1,6 @@
 [gd_scene load_steps=2 format=3]
 [ext_resource type="Script" path="res://tests/faces.gd" id="1"]
-[node name="Faces" type="Node3D"]
+[node name="Faces" type="Control"]
+layout_mode = 3
+anchors_preset = 15
 script = ExtResource("1")

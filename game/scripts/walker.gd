@@ -18,7 +18,11 @@ func _init(n: int, path_: Array) -> void:
 	pace = 1.0 + (n % 4) * 0.12
 	_at = n % path.size()
 	position = path[_at]
-	figure.play("walk", pace / 1.05)
+	figure.go(pace)
+
+
+func _ready() -> void:
+	figure.regard(about, 0.55)
 
 
 func greet(who: Node3D) -> void:
@@ -30,7 +34,10 @@ func greet(who: Node3D) -> void:
 
 func dance(on: bool) -> void:
 	set_process(not on)
-	figure.play("dance" if on else "walk", randf_range(0.9, 1.1))
+	if on:
+		figure.play("dance", randf_range(0.9, 1.1))
+	else:
+		figure.go(pace)
 
 
 ## Turns round when people are talking on the way ahead.
@@ -67,7 +74,7 @@ func _process(delta: float) -> void:
 	if _rest > 0.0:
 		_rest -= delta
 		if _rest <= 0.0:
-			figure.play("walk", pace / 1.05)
+			figure.go(pace)
 		return
 	var way: Vector3 = path[_at] - position
 	if way.length() < 0.15:
@@ -85,3 +92,7 @@ func _process(delta: float) -> void:
 		return
 	position += (way.normalized() * pace + _aside(off)) * delta
 	rotation.y = lerp_angle(rotation.y, atan2(way.x, way.z), 1.0 - exp(-6.0 * delta))
+
+
+func eyes() -> Vector3:
+	return figure.eyes()

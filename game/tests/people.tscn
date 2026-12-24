@@ -5,7 +5,7 @@ background_mode = 1
 background_color = Color(0.75, 0.72, 0.65, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.72, 0.68, 0.8, 1)
-ambient_light_energy = 0.7
+ambient_light_energy = 0.45
 [sub_resource type="PlaneMesh" id="p"]
 size = Vector2(30, 10)
 [node name="People" type="Node3D"]
@@ -15,7 +15,7 @@ environment = SubResource("e")
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.8, -0.35, 0.5, 0, 0.82, 0.57, -0.6, -0.46, 0.65, 0, 5, 0)
 light_color = Color(1, 0.9, 0.75, 1)
-light_energy = 1.4
+light_energy = 0.9
 shadow_enabled = true
 [node name="Floor" type="MeshInstance3D" parent="."]
 mesh = SubResource("p")

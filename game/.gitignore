@@ -3,3 +3,4 @@ bin/
 content/
 *.import
 build/
+!assets/figures/*.import

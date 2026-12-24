@@ -1,65 +1,41 @@
 class_name Portrait
 extends Control
-## The painted likeness of whoever is talking. The face changes with the mood, and the picture
-## breathes a little so that it does not stand there like a poster.
+## Whoever is talking, next to the page: as real as in the street. The lips follow the voice, and
+## the face and the hands follow the mood.
 
-var who := ""
-var _now: TextureRect
-var _time := 0.0
-var _speaks := false
+var figure: Person
+var _id := ""
+var _booth: Booth
 
 
 func _init() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
-	clip_contents = false
+	_booth = Booth.new()
+	_booth.set_anchors_preset(PRESET_FULL_RECT)
+	add_child(_booth)
 
 
-## Moods of the lesson, and which painting shows them.
-static func painting(person: String, mood: String) -> Texture2D:
-	var names: Array
-	if person == "camille":
-		names = {friendly = ["french-friendly"], happy = ["french-happy"], surprised = ["french-cheer"], puzzled = ["french-listening"], listening = ["french-listening"], cheer = ["french-cheer"], feast = ["french-feast"], reserved = ["french-listening"]}.get(mood, ["french-friendly"])
-	else:
-		var face: String = {happy = "happy", surprised = "puzzled", puzzled = "puzzled", reserved = "reserved", sad = "puzzled"}.get(mood, "friendly")
-		names = ["%s-%s" % [person, face], "%s-friendly" % person]
-	for n in names:
-		var t := Ui.picture(n)
-		if t:
-			return t
-	return null
+func _ready() -> void:
+	App.voiced.connect(_on_voice)
+	visibility_changed.connect(func(): _booth._view.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE)
 
 
 func show_mood(person: String, mood: String) -> void:
-	var t := painting(person, mood)
-	if _now and _now.texture == t and who == person:
-		return
-	var fresh := person != who
-	who = person
-	var old := _now
-	_now = Ui.image(t, Vector2.ZERO)
-	_now.set_anchors_preset(PRESET_FULL_RECT)
-	_now.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	add_child(_now)
-	_now.modulate.a = 0.0
-	var w := _now.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	w.tween_property(_now, "modulate:a", 1.0, 0.22)
-	if fresh and not App.settings.still:
-		_now.position.x = -40
-		w.tween_property(_now, "position:x", 0.0, 0.42)
-	if old:
-		var o := old.create_tween()
-		o.tween_property(old, "modulate:a", 0.0, 0.28)
-		o.tween_callback(old.queue_free)
+	if person != _id:
+		_id = person
+		figure = Cast.companion() if person == "camille" else Cast.citizen(person)
+		_booth.welcome(figure)
+		figure.play("talk")
+		figure.rotation.y = 0.22
+		var head := figure.rest_eyes()
+		_booth.eye.fov = 24
+		_booth.eye.look_at_from_position(head + Vector3(0.16, 0.05, 2.15), head + Vector3(0.0, -0.21, 0))
+		if not App.settings.still:
+			modulate.a = 0.0
+			create_tween().tween_property(self, "modulate:a", 1.0, 0.3)
+	figure.feel(mood)
 
 
-func speaks(on: bool) -> void:
-	_speaks = on
-
-
-func _process(delta: float) -> void:
-	if _now == null or App.settings.still:
-		return
-	_time += delta
-	_now.pivot_offset = Vector2(size.x / 2, size.y)
-	var talk := absf(sin(_time * 7.3)) * 0.006 if _speaks and App.speaking() else 0.0
-	_now.scale = Vector2(1.0, 1.0 + sin(_time * 1.7) * 0.004 + talk)
+func _on_voice(line: String, long: float, track: Array) -> void:
+	if figure and is_visible_in_tree() and not App.mine(line):
+		figure.speak(long, track)
