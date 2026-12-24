@@ -65,11 +65,12 @@ func _deal(hand: Array) -> void:
 	var tip := Ui.label("Kartu ungkapan:", 16, Ui.SOFT, "strong", false)
 	tip.size_flags_vertical = SIZE_SHRINK_CENTER
 	_hand.add_child(tip)
-	for id in hand:
-		var card := App.find(App.unit.cards, id)
+	for pair in hand: # a card and whether it was played already
+		var card := App.find(App.unit.cards, pair[0])
 		var b := Ui.button(card.text, func(): _play(card), "Tile")
 		b.add_theme_font_size_override("font_size", 19)
 		b.tooltip_text = "%s. %s" % [card.meaning, card.tip]
+		b.disabled = pair[1]
 		_hand.add_child(b)
 	var ask_friend := Ui.button("Bantuan Camille", _help, "Quiet", "hint")
 	_hand.add_child(Ui.fill())
@@ -143,7 +144,7 @@ func fight() -> String:
 				var now := state()
 				_fill_heart(maxi(beat, int(now.heart)))
 				speak(person, "duel-pleased", plan.pleased, "happy")
-				Ui.clear(_replies)
+				quiet_replies()
 				await _wait(0.0, 1.5)
 				done = true
 			else:
