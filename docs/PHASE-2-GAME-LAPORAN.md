@@ -7,6 +7,7 @@
 | Gerbang | Status | Bukti |
 |---|---|---|
 | Bab bisa ditamatkan dari awal sampai cap paspor | **Lulus oleh robot** | `game/tests/play.gd` memainkan seluruh bab dua kali: pemain teliti (146 pemeriksaan) dan pemain yang selalu salah dulu (181 pemeriksaan). Tidak ada yang gagal |
+| Paketnya bisa dipasang dan melanjutkan permainan | **Lulus di layar tiruan** | Paket jadi dibongkar, pengenal suara terunduh, game terbuka, dan permainan yang tersimpan bisa dilanjutkan. Dicoba di Ubuntu 24.04 tanpa kartu suara |
 | Aturan belajar benar | **Lulus** | 61 tes Rust di `crates/content`, `crates/ears`, dan `crates/learning`; clippy tanpa peringatan |
 | Fakta budaya bersumber | **Lulus, dua lewat ringkasan pencarian** | Lihat "Fakta" di bawah |
 | Lancar di laptop tanpa kartu grafis | **Belum diuji** | Mesin pembuatnya tidak punya layar atau GPU. Permainan mengukur dirinya sendiri dalam empat detik pertama dan memilih gambar Ringan bila di bawah 45 gambar per detik |
@@ -46,7 +47,7 @@ Ini diuji dengan suara buatan yang bersih, bukan dengan mikrofon, logat Indonesi
 
 | Yang diperiksa | Batas | Hasil |
 |---|---|---|
-| Kata-katanya terbaca oleh pengenal suara lain | salah paling banyak 10% | 123 dari 123 lolos, 117 di antaranya tanpa salah satu huruf pun |
+| Kata-katanya terbaca oleh pengenal suara (tanda baca diabaikan) | salah paling banyak 10% | 123 dari 123 lolos, 117 di antaranya tanpa salah satu huruf pun |
 | Terdengar seperti tokoh yang sama | kemiripan minimal 0,45 | terendah 0,46, tengah 0,67 |
 | Nadanya tidak melompat jauh dari suara asli tokoh | paling tinggi 1,7 kali | tertinggi 1,70 |
 
