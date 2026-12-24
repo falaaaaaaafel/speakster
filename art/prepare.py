@@ -14,8 +14,11 @@ from PIL import Image
 from scipy import ndimage
 
 PAPER = np.array([248, 238, 218], float)
-#: Paintings with a shadow on the background, which the colour would take for a part of the figure.
+#: Fronts of buildings are flat and pale, so the model alone loses pieces of them. Everything else throws
+#: a shadow on the background, which the colour would take for a part of the figure.
+FRONTS = ("a", "b", "c", "d", "exam", "shop", "sight", "row")
 SHADOWED = {"french-row", "french-shop", "french-sight-1"}
+FLAT = {"french-thing-traboule"}
 #: Longest side in the app.
 SIZES = {"thing": 360, "person": 560, "world": 420, "tree": 460, "lamp": 420, "mailbox": 360, "animal": 300, "ride": 460, "walk": 640}
 
@@ -107,12 +110,11 @@ def main() -> None:
                 picture = picture.crop((round(0.02 * w), round(0.02 * h), round(0.98 * w), round(0.98 * h)))
             picture.save(goal, quality=82, method=6)
             continue
-        # The model knows what belongs together, the colour finds thin and flat parts.
+        kind = name.split("-")[0] if name.startswith("world") else name.split("-")[1]
         alpha = matte(session, picture)
-        if name not in SHADOWED:
+        if (kind in FRONTS or name in FLAT) and name not in SHADOWED:
             alpha = np.maximum(alpha, key(picture))
         rgb, full = on_paper(clean(picture, alpha), alpha)
-        kind = name.split("-")[0] if name.startswith("world") else name.split("-")[1]
         save(rgb, full, goal, SIZES.get(kind, 720))
         print(f"{goal.name}: {100 * (alpha > 0.5).mean():.0f}% of the painting", flush=True)
 

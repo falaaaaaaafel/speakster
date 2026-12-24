@@ -16,7 +16,7 @@ PAINT = (
 ALONE = ", complete and uncropped, centred, nothing else around it, plain light cream background, no text, no letters, no frame."
 HOUSE = PAINT + ALONE.replace("no text", "seen exactly from the front in straight elevation, no people, no text")
 PERSON = PAINT + (
-    ", graceful pose, idealised calm features, delicate folds. Full body from head to shoes" + ALONE.replace("it,", "the person,")
+    ", graceful pose, idealised features with a warm friendly smile, delicate folds. Full body from head to shoes" + ALONE.replace("it,", "the person,")
 )
 ROOM = PAINT + (
     ", rigorous one-point linear perspective, wide empty floor in the middle foreground, no people, no text, no letters, no frame."
@@ -42,7 +42,7 @@ CITIES = {
         "tree": "one round leafy plane tree with a pale trunk",
         "lamp": "one old cast iron French street lamp with a glass lantern",
         "mailbox": "one small yellow French letter box on a post, rounded top, slot in the front",
-        "ride": "one small wooden river boat with a red and white canopy, seen exactly from the side",
+        "ride": "one small wooden river boat with a crimson canopy with gold fringe on four posts, seen exactly from the side",
         "animal": "one ginger cat sitting, looking at the viewer",
         "people": [
             "an elderly French baker with a grey moustache, white apron over a blue striped shirt, flat cap, holding a baguette",
@@ -53,15 +53,15 @@ CITIES = {
             "the interior of a cosy café in Lyon at dawn, a wooden counter with a copper coffee machine on the left, a tall window with a view of rose houses on the right, a small empty round table in front, checkered stone floor",
             "the interior of a French bakery at dawn, wooden shelves full of baguettes and round breads, an empty wooden counter in front, warm light from the oven, tiled floor",
             "a stone riverside walk along the Saône in Lyon in the morning, open green bookseller boxes on the wall at the left, plane trees, coloured houses across the river",
-            "a small language classroom in a Renaissance house in Lyon, wooden beams, stone arches, one empty wooden desk, a map of France without names, morning sun through leaded windows",
+            "a small language classroom in a Renaissance house in Lyon, wooden beams, stone arches, one empty wooden desk, a large dark slate board without writing on the wall, morning sun through leaded windows",
         ],
         "things": {
             "pain": "one crusty baguette lying on a linen cloth", "cafe": "one small white cup of black coffee on a saucer",
             "livre": "one old closed book with a red leather cover", "cle": "one large old iron key",
-            "guignol": "the French hand puppet Guignol: round smiling face, black hat, dark brown jacket with gold buttons, red bow tie",
+            "guignol": "one old glove puppet from a puppet theatre: a small carved wooden head with glossy painted face, visible wood grain and a black hat with ear flaps, tiny wooden hands, and an empty limp brown cloth body with a red bow tie, hanging on a wooden stand. A toy, not a person",
             "traboule": "one arched wooden door standing half open in a pink stone wall, with a dark vaulted passage behind it",
             "scarf": "one folded silk scarf with red and gold patterns", "praline": "one small tart with bright pink pralines",
-            "tile": "one small golden croissant",
+            "tile": "one freshly baked buttery croissant, light brown flaky pastry, food",
         },
         "persona": "Camille, a French woman in her late twenties with shoulder-length wavy chestnut hair and freckles",
         "wears": "a modern navy jacket with gold silk ribbon trim in Lyon silk patterns, a cream shirt, a rose silk scarf and navy trousers",
@@ -99,7 +99,7 @@ CITIES = {
             "book": "one old closed book with a blue cloth cover", "key": "one small brass door key",
             "water-tower": "one wooden rooftop water tower of New York, round barrel, conical roof, steel legs",
             "bagel": "one bagel with sesame seeds", "globe": "one snow globe with a small bridge inside on a wooden base",
-            "cap": "one navy blue baseball cap", "tile": "one small golden bagel",
+            "cap": "one navy blue baseball cap", "tile": "one freshly baked plain bagel, light brown bread, food",
         },
         "persona": "Maya, an African American woman in her late twenties with natural curly dark hair",
         "wears": "a modern mustard wool jacket with patchwork quilt blocks in red, blue and cream on the shoulders and pockets, a white shirt and dark jeans",
@@ -137,7 +137,7 @@ CITIES = {
             "buch": "one old closed book with a green cloth cover", "schluessel": "one old brass key with a round bow",
             "ampelmann": "one small round green glass traffic light lens showing a walking little man with a hat",
             "pfand": "one empty clear bottle with a plain blue label", "bear": "one small brown toy bear standing upright",
-            "mug": "one grey stoneware mug with blue painted flowers", "tile": "one small golden brown pretzel",
+            "mug": "one grey stoneware mug with blue painted flowers", "tile": "one freshly baked soft pretzel with salt grains, brown bread, food",
         },
         "persona": "Jonas, a German man in his late twenties with short light brown hair, a trimmed beard and thin round glasses",
         "wears": "a modern dark green wool jacket with horn buttons over an indigo blue-print shirt with small white flowers, and grey trousers",
@@ -173,7 +173,7 @@ CITIES = {
         "things": {
             "khubz": "one round flat Arabic bread folded on a cloth", "qahwa": "one small handleless Arabic coffee cup with a gold pattern, filled with coffee",
             "kitab": "one old closed book with a dark green leather cover and gold ornament without letters", "miftah": "one large old iron key with a ring",
-            "cedar": "one small young cedar tree in a clay pot", "alphabet": "one weathered sandstone tablet with a few simple ancient Phoenician signs carved in a row",
+            "cedar": "one small young cedar tree in a clay pot", "alphabet": "one weathered blank sandstone tablet with an empty smooth front, rounded top",
             "cup": "one small porcelain coffee cup with a red and gold pattern", "box": "one small wooden box with mother of pearl star inlay",
             "tile": "one small round copper tray",
         },
@@ -311,7 +311,7 @@ def world() -> list[dict]:
 
 def main() -> None:
     out, *names = sys.argv[1:]
-    groups = {**{c: city(c) for c in CITIES}, "traveller": travellers(), "world": world()}
+    groups = {"french": city("french"), "traveller": travellers(), "world": world(), **{c: city(c) for c in CITIES if c != "french"}}
     jobs = [j for n in names or groups for j in groups[n]]
     pathlib.Path(out).write_text(json.dumps(jobs, indent=1, ensure_ascii=False))
     print(len(jobs), "pictures")

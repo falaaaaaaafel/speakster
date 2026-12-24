@@ -281,8 +281,8 @@ textarea { font-size: 1rem; margin-block-start: 16px; }
 @keyframes breathe { 50% { translate: 0 -4px; } }
 .stage::after { content: ""; position: absolute; inset: 0 0 auto; height: 84px; background: linear-gradient(to bottom, color-mix(in srgb, var(--deep) 60%, transparent), transparent); pointer-events: none; }
 .front { pointer-events: none; }
-.thing { pointer-events: auto; position: absolute; translate: -50% -50%; padding: 0; border: 0; background: none; width: clamp(64px, 21cqw, 116px); min-height: 64px; }
-.thing img { width: 100%; filter: drop-shadow(0 7px 7px rgb(20 8 0 / 0.5)); }
+.thing { pointer-events: auto; position: absolute; translate: -50% -50%; padding: 0; border: 0; background: none; display: grid; place-items: center; min-width: 64px; min-height: 64px; }
+.thing img { max-width: clamp(76px, 25cqw, 132px); max-height: clamp(62px, 27cqh, 110px); width: auto; height: auto; filter: drop-shadow(0 7px 7px rgb(20 8 0 / 0.5)); }
 .tag { position: absolute; bottom: 88%; left: 50%; translate: -50% 0; padding: 6px 14px; border-radius: 8px; background: #fdf7e8; color: #2a1c10; border: 1px solid #a97a22; white-space: nowrap; line-height: 1.25; opacity: 0; scale: 0.9; transform-origin: 50% 100%; transition: opacity 150ms ease-out, scale 150ms ease-out; visibility: hidden; z-index: 1; }
 .tag small { color: #5f4a34; }
 .thing[aria-expanded="true"] .tag { opacity: 1; scale: 1; visibility: visible; }
