@@ -9,6 +9,7 @@ crate-type = ["cdylib"]
 godot = { version = "=0.5.6", features = ["api-4-7"] }
 learning.workspace = true
 content.workspace = true
+ears.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 [lints]

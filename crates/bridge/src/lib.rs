@@ -6,6 +6,8 @@ use godot::prelude::*;
 use learning::{Exercise, Learner, SHOP, SessionPlan, Step};
 use serde::Serialize;
 
+mod hearing;
+
 struct Speakster;
 
 #[gdextension]
@@ -331,6 +333,6 @@ impl Progress {
     }
 }
 
-fn named(language: &str) -> Option<Language> {
+pub(crate) fn named(language: &str) -> Option<Language> {
     serde_json::from_value(language.into()).ok()
 }

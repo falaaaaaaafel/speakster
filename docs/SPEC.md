@@ -1,10 +1,10 @@
 # Spesifikasi Speakster (nama kerja)
 
-Versi 3, 24 Desember 2026. Versi ini menjadikan aplikasi sebuah permainan dan menaikkan tujuan ke B2. Keputusan pemilik ditandai **[P]**; pilihan pelaksana ditandai **[K]** dan boleh diubah; dugaan yang belum terbukti ditandai `HIPOTESIS`.
+Versi 4, 24 Desember 2026. Versi ini mengganti halaman web pop-up dengan RPG dunia terbuka tiga dimensi untuk Linux, lalu Android. Keputusan pemilik ditandai **[P]**; pilihan pelaksana ditandai **[K]** dan boleh diubah; dugaan yang belum terbukti ditandai `HIPOTESIS`.
 
 ## 1. Misi dan prioritas
 
-Permainan web yang membawa penutur Indonesia dewasa dari nol sampai perkiraan B2 dalam lima bahasa, siap menghadapi ujian resmi, dengan tutor AI yang konsisten, enak diajak bicara, dan cerdas.
+RPG dunia terbuka yang membawa penutur Indonesia dewasa dari nol sampai perkiraan B2 dalam lima bahasa, siap menghadapi ujian resmi, dengan tutor AI yang konsisten, enak diajak bicara, dan cerdas.
 
 Permainannya hanya kendaraan. Setiap misi melatih satu kemampuan bahasa, dan pilihan "Langsung belajar" selalu ada [P].
 
@@ -19,10 +19,11 @@ Bila bertabrakan, urutannya: **keselamatan dan kejujuran → mutu → laba → k
 | Pelanggan | Semua orang dewasa (18+): inti sama, lalu pilih tujuan kerja, studi, agama, atau santai [P] |
 | Bahasa | Inggris, Arab, Jerman, Prancis, Mandarin; dibuat berdampingan [P] |
 | Arab | Fusha + satu dialek pilihan. Urutan pembuatan: Levant, Mesir, Teluk [P] |
-| Platform | Web dulu [P]; Android dan desktop menyusul |
+| Platform | Linux dulu, lalu Android [P]. Ringan: harus lancar di laptop tanpa kartu grafis terpisah |
 | Gratis | Semua A1 dan dialog bercabang [P] |
-| Bentuk | Permainan: bola dunia, lima kota pop-up 3D, tokoh lukisan 2D, misi, koin, dan koleksi [P] |
-| Cerita | Pelancong yang makin mandiri: menyapa (A1), kos dan belanja (A2), kerja dan teman (B1), ujian dan wawancara (B2) [P] |
+| Bentuk | RPG dunia terbuka 3D bergaya lukisan Renaisans; bahasa adalah kunci semua pintu [P] |
+| Cerita | Lukisan yang memudar: warna kota hilang karena kata-katanya dilupakan, dan kembali saat pelancong memakainya. Pelancong makin mandiri: menyapa (A1), kos dan belanja (A2), kerja dan teman (B1), ujian dan wawancara (B2) [P] |
+| Urutan kota | Lyon sampai jadi dulu, lalu New York, Berlin, Beirut, dan Beijing [P] |
 | Ujian yang dituju | IELTS, Goethe-Zertifikat, DELF, HSK, dan TOAFL [P]; tidak berafiliasi dengan penyelenggaranya |
 | Pro | Rp149.000 per bulan: A2–B2 dan tutor AI langsung [P] |
 | Suara pelajaran | Dua tokoh sintetis tetap per bahasa, dibuat dengan VoxCPM2 bila lulus uji [P] |
@@ -30,7 +31,7 @@ Bila bertabrakan, urutannya: **keselamatan dan kejujuran → mutu → laba → k
 | Suara tutor langsung | Teks, dibacakan suara perangkat bila tersedia; ekspresi lewat pilihan kata [P] |
 | Pembuat dan pemeriksa isi | Claude; tanpa penutur asli [P] |
 | Pengembalian dana | 14 hari tanpa alasan sejak pembayaran pertama, atau sejak Pro terbuka untuk prapesan [P/K] |
-| Teknologi | Inti dan server Rust; antarmuka TypeScript [K] |
+| Teknologi | Godot 4.8 untuk dunia dan tampilan; Rust untuk semua logika belajar dan server [P] |
 | Waktu pemilik | Dianggap di bawah 5 jam per minggu [K] |
 
 ## 3. Klaim yang dilarang
@@ -65,6 +66,8 @@ Status **A** = hanya abstrak atau ringkasan yang dibaca. Status **B** = dibaca l
 | E14 risiko gaul (DuBois 2019; Ensz 1986) | A | Pahami dulu; setiap butir punya label risiko |
 | E15 Fusha + dialek (Huntley 2024) | A | Keduanya bersama, berlabel jelas; ukur bebannya |
 | E16 AI lemah menghasilkan dialek (AL-QASIDA) | A | Dialek melewati gerbang tersendiri dan boleh gagal rilis |
+| E17 permainan untuk belajar bahasa (Li dkk. 2025, 110 studi; Dixon dkk. 2022, d = 0,50) | A | Permainan dipakai sebagai wadah latihan; kosakata dan bicara paling sering terbantu |
+| E18 mekanik yang menyatu dengan bahan ajar (mendukung: Habgood 2011, Cutting 2022; tidak: Vandercruysse 2017, Nidd 2018; tanpa beda: Ninaus 2023) | A | **Bukti campuran.** Duel kata tetap `HIPOTESIS` sampai tes sebelum-sesudah milik sendiri menunjukkannya |
 
 ## 5. Mesin belajar
 
@@ -74,6 +77,8 @@ Status **A** = hanya abstrak atau ringkasan yang dibaca. Status **B** = dibaca l
 - **Sesi A1 sekarang:** satu bagian unit (paling banyak lima ungkapan baru) atau semua ulangan yang jatuh tempo, bukan pilihan menit. Setiap ungkapan dikenalkan, dikenali lewat suara, lalu dipakai. Yang salah muncul sekali lagi di akhir tanpa dihitung dua kali. Pilihan 10, 25, dan 45 menit dipasang setelah isinya cukup untuk mengisinya.
 - **Sesi 10 menit:** ulangan singkat + satu bacaan atau simakan yang diikuti satu tugas. Ini menjaga E3. Tampilkan sebagai penjaga kebiasaan, bukan jalur cepat.
 - **Tingkat kesulitan teks:** dari A2, sekitar 95–98% kata sudah dikenal. Di A1 aturan ini tidak mungkin berlaku; pakai dialog sangat pendek, maksimal lima butir baru, dengan gambar atau terjemahan (`HIPOTESIS`).
+- **Bukti di dalam permainan:** obrolan dihitung benar bila tidak ada jawaban keliru yang dipilih, dan "dengan bantuan" bila artinya dibuka. Pesanan di kafe dihitung "dengan bantuan" bila tulisannya dibuka. Koin paling banyak satu per kalimat per hari, hanya dari jawaban benar tanpa bantuan.
+- **Titik warna:** kata yang jatuh tempo diulang berkilau di jalan. Jadwalnya tetap dari penjadwal; permainan hanya memindahkan tempat bertanyanya (E1).
 - **Kisah budaya:** satu bacaan pendek bersumber di setiap unit, diikuti satu pertanyaan (E3).
 - **Kata benda di ruangan:** mengetuk benda memperdengarkan namanya. Ini hanya paparan: tidak ditanyakan, tidak dihitung, tidak memberi koin (`HIPOTESIS`).
 - **Tujuan pengguna:** mengubah contoh, kosakata tambahan, dan skenario, bukan urutan inti. Ditanyakan setelah ada isi yang bisa berubah karenanya.
@@ -154,61 +159,73 @@ Saat `safety_flag` menyala: latihan berhenti, layar bantuan dalam bahasa Indones
 Angka tempo adalah `HIPOTESIS`. Satu studi pada pelajar menengah bawah di Jepang (2016) menemukan jeda 450 ms membantu pemahaman, sedangkan ucapan yang dipelankan belum tentu; baru ringkasannya yang dibaca (status A). Setiap baris direkam sekali, lalu dipanjangkan dan jedanya diperlebar, jadi versi level dan tempo asli berasal dari rekaman yang sama. A1 dan A2 selalu punya tombol "Dengar tempo asli" (E13). Kalimat panjang di A2 butuh tanda batas frasa sebelum direkam.
 
 **Uji:** kecocokan kata, dengung, kemiripan suara tokoh dengan acuannya, dan beda suara dua tokoh diukur otomatis. Tebakan emosi oleh pemilik (24 klip, lulus bila ≥19 benar) dilewati atas keputusannya, jadi jangan menulis bahwa emosi atau kealamian suara sudah teruji.
-- **Bicara:** pengguna merekam dan membandingkan sendiri. Rekaman tetap di perangkat. Tidak ada nilai pelafalan pada versi pertama. Setiap tugas bicara punya pilihan mengetik.
+- **Bicara:** pengenalan suara berjalan di perangkat, tanpa internet, dan hanya mencocokkan ucapan dengan pilihan jawaban. Tidak ada nilai pelafalan (E7). Setiap tugas bicara bisa diganti dengan memilih atau mengetik, dan salah dengar tidak pernah dihitung sebagai salah. **Belum terpasang** di Bab 1.
 
 ## 9. Arsitektur
 
 ```text
 crates/
-  learning/   penjadwal, model pelajar, sesi, tes
+  learning/   penjadwal, model pelajar, sesi, duel, misi, kartu, koin
   content/    skema, paket bahasa, validasi, penilaian jawaban
+  bridge/     jembatan inti ke Godot
   tutor/      mode, konteks, validasi keluaran
-  wasm/       jembatan inti ke web
   server/     hanya untuk Pro: akun, pembayaran, tutor
   cli/        validasi dan simulasi
-web/          antarmuka TypeScript; peta 3D memakai three.js dan dimuat hanya bila WebGL ada
-art/          daftar lukisan, pelukis, pemotong gambar, dan musik
+game/         dunia, tokoh, kamera, dan layar dalam GDScript; tanpa logika belajar
+art/          tokoh, tekstur, daftar lukisan, pelukis, pemotong gambar, musik, dan bunyi
 content/  prompts/  evals/  docs/
 ```
 
-- **Gratis tanpa server dan tanpa akun:** isi statis, kemajuan disimpan di perangkat, dengan ekspor dan impor. Beri tahu pengguna bahwa menghapus data peramban menghapus kemajuan.
+- **Gratis tanpa server dan tanpa akun:** isi ikut di dalam permainan dan kemajuan disimpan sebagai satu berkas di perangkat. Log yang rusak disalin, tidak pernah ditimpa.
 - **Kemajuan** adalah log peristiwa yang hanya bertambah, sehingga keadaan bisa dihitung ulang dan nanti disinkronkan.
 - **Kunci API** hanya ada di server.
 - **Mutu kode:** `clippy` tanpa peringatan, galat bertipe, tanpa `unwrap()` di jalur produksi, tes sebelum logika di `learning` dan pembayaran.
 
 ## 10. Desain dan permainan
 
-Buku pop-up bergaya lukisan Renaisans [P].
-
 ### Dunia
 
-- **Bola dunia → kota → tempat.** Bola dunia bergaya peta tua memuat Lyon, New York, Berlin, Beirut, dan Beijing. Setiap kota adalah halaman buku yang bangunannya berdiri saat dibuka, dengan cahaya jam kota itu; malam tiba mengikuti jam pengguna.
-- **Satu kawasan utuh per kota** untuk versi pertama: empat tempat misi, gedung ujian, toko suvenir, dua bangunan terkenal, dua rahasia, warga, hewan, kendaraan, dan cuaca. Kawasan lain dibuka bersama unit berikutnya.
-- **Bergerak:** ketuk tempat, pelancong berjalan ke sana. Peta bisa digeser, diputar, dan diperbesar, dan setiap gerakan jari punya tombol penggantinya.
-- **Tanpa WebGL** kota tampil sebagai lukisan dengan daftar tempat. Semua hal tetap bisa dilakukan.
+- **Lukisan yang memudar.** Kota adalah lukisan Renaisans yang tinggal garis cokelatnya. Tempat yang bahasanya sudah dipakai mendapat warna, musik, dan keramaian lagi. Warna yang kembali tidak pernah hilang. Fakta budayanya tetap nyata dan bersumber [P].
+- **Bebas dijelajahi, bahasa membuka pintu.** Semua jalan terbuka sejak awal. Toko, rumah, kendaraan, dan lorong rahasia terbuka setelah berbicara dengan orangnya [P].
+- Kamera dari belakang pelancong. Saat berbicara kamera mendekat, kota meredup, dan lukisan wajah lawan bicara muncul [P].
+- Layar permainan hampir kosong: kompas bundar, catatan misi, koin, tas, dan tombol **Langsung belajar** yang tidak pernah hilang [P].
+- Tidak ada kekerasan atau kejahatan. Kesalahan dan hari yang terlewat tidak dihukum [P].
 
-### Tokoh
+### Sistem RPG
 
-- Lukisan dua dimensi. Pakaian sehari-hari modern dengan motif tradisional; pakaian adat lengkap hanya saat perayaan [P].
-- Pengguna menyusun pelancongnya sendiri: tubuh, warna kulit, rambut atau hijab atau peci, dan pakaian. Namanya tampil di paspor dan sapaan. Kalimat latihan tetap memakai Budi, Dewi, dan Arif supaya sama dengan suaranya.
+| Bagian | Aturan |
+|---|---|
+| Duel kata | Bergiliran. Kalimat yang cocok dan sopan membuka hati lawan bicara; yang keliru hanya membuatnya bingung, lalu dicoba lagi. Kalimatnya belum pernah muncul di pelajaran [P] |
+| Kekuatan | Mendengar, berbicara, membaca, menulis, budaya, dan kosakata naik hanya dari jawaban benar tanpa bantuan. Berbicara dan menulis ditandai perkiraan [P] |
+| Kartu | Ungkapan yang dikuasai menjadi kartu; empat dibawa ke duel. Kartu tidak bisa dibeli, dan kartu saja tidak pernah memenangkan duel [P] |
+| Sahabat | Satu orang per kota. Di Lyon: Camille, yang mengajar, menemani jalan, dan membisikkan petunjuk [P] |
+| Bab | Setiap bab ditutup duel besar, setiap tingkat ditutup simulasi ujian di Gedung Ujian [P] |
+| Kesulitan | Menyesuaikan diri dengan pelajar; duel penutup bab dan ujian sama untuk semua orang [P] |
+| Peran | Penyair, Pedagang, Penjelajah, dan Cendekia, bisa diganti kapan saja. Dibuat setelah Bab 1 dicoba pemilik [P] |
+| Pelukis saingan | Pemalsu lukisan yang memakai bahasa dengan keliru. Dibuat setelah Bab 1 dicoba pemilik [P] |
 
-### Misi dan hadiah
+### Bab 1: Jalan yang pucat (Lyon)
 
-- Bagian unit menjadi misi: ungkapan bagian pertama di tempat A, kisah budaya di B, ungkapan bagian kedua di C, dialog di sekolah. Ulangan datang sebagai surat. Urutan dan jadwal belajar ditentukan inti belajar, bukan permainan.
-- Latihan menjadi permainan kecil di tempatnya: menyusun kata seperti menata dagangan, menyimak dengan mencari siapa yang mengatakannya, mengetik di kartu pos.
-- **Koin** hanya dari jawaban benar tanpa bantuan, satu per jawaban. Koin tidak dijual dan hanya bisa ditukar suvenir atau pakaian (`HIPOTESIS`: koleksi kecil membuat orang kembali tanpa terburu-buru).
-- Tanpa nyawa, hitungan hari hangus, papan peringkat, hukuman, atau pengingat bernada menyalahkan.
+Camille mengajar kata pertama → membeli roti → belajar menyebut asal → menyewa sepeda → bekerja di kafe → duel kata dengan Monsieur Girard → seluruh jalan berwarna, paspor dicap. Lorong rahasia dan boneka Guignol boleh dilewati.
+
+### Tokoh dan hadiah
+
+- Pengguna menyusun pelancongnya sendiri: tubuh, warna kulit, rambut atau hijab, dan pakaian. Namanya tampil di paspor dan sapaan. Kalimat latihan tetap memakai Budi, Dewi, dan Arif supaya sama dengan suaranya.
+- **Koin** hanya bisa ditukar suvenir atau pakaian dan tidak dijual (`HIPOTESIS`: koleksi kecil membuat orang kembali tanpa terburu-buru). Pakaian tidak membuat latihan lebih mudah.
+- Tanpa nyawa, hitungan hari hangus, papan peringkat, atau pengingat bernada menyalahkan.
+- Obrolan warga ditulis lebih dulu, bukan AI langsung.
 
 ### Aturan tampilan
 
-- Satu tujuan dan satu tindakan utama per layar; mode terang dan gelap.
+- Satu tujuan dan satu tindakan utama per layar.
 - Tata letak kanan ke kiri dan campuran Arab–Indonesia. Arab dan hanzi lebih besar dari Latin. Harakat dan pinyin bisa dimatikan.
-- Teks isi minimal 16 px dan bisa diperbesar 200%. Memenuhi WCAG 2.2 AA. Benar atau salah tidak ditandai warna saja.
-- Semua gerakan bisa dimatikan dan mengikuti setelan perangkat. Umpan balik soal lokal di bawah 100 ms.
-- Musik dan suara kota hanya di peta, tidak pernah saat belajar, dan bisa dimatikan.
+- Benar atau salah tidak ditandai warna saja. Semua bisa dilakukan dengan papan ketik, tetikus, atau kontroler.
+- Gerakan layar bisa dikurangi di menu Atur. Umpan balik soal di bawah 100 ms.
+- Musik dan suara kota mengecil saat ada yang berbicara dan bisa dimatikan.
 
 ### Gambar, musik, dan fakta
 
+- Tubuh dan gerak tokoh berasal dari Quaternius (CC0), dibentuk ulang dengan `art/people.py`.
 - Lukisan dibuat dengan FLUX.2 [klein] 4B (Apache-2.0) di komputer sendiri dan diberi keterangan dibuat AI. Tidak menggambarkan orang nyata.
 - Bangunan terkenal, makanan, dan tradisi memakai foto asli berlisensi bebas bila ada, lengkap dengan kreditnya. Sampai foto itu ada, lukisannya disebut lukisan.
 - Musik digubah dan dibunyikan dengan `art/music.py`, tanpa rekaman orang lain.
@@ -252,11 +269,12 @@ Pengguna gratis tidak punya akun, jadi pengukuran anonim memerlukan izin. Beta a
 |---|---|---|
 | 0 | Uji risiko | Lihat `PHASE-0.md` |
 | 1 | Inti belajar dan validator isi | Simulasi 180 hari terkendali; log yang diputar ulang menghasilkan keadaan sama |
-| 2 | Satu unit A1 per bahasa di web, dalam bentuk permainan | Kelima unit lolos bagian 6; aksesibilitas lolos; pemilik mencoba semuanya |
-| 3 | A1 lengkap sampai siap ujian, Arab dengan Levant, gedung ujian A1, dan prapesan | **10 pembayar dari 300 pencoba dalam 60 hari** |
+| 2 | Satu unit A1 per bahasa (isinya selesai di aplikasi web lama), lalu **Bab 1 di Lyon sebagai RPG di Linux** | Kelima unit lolos bagian 6; bab tamat tanpa galat oleh pemain otomatis; pemilik mencobanya dan lancar di laptopnya |
+| 2b | Seluruh Lyon, lalu empat kota lain | Setiap kota lolos gerbang yang sama |
+| 3 | A1 lengkap sampai siap ujian, tes sebelum-sesudah, Arab dengan Levant, gedung ujian A1, Android, dan prapesan | **10 pembayar dari 300 pencoba dalam 60 hari** |
 | 4 | A2–B2 yang dirilis per tingkat, akun, pembayaran, tutor Pro | Uji tutor, keselamatan, pembelian, dan hapus akun lolos |
 | 5 | Pro dibuka | Margin nyata positif selama satu bulan |
-| 6 | Dialek Mesir, lalu Teluk; Android | Diputuskan per bagian dari data |
+| 6 | Dialek Mesir, lalu Teluk | Diputuskan per bagian dari data |
 
 "Pencoba" adalah orang yang menyelesaikan unit pertama. Bila gerbang Fase 3 gagal, ubah harga atau isi dan uji sekali lagi sebelum membangun A2–B2. Dialek yang gagal gerbang ditunda tanpa menahan bahasa lain.
 

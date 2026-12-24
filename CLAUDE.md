@@ -1,6 +1,6 @@
 # Speakster (nama kerja)
 
-Permainan web untuk belajar Inggris, Arab, Jerman, Prancis, dan Mandarin bagi penutur Indonesia dewasa, dari nol sampai perkiraan B2 dan siap ujian resmi. Permainannya hanya kendaraan: setiap misi melatih satu kemampuan. Spesifikasi lengkap: `docs/SPEC.md`. Fase aktif: 2, lihat `docs/PHASE-2-GAME-LAPORAN.md`.
+RPG dunia terbuka untuk belajar Inggris, Arab, Jerman, Prancis, dan Mandarin bagi penutur Indonesia dewasa, dari nol sampai perkiraan B2 dan siap ujian resmi. Linux dulu, lalu Android. Permainannya hanya kendaraan: setiap misi melatih satu kemampuan. Spesifikasi lengkap: `docs/SPEC.md`. Fase aktif: 2 (Bab 1 di Lyon), lihat `docs/PHASE-2-GAME-LAPORAN.md`.
 
 Bicara dengan pemilik dalam bahasa Indonesia. Kode, nama variabel, dan komentar dalam bahasa Inggris.
 
@@ -21,11 +21,11 @@ Keselamatan dan kejujuran → mutu → laba → kecepatan.
 
 ## Arsitektur
 
-- Semua logika belajar di Rust (`crates/`), dipakai web lewat WebAssembly. `web/` berisi antarmuka TypeScript tanpa logika belajar.
+- Semua logika belajar di Rust (`crates/`), dipakai Godot lewat `crates/bridge`. `game/` berisi GDScript tanpa logika belajar: dunia, kamera, tokoh, dan layar.
 - A1 berjalan tanpa server dan tanpa akun. `server/` hanya untuk Pro.
 - Kemajuan adalah log peristiwa yang hanya bertambah.
-- Aturan khusus bahasa hanya ada di `langpack`; tampilan tiap kota hanya di `web/src/worlds.ts`.
-- Koin, toko, dan rahasia (`crates/learning/src/game.rs`) tidak boleh mengubah apa yang diajarkan atau kapan diulang.
+- Aturan khusus bahasa hanya ada di `langpack`; tampilan tiap kota hanya di berkas kotanya (`game/scripts/world/lyon.gd`).
+- Koin, toko, kartu, duel, dan rahasia tidak boleh mengubah apa yang diajarkan atau kapan diulang.
 - Repo ini publik. Isi Pro (A2–B2) disimpan di repo privat terpisah; ingatkan pemilik sebelum isi Pro pertama dibuat.
 - Kunci API hanya di server; nama model dari konfigurasi.
 
@@ -47,7 +47,9 @@ Keselamatan dan kejujuran → mutu → laba → kecepatan.
 - Cek kamus: `python3 evals/check_sources.py content/a1-01 <folder kamus>`
 - Uji suara (sekitar 1 jam tanpa GPU, butuh memori 12 GB): `python3 evals/voice_test.py <folder model> <folder hasil>`; tes alatnya: `python3 -m unittest discover evals`
 - Rekam pelajaran (sekitar 1 jam tanpa GPU, butuh memori 12 GB): `python3 evals/record_lessons.py <folder model> <folder kerja> content/a1-01`
-- Aplikasi web: `npm ci --prefix web` sekali, lalu `sh web/build.sh`, hasil di `web/dist`
+- Permainan: `sh game/build.sh <godot 4.8>`, lalu `<godot> --path game`
+- Tamatkan bab otomatis (sekitar 1 menit): `<godot> --headless --path game res://tests/play.tscn`, tambah `-- clumsy` untuk pemain yang sering salah
+- Foto layar: `<godot> --path game res://tests/tour.tscn -- <awalan gambar> city bag:map duel`, langkah lain di `game/tests/tour.gd`
+- Suara warga baru: `python3 evals/cast_citizens.py <folder model> <folder kerja> content/a1-01/french.toml`
 - Lukisan (sekitar 1 menit per gambar tanpa GPU): `python3 art/jobs.py jobs.json`, `python3 art/generate.py <folder model> <lukisan> jobs.json`, lalu `python3 art/prepare.py <lukisan> <birefnet-lite.onnx> content/img`
 - Musik: `python3 art/music.py content/audio/music`
-- Uji aplikasi: `node web/test.cjs [folder gambar] [lokasi axe.min.js]`, butuh Playwright

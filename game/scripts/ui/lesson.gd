@@ -177,6 +177,14 @@ func _meet(item: Dictionary) -> Dictionary:
 	portrait.speaks(true)
 	_title("Kalimat baru", "Dengarkan, lalu ucapkan ulang.")
 	_sentence(item)
+	# Saying it after her is practice, not a test, so nothing is written down.
+	_microphone(PackedStringArray([item.text]), func(n: int, said: String):
+		if n == 0:
+			portrait.show_mood("camille", "happy")
+			App.sound("right", -8)
+			_say_feedback("Terdengar jelas: “%s”" % item.text, Ui.RIGHT, Ui.RIGHT_INK, "check")
+		else:
+			_say_feedback("Yang terdengar: “%s”. Dengarkan sekali lagi, lalu coba lagi. Ini hanya latihan." % said, Ui.HINT, Ui.HINT_INK, "ear"))
 	App.say(item.id)
 	_next({correct = true, helped = false})
 	return await answered
@@ -212,7 +220,43 @@ func _recall(item: Dictionary, choices: Array) -> Dictionary:
 	_question = Question.of(PackedStringArray([item.id]))
 	_task = {hint = "Bunyinya diawali “%s…”" % item.text.left(3), why = "", answer = item.text, clip = item.id}
 	_pick(choices.map(func(id): return {value = id, text = App.find(App.unit.items, id).text}), true)
-	return await _solve(true)
+	var spoken := [false]
+	_microphone(PackedStringArray(choices.map(func(id): return App.find(App.unit.items, id).text)), func(n: int, _said: String):
+		if n >= 0 and not _choices[n].disabled and not _done:
+			spoken[0] = true
+			_choices[n].pressed.emit()
+		else:
+			_say_feedback("Belum tertangkap jelas, dan itu tidak dihitung salah. Coba lagi, atau pilih jawabannya.", Ui.HINT, Ui.HINT_INK, "ear"))
+	var r := await _solve(true)
+	if not r.is_empty():
+		r.said = spoken[0]
+	return r
+
+
+## Offers the microphone below the page, where speech can be recognised. `then` gets the number of
+## the sentence that was said (-1 for none) and what was heard. Silence changes nothing.
+func _microphone(texts: PackedStringArray, then: Callable) -> void:
+	if not Ears.ready_():
+		return
+	var row := HBoxContainer.new()
+	var meter := Meter.new()
+	meter.modulate.a = 0.0
+	var button: Button
+	button = Ui.button("Ucapkan", func():
+		button.disabled = true
+		App.hush()
+		meter.modulate.a = 1.0
+		var here := func(): return not left and is_instance_valid(meter) and meter.is_inside_tree()
+		var said: String = await Ears.hear(self, func(loud): if here.call(): meter.hear(loud), here)
+		if not here.call():
+			return
+		meter.modulate.a = 0.0
+		button.disabled = _done
+		if said != "":
+			then.call(Progress.heard(said, texts), said), "Button", "mic")
+	row.add_child(button)
+	row.add_child(meter)
+	_add(row)
 
 
 func _exercise(e: Dictionary) -> Dictionary:

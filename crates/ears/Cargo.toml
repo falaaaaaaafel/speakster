@@ -1,0 +1,9 @@
+[package]
+name = "ears"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+[dependencies]
+whisper-rs = "=0.16.0"
+[lints]
+workspace = true

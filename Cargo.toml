@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/learning", "crates/content", "crates/bridge", "crates/cli"]
+members = ["crates/learning", "crates/content", "crates/ears", "crates/bridge", "crates/cli"]
 
 [workspace.package]
 edition = "2024"
@@ -16,6 +16,7 @@ toml = "0.9"
 unicode-normalization = "0.1"
 learning = { path = "crates/learning" }
 content = { path = "crates/content" }
+ears = { path = "crates/ears" }
 
 [workspace.lints.clippy]
 unwrap_used = "deny"
@@ -27,3 +28,9 @@ opt-level = "s"
 lto = true
 codegen-units = 1
 panic = "abort"
+
+# Recognising speech is far too slow without optimisation, even while developing.
+[profile.dev.package.whisper-rs-sys]
+opt-level = 3
+[profile.release.package.whisper-rs-sys]
+opt-level = 3

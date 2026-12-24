@@ -1,0 +1,3 @@
+[env]
+# The speech recogniser must run on other computers than the one that built it.
+GGML_NATIVE = "OFF"

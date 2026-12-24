@@ -8,6 +8,7 @@ signal picked(n: int, said: bool)
 var portrait: Portrait
 var helped := false # the written meaning was opened
 var left := false
+var _listening := false
 var by_ear := false # the line is only heard until the learner asks to read it
 var frame: Frame
 var figure: Person # who is talking, in the city
@@ -211,10 +212,19 @@ func _writing() -> void:
 
 ## Listens once. Not being understood never counts against anybody.
 func listen() -> void:
+	if _listening:
+		return
+	_listening = true
 	App.hush()
 	var texts := _texts.duplicate()
-	note("Saya mendengarkan… Ucapkan salah satu jawaban di atas.", true)
-	var said: String = await Ears.hear(self)
+	note("Silakan bicara. Ucapkan salah satu jawaban di bawah.", true)
+	var meter := Meter.new()
+	_note.get_child(0).add_child(meter)
+	var told := func(loud: float):
+		if is_instance_valid(meter):
+			meter.hear(loud)
+	var said: String = await Ears.hear(self, told, func(): return not left and texts == _texts)
+	_listening = false
 	if left or texts != _texts:
 		return
 	var n: int = Progress.heard(said, texts) if said != "" else -1
@@ -223,7 +233,7 @@ func listen() -> void:
 		await get_tree().create_timer(0.6).timeout
 		picked.emit(n, true)
 	else:
-		note("Belum tertangkap jelas. Itu bisa karena mikrofonnya. Coba sekali lagi, atau pilih jawabannya.", false)
+		note("Belum tertangkap jelas, dan itu tidak dihitung salah. Coba sekali lagi, atau pilih jawabannya. Bila selalu begini, periksa mikrofon di setelan komputermu.", false)
 
 
 func drop(n: int) -> void:
