@@ -31,7 +31,7 @@ func _ready() -> void:
 	main._begin()
 	await _until(func(): return main.playing, "the city opens after the welcome")
 	await _chapter()
-	print("%s player: %d checks, %d failed. Pages seen: %s" % ["Clumsy" if clumsy else "Careful", checks, failed, ", ".join(_seen.keys())])
+	print("%s player: %d checks, %d failed. Pages seen: %s" % ["Clumsy" if "clumsy" in OS.get_cmdline_user_args() else "Careful", checks, failed, ", ".join(_seen.keys())])
 	get_tree().quit(1 if failed else 0)
 
 

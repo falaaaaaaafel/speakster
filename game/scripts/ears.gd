@@ -32,7 +32,9 @@ static func hear(where: Node, meter: Callable, still: Callable) -> String:
 		bus = AudioServer.bus_count - 1
 		AudioServer.set_bus_name(bus, BUS)
 		AudioServer.set_bus_mute(bus, true) # it is heard by the recogniser, not by the learner
-		AudioServer.add_bus_effect(bus, AudioEffectCapture.new())
+		var keep := AudioEffectCapture.new()
+		keep.buffer_length = 2.0 # a slow picture must not cost a syllable
+		AudioServer.add_bus_effect(bus, keep)
 	var capture: AudioEffectCapture = AudioServer.get_bus_effect(bus, 0)
 	var ear := AudioStreamPlayer.new()
 	ear.stream = instead if instead else AudioStreamMicrophone.new()

@@ -241,8 +241,8 @@ func _microphone(texts: PackedStringArray, then: Callable) -> void:
 	var row := HBoxContainer.new()
 	var meter := Meter.new()
 	meter.modulate.a = 0.0
-	var button: Button
-	button = Ui.button("Ucapkan", func():
+	var button := Ui.button("Ucapkan", func(): pass, "Button", "mic")
+	button.pressed.connect(func(): # a function made before the button exists could not know it
 		button.disabled = true
 		App.hush()
 		meter.modulate.a = 1.0
@@ -253,7 +253,9 @@ func _microphone(texts: PackedStringArray, then: Callable) -> void:
 		meter.modulate.a = 0.0
 		button.disabled = _done
 		if said != "":
-			then.call(Progress.heard(said, texts), said), "Button", "mic")
+			then.call(Progress.heard(said, texts), said)
+		else:
+			_say_feedback("Tidak ada suara yang tertangkap. Coba lebih dekat, atau periksa mikrofon di setelan komputermu.", Ui.HINT, Ui.HINT_INK, "ear"))
 	row.add_child(button)
 	row.add_child(meter)
 	_add(row)

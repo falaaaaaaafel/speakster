@@ -12,7 +12,7 @@ Tombol
   Dengar lagi      R
   Tas, Peta        B, M
   Langsung belajar L
-  Tunjukkan panah  tahan Alt
+  Panah tetikus    tahan Alt (untuk mengeklik tombol di layar)
   Tutup            Esc
 
 Kemajuanmu disimpan di komputermu sendiri, di ~/.local/share/godot/app_userdata/Speakster.

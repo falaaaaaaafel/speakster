@@ -21,6 +21,8 @@ void vertex() {
 	facing = NORMAL;
 	if (veiled && !single && int(UV.x * 16.0) == hair_slot) {
 		VERTEX = vec3(0.0); // folded away
+	} else if (veiled && !single) { // the chest steps back, or buttons would look through the scarf
+		VERTEX -= NORMAL * 0.02 * smoothstep(1.08, 1.16, VERTEX.y) * smoothstep(1.46, 1.40, VERTEX.y);
 	}
 }
 

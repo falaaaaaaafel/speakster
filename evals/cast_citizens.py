@@ -37,10 +37,10 @@ for person in unit["citizens"]:
         pace = speed(wave, RATE, text) / v["speed"]
         tone = pitch(wave, RATE)
         fits = tone > WOMAN if "woman" in person["sounds"] else tone < MAN
-        rank = (wrong > v["limit"], not fits, near[0] >= SAME_PERSON, abs(pace - 1))
+        rank = (wrong > v["limit"], not fits, max(0.0, near[0] - SAME_PERSON), abs(pace - 1))
         if best is None or rank < best[0]:
             best = (rank, wave, near, pace, wrong)
-        if rank < (False, False, True) and 0.7 <= pace <= 1.15:
+        if rank[:3] == (False, False, 0) and 0.7 <= pace <= 1.15:
             break
     sf.write(file, best[1], RATE)
-    print(f"{person['voice']}: salah {best[4]:.0%}, paling mirip {best[2][1]} {best[2][0]:.2f}, tempo {best[3]:.2f}x, nada {pitch(best[1], RATE):.0f} Hz", "ok" if best[0][:3] == (False, False, False) else "CHECK", flush=True)
+    print(f"{person['voice']}: salah {best[4]:.0%}, paling mirip {best[2][1]} {best[2][0]:.2f}, tempo {best[3]:.2f}x, nada {pitch(best[1], RATE):.0f} Hz", "ok" if best[0][:3] == (False, False, 0) else "CHECK", flush=True)

@@ -49,7 +49,7 @@ static func traveller(look: Dictionary) -> Person:
 	return p
 
 
-const HIJAB := [Color("e8dcc4"), Color("8c3a4e"), Color("2f5c7a"), Color("3d6b4a"), Color("2b2b33")]
+const HIJAB := [Color("d8caad"), Color("8c3a4e"), Color("2f5c7a"), Color("3d6b4a"), Color("2b2b33")]
 const HIJAB_NAMES := ["Gading", "Merah muda tua", "Biru", "Hijau", "Hitam"]
 
 

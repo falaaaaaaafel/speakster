@@ -127,6 +127,16 @@ func _step(step: String, what: String) -> void:
 		"fact":
 			main.fact("sights", "fourviere", "french-sight-1", Vector3(20.6, 2.6, 0.5), Vector3(-20, 20, -3))
 			await _wait(2.0)
+		"say": # speaks a recorded line into the microphone, or nothing at all
+			Ears.instead = load("res://content/audio/%s-asli.mp3" % what) if what else AudioStreamGenerator.new()
+			for b: Button in main.layer.find_children("*", "Button", true, false):
+				if b.text == "Ucapkan":
+					b.pressed.emit()
+			await _wait(9.0)
+		"veil":
+			App.settings.look = Cast.DEFAULT.merged({hijab = true}, true)
+			main.player.dress(App.settings.look)
+			return
 		"key":
 			var e := InputEventAction.new()
 			e.action = what
