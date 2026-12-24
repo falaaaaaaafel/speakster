@@ -49,6 +49,64 @@ pub struct Unit {
     pub place: Place,
     pub exercises: Vec<Exercise>,
     pub dialog: Dialog,
+    /// People of the city who speak in `talks` and `job`.
+    #[serde(default)]
+    pub citizens: Vec<Citizen>,
+    /// Short conversations that open something in the city.
+    #[serde(default)]
+    pub talks: Vec<Talk>,
+    pub job: Option<Job>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Citizen {
+    pub id: String,
+    pub name: String,
+    /// Indonesian, for example "penjual roti".
+    pub role: String,
+    /// Recorded voice in `content/voices`.
+    pub voice: String,
+    /// How that voice was described to the speech model.
+    pub sounds: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Talk {
+    pub id: String,
+    pub citizen: String,
+    /// Indonesian name of the errand.
+    pub title: String,
+    /// Indonesian: what the learner wants to reach.
+    pub goal: String,
+    /// What the city gives afterwards, for example "bike".
+    pub gives: Option<String>,
+    pub dialog: Dialog,
+}
+
+/// Work in the city: customers order, the learner listens and brings it (E3).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Job {
+    pub title: String,
+    /// Indonesian explanation.
+    pub text: String,
+    pub goods: Vec<Object>,
+    pub orders: Vec<Order>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Order {
+    pub id: String,
+    pub citizen: String,
+    pub text: String,
+    pub reading: Option<String>,
+    pub meaning: String,
+    pub mood: Mood,
+    /// Ids of the goods to bring.
+    pub wants: Vec<String>,
 }
 
 /// One short grammar or usage explanation.
@@ -219,6 +277,8 @@ pub struct Reply {
     pub meaning: String,
     pub mood: Mood,
     pub next: String,
+    /// Indonesian: why this does not fit here. The conversation goes on all the same.
+    pub slip: Option<String>,
 }
 
 #[derive(Debug, Error)]

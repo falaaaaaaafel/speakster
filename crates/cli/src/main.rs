@@ -121,13 +121,40 @@ fn voice_lines(unit: &Unit) -> Vec<serde_json::Value> {
         let id = format!("object-{}", o.id);
         lines.push(line(id, variety, Speaker::Persona, &o.text, None));
     }
-    for node in &unit.dialog.nodes {
-        let id = format!("dialog-{}", node.id);
-        for (n, r) in node.replies.iter().enumerate() {
-            let id = format!("{id}-{}", n + 1);
-            lines.push(line(id, "", Speaker::Companion, &r.text, Some(r.mood)));
+    // The learner's own replies are spoken by the companion, everything else by whoever is there.
+    let by = |mut line: serde_json::Value, citizen: Option<&String>| {
+        if let Some(c) = unit.citizens.iter().find(|c| Some(&c.id) == citizen) {
+            line["speaker"] = c.name.clone().into();
+            line["voice"] = c.voice.clone().into();
         }
-        lines.push(line(id, "", Speaker::Persona, &node.text, Some(node.mood)));
+        line
+    };
+    let dialogs = [("dialog".to_owned(), None, &unit.dialog)];
+    let talks = unit
+        .talks
+        .iter()
+        .map(|t| (format!("talk-{}", t.id), Some(&t.citizen), &t.dialog));
+    for (id, citizen, dialog) in dialogs.into_iter().chain(talks) {
+        for node in &dialog.nodes {
+            let id = format!("{id}-{}", node.id);
+            for (n, r) in node.replies.iter().enumerate() {
+                let id = format!("{id}-{}", n + 1);
+                lines.push(line(id, "", Speaker::Companion, &r.text, Some(r.mood)));
+            }
+            let spoken = line(id, "", Speaker::Persona, &node.text, Some(node.mood));
+            lines.push(by(spoken, citizen));
+        }
+    }
+    if let Some(job) = &unit.job {
+        for good in &job.goods {
+            let id = format!("good-{}", good.id);
+            lines.push(line(id, "", Speaker::Persona, &good.text, None));
+        }
+        for o in &job.orders {
+            let id = format!("order-{}", o.id);
+            let spoken = line(id, "", Speaker::Persona, &o.text, Some(o.mood));
+            lines.push(by(spoken, Some(&o.citizen)));
+        }
     }
     lines
 }

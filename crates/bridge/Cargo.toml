@@ -1,15 +1,15 @@
 [package]
-name = "speakster-wasm"
+name = "bridge"
 edition.workspace = true
 version.workspace = true
 publish.workspace = true
 [lib]
 crate-type = ["cdylib"]
 [dependencies]
-content.workspace = true
+godot = { version = "=0.5.6", features = ["api-4-7"] }
 learning.workspace = true
+content.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-wasm-bindgen = "=0.2.130"
 [lints]
 workspace = true

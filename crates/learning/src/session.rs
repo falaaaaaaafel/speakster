@@ -12,6 +12,8 @@ const CHOICES: usize = 3;
 pub const DIALOG: &str = "dialog";
 /// Log name of a unit's culture story. It is told once and never scheduled.
 pub const STORY: &str = "story";
+/// HYPOTHESIS: a shift is over before it gets dull.
+const ORDERS_PER_SHIFT: usize = 5;
 
 /// One screen of a session. Choices are item ids; the page shows their text or meaning.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -43,6 +45,10 @@ pub enum Screen {
     Story { unit: String },
     /// Conversation with a goal (E6).
     Dialog { unit: String },
+    /// Conversation with a citizen who has something to give (E6).
+    Talk { unit: String, talk: String },
+    /// A customer orders by ear and the learner brings it (E3, E13).
+    Order { unit: String, order: String },
 }
 
 impl Screen {
@@ -55,6 +61,8 @@ impl Screen {
             | Self::Exercise { unit, item, .. } => Some(key(unit, item)),
             Self::Story { unit } => Some(key(unit, STORY)),
             Self::Dialog { unit } => Some(key(unit, DIALOG)),
+            Self::Talk { unit, talk } => Some(key(unit, &format!("talk-{talk}"))),
+            Self::Order { unit, order } => Some(key(unit, &format!("order-{order}"))),
         }
     }
 }
@@ -102,7 +110,13 @@ impl Session {
         let asked = match self.current() {
             None | Some(Screen::Meet { .. } | Screen::Note { .. }) => false,
             Some(Screen::Listen { .. } | Screen::Recall { .. }) => self.purpose == Purpose::Review,
-            Some(Screen::Exercise { .. } | Screen::Story { .. } | Screen::Dialog { .. }) => true,
+            Some(
+                Screen::Exercise { .. }
+                | Screen::Story { .. }
+                | Screen::Dialog { .. }
+                | Screen::Talk { .. }
+                | Screen::Order { .. },
+            ) => true,
         };
         asked && self.at < self.first_pass
     }
@@ -373,6 +387,41 @@ impl Course<'_> {
         Session::new(Purpose::Review, screens)
     }
 
+    /// One conversation with a citizen.
+    pub fn talk(&self, talk: &str) -> Option<Session> {
+        let has = |u: &&Unit| u.talks.iter().any(|t| t.id == talk);
+        let unit = self.units.iter().find(has)?;
+        let screen = Screen::Talk {
+            unit: unit.id.clone(),
+            talk: talk.into(),
+        };
+        Some(Session::new(Purpose::Lesson, vec![screen]))
+    }
+
+    /// A shift of work: the orders answered least often come first, in an order that changes.
+    pub fn shift(&self, unit: &str, state: &State) -> Option<Session> {
+        let unit = self.units.iter().find(|u| u.id == unit)?;
+        let mut orders: Vec<&str> = unit
+            .job
+            .iter()
+            .flat_map(|j| &j.orders)
+            .map(|o| o.id.as_str())
+            .collect();
+        orders.sort_by_key(|o| {
+            let done = state.get(&key(&unit.id, &format!("order-{o}")));
+            (
+                done.map_or(0, |p| p.reviews),
+                shuffle_key(self.seed, &unit.id, o),
+            )
+        });
+        let screens = orders.into_iter().take(ORDERS_PER_SHIFT);
+        let screens = screens.map(|o| Screen::Order {
+            unit: unit.id.clone(),
+            order: o.into(),
+        });
+        Some(Session::new(Purpose::Lesson, screens.collect()))
+    }
+
     fn by_ear(&self, unit: &Unit, item: &Item, state: &State) -> Screen {
         if !self.audible.contains(&key(&unit.id, &item.id)) {
             return self.recall(unit, item, state);
@@ -494,7 +543,7 @@ mod tests {
                         }
                         Screen::Dialog { .. } => dialogs += 1,
                         Screen::Story { .. } => stories += 1,
-                        Screen::Note { .. } | Screen::Recall { .. } => {}
+                        _ => {}
                     }
                 }
                 assert!(met.len() <= NEW_PER_LESSON);

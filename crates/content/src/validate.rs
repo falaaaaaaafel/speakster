@@ -1,7 +1,7 @@
 use std::collections::BTreeSet;
 
 use crate::{
-    Dialog, Exercise, Kind, LanguagePack, Match, Mood, Place, Source, Story, Unit, compare,
+    Dialog, Exercise, Kind, LanguagePack, Match, Mood, Object, Place, Source, Story, Unit, compare,
 };
 
 /// Returns every problem found, so an author can fix them in one pass.
@@ -48,19 +48,10 @@ pub fn validate(unit: &Unit) -> Vec<String> {
     if !items.contains(unit.note.item.as_str()) {
         problems.push(format!("the note explains unknown item {}", unit.note.item));
     }
-    if pack.needs_reading {
-        for node in &unit.dialog.nodes {
-            if node.reading.is_none() || node.replies.iter().any(|r| r.reading.is_none()) {
-                problems.push(format!(
-                    "dialog node {} or one of its replies needs a reading",
-                    node.id
-                ));
-            }
-        }
-    }
     check_story(&unit.story, &mut problems);
     check_place(&unit.place, &pack, &mut problems);
-    check_dialog(&unit.dialog, &mut problems);
+    check_dialog(&unit.dialog, &pack, &mut problems);
+    check_city(unit, &pack, &mut problems);
     check_moods(unit, &mut problems);
     problems
 }
@@ -87,7 +78,11 @@ fn check_place(place: &Place, pack: &LanguagePack, problems: &mut Vec<String>) {
     for fact in facts().filter(|f| !sourced(&f.sources)) {
         problems.push(format!("{} needs sources with a web address", fact.id));
     }
-    for o in &place.objects {
+    check_objects(&place.objects, pack, problems);
+}
+
+fn check_objects(objects: &[Object], pack: &LanguagePack, problems: &mut Vec<String>) {
+    for o in objects {
         let readable = o.reading.is_some() || !pack.needs_reading;
         if o.words.is_empty() || !readable || !o.text.chars().any(pack.in_script) {
             problems.push(format!(
@@ -130,11 +125,14 @@ fn check_moods(unit: &Unit, problems: &mut Vec<String>) {
             ));
         }
     };
-    for node in &unit.dialog.nodes {
+    for node in dialogs(unit).flat_map(|d| &d.nodes) {
         early(&format!("dialog node {}", node.id), node.mood);
         for reply in &node.replies {
             early(&format!("a reply to {}", node.id), reply.mood);
         }
+    }
+    for order in unit.job.iter().flat_map(|j| &j.orders) {
+        early(&format!("order {}", order.id), order.mood);
     }
     for item in &unit.items {
         if let Some(mood) = item.mood {
@@ -221,7 +219,55 @@ fn check_exercise(e: &Exercise, problems: &mut Vec<String>) {
     }
 }
 
-fn check_dialog(dialog: &Dialog, problems: &mut Vec<String>) {
+/// Every conversation of the unit: with the persona first, then with the citizens.
+fn dialogs(unit: &Unit) -> impl Iterator<Item = &Dialog> {
+    std::iter::once(&unit.dialog).chain(unit.talks.iter().map(|t| &t.dialog))
+}
+
+fn check_city(unit: &Unit, pack: &LanguagePack, problems: &mut Vec<String>) {
+    let people = unique(
+        "citizen",
+        unit.citizens.iter().map(|c| c.id.as_str()),
+        problems,
+    );
+    unique("talk", unit.talks.iter().map(|t| t.id.as_str()), problems);
+    for talk in &unit.talks {
+        if !people.contains(talk.citizen.as_str()) {
+            problems.push(format!("talk {} is with nobody we know", talk.id));
+        }
+        check_dialog(&talk.dialog, pack, problems);
+    }
+    let Some(job) = &unit.job else { return };
+    let goods = unique("good", job.goods.iter().map(|g| g.id.as_str()), problems);
+    unique("order", job.orders.iter().map(|o| o.id.as_str()), problems);
+    for order in &job.orders {
+        let known = order.wants.iter().all(|w| goods.contains(w.as_str()));
+        if order.wants.is_empty() || !known || !people.contains(order.citizen.as_str()) {
+            problems.push(format!(
+                "order {} needs known goods and a known citizen",
+                order.id
+            ));
+        }
+        if pack.needs_reading && order.reading.is_none() {
+            problems.push(format!("order {} needs a reading", order.id));
+        }
+    }
+    check_objects(&job.goods, pack, problems);
+}
+
+fn check_dialog(dialog: &Dialog, pack: &LanguagePack, problems: &mut Vec<String>) {
+    for node in &dialog.nodes {
+        let unread = node.reading.is_none() || node.replies.iter().any(|r| r.reading.is_none());
+        if pack.needs_reading && unread {
+            problems.push(format!(
+                "dialog node {} or one of its replies needs a reading",
+                node.id
+            ));
+        }
+        if !node.replies.is_empty() && node.replies.iter().all(|r| r.slip.is_some()) {
+            problems.push(format!("dialog node {} has no fitting reply", node.id));
+        }
+    }
     let ids = unique(
         "dialog node",
         dialog.nodes.iter().map(|n| n.id.as_str()),
@@ -291,6 +337,50 @@ mod tests {
         assert_eq!(validate(&unit).len(), 3);
         unit.place.sights.clear();
         assert_eq!(validate(&unit).len(), 4);
+    }
+
+    #[test]
+    fn citizens_talks_and_orders_must_fit_together() {
+        let mut unit = unit();
+        let citizen = crate::Citizen {
+            id: "anna".into(),
+            name: "Anna".into(),
+            role: "penjual roti".into(),
+            voice: "de_anna".into(),
+            sounds: "a friendly woman of about 50".into(),
+        };
+        let talk = crate::Talk {
+            id: "hello".into(),
+            citizen: "anna".into(),
+            title: "Menyapa".into(),
+            goal: "Sapa dia".into(),
+            gives: None,
+            dialog: unit.dialog.clone(),
+        };
+        let order = crate::Order {
+            id: "one".into(),
+            citizen: "anna".into(),
+            text: "Ein Brot, bitte.".into(),
+            reading: None,
+            meaning: "Satu roti, tolong.".into(),
+            mood: Mood::Friendly,
+            wants: vec![unit.place.objects[0].id.clone()],
+        };
+        unit.citizens = vec![citizen];
+        unit.talks = vec![talk];
+        unit.job = Some(crate::Job {
+            title: "Kerja".into(),
+            text: "Bawa pesanannya".into(),
+            goods: unit.place.objects.clone(),
+            orders: vec![order],
+        });
+        assert_eq!(validate(&unit), Vec::<String>::new());
+        unit.talks[0].citizen = "nobody".into();
+        for reply in &mut unit.talks[0].dialog.nodes[0].replies {
+            reply.slip = Some("Terlalu santai".into());
+        }
+        unit.job.as_mut().unwrap().orders[0].wants[0] = "moon".into();
+        assert_eq!(validate(&unit).len(), 3);
     }
 
     #[test]

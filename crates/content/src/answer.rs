@@ -33,6 +33,41 @@ pub fn compare(typed: &str, accepted: &[String]) -> Match {
     best
 }
 
+/// Which of the sentences someone said, going by what a speech recogniser wrote down. Recognisers
+/// misspell names and drop endings, so the closest sentence counts when it is close enough.
+pub fn heard(spoken: &str, sentences: &[String]) -> Option<usize> {
+    let bare = |s: &str| -> Vec<char> {
+        let s = without_marks(&clean(s));
+        s.chars().filter(|c| c.is_alphanumeric()).collect()
+    };
+    let spoken = bare(spoken);
+    let likeness = sentences.iter().map(|s| {
+        let sentence = bare(s);
+        let longest = spoken.len().max(sentence.len()).max(1);
+        1.0 - edits(&spoken, &sentence) as f64 / longest as f64
+    });
+    likeness
+        .enumerate()
+        .max_by(|a, b| a.1.total_cmp(&b.1))
+        .filter(|(_, like)| *like >= 0.6)
+        .map(|(n, _)| n)
+}
+
+/// Letters to change, add or remove to turn one text into the other.
+fn edits(a: &[char], b: &[char]) -> usize {
+    let mut row: Vec<usize> = (0..=b.len()).collect();
+    for (i, x) in a.iter().enumerate() {
+        let mut corner = row[0];
+        row[0] = i + 1;
+        for (j, y) in b.iter().enumerate() {
+            let change = corner + usize::from(x != y);
+            corner = row[j + 1];
+            row[j + 1] = change.min(corner + 1).min(row[j] + 1);
+        }
+    }
+    row[b.len()]
+}
+
 /// Case, punctuation, spacing and typographic variants never decide an answer.
 fn clean(text: &str) -> String {
     let mut out = String::new();
@@ -107,6 +142,17 @@ fn is_han(c: char) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_recogniser_may_misspell_what_was_said() {
+        let said = ["Je m'appelle Budi.", "Je viens d'Indonésie.", "Au revoir"];
+        let said = said.map(String::from);
+        assert_eq!(heard("Je m'appelle Boudi", &said), Some(0));
+        assert_eq!(heard("je viens d'indonesie !", &said), Some(1));
+        assert_eq!(heard("au revoir", &said), Some(2));
+        assert_eq!(heard("il fait beau aujourd'hui", &said), None);
+        assert_eq!(heard("", &said), None);
+    }
 
     fn check(typed: &str, answer: &str) -> Match {
         compare(typed, &[answer.to_owned()])

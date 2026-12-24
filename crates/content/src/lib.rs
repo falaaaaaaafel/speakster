@@ -7,12 +7,12 @@ mod unit;
 mod validate;
 mod voice;
 
-pub use answer::{Match, compare, without_harakat};
+pub use answer::{Match, compare, heard, without_harakat};
 pub use keys::keys;
 pub use langpack::LanguagePack;
 pub use unit::{
-    Dialog, Exercise, Fact, Item, Kind, Language, Node, Object, Photo, Place, Question, Reply,
-    Source, Speaker, Status, Story, Unit, UnitError,
+    Citizen, Dialog, Exercise, Fact, Item, Job, Kind, Language, Node, Object, Order, Photo, Place,
+    Question, Reply, Source, Speaker, Status, Story, Talk, Unit, UnitError,
 };
 pub use validate::validate;
 pub use voice::{Level, Mood, NEUTRAL, Pace};

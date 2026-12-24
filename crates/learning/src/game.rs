@@ -1,6 +1,6 @@
 //! The game around the lessons. It never changes what is taught or when it is repeated.
 
-use std::collections::BTreeMap;
+use std::collections::BTreeSet;
 
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
@@ -48,14 +48,14 @@ pub enum ShopError {
 }
 
 impl EventLog {
-    /// One coin for every answer that came from memory alone. Nothing else earns coins.
+    /// One coin a day for everything that was answered from memory alone. Nothing else earns coins,
+    /// and asking for the same thing again on one day earns nothing more.
     pub fn coins(&self) -> u32 {
-        let answers: BTreeMap<&str, bool> = self
-            .events()
-            .iter()
-            .map(|e| (e.id.as_str(), e.correct && !e.helped))
+        let own = self.events().iter().filter(|e| e.correct && !e.helped);
+        let earned: BTreeSet<(&str, i64)> = own
+            .map(|e| (e.item.as_str(), e.at_day.floor() as i64))
             .collect();
-        let earned = answers.values().filter(|own| **own).count();
+        let earned = earned.len();
         let spent: u32 = self.keepsakes().iter().map(|k| k.price).sum();
         // Two devices can spend the same coins before they meet.
         u32::try_from(earned)
@@ -108,7 +108,7 @@ mod tests {
         for (n, (correct, helped)) in answers.iter().enumerate() {
             log.push(Event {
                 id: format!("{n}"),
-                item: "x/y".into(),
+                item: format!("x/{n}"),
                 at_day: 1.0,
                 correct: *correct,
                 helped: *helped,
@@ -123,6 +123,21 @@ mod tests {
             log(&[(true, false), (true, true), (false, false), (true, false)]).coins(),
             2
         );
+    }
+
+    #[test]
+    fn repeating_one_thing_all_day_earns_one_coin() {
+        let mut log = EventLog::default();
+        for (n, at_day) in [1.1, 1.5, 1.9, 2.0].into_iter().enumerate() {
+            log.push(Event {
+                id: format!("{n}"),
+                item: "x/order-coffee".into(),
+                at_day,
+                correct: true,
+                helped: false,
+            });
+        }
+        assert_eq!(log.coins(), 2);
     }
 
     #[test]
@@ -168,7 +183,7 @@ mod tests {
 
     #[test]
     fn everything_for_sale_has_its_own_name_and_price() {
-        let names: BTreeMap<_, _> = SHOP.into_iter().collect();
+        let names: std::collections::BTreeMap<_, _> = SHOP.into_iter().collect();
         assert_eq!(names.len(), SHOP.len());
         assert!(names.values().all(|price| *price > 0));
     }
