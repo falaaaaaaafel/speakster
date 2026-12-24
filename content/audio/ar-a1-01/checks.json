@@ -1,0 +1,154 @@
+{
+ "salam": {
+  "text": "السَّلَامُ عَلَيْكُمْ",
+  "ok": true,
+  "heard": "السلام عليكم",
+  "error": 0.0,
+  "likeness": 0.76,
+  "pace": 0.94
+ },
+ "marhaban": {
+  "text": "مَرْحَبًا",
+  "ok": false,
+  "heard": "مرحبا مقا",
+  "error": 0.6,
+  "likeness": 0.69,
+  "pace": 0.53
+ },
+ "ma-ismuka": {
+  "text": "مَا اسْمُكَ؟",
+  "ok": true,
+  "heard": "ما اسمك",
+  "error": 0.0,
+  "likeness": 0.69,
+  "pace": 0.91
+ },
+ "ismi": {
+  "text": "اسْمِي بُودِي.",
+  "ok": true,
+  "heard": "اسم بودي",
+  "error": 0.0,
+  "likeness": 0.54,
+  "pace": 1.28
+ },
+ "min-ayna": {
+  "text": "مِنْ أَيْنَ أَنْتَ؟",
+  "ok": true,
+  "heard": "من أين أنت؟",
+  "error": 0.0,
+  "likeness": 0.72,
+  "pace": 0.95
+ },
+ "ana-min": {
+  "text": "أَنَا مِنْ إِنْدُونِيسِيَا.",
+  "ok": true,
+  "heard": "أنا من إندونيسيا",
+  "error": 0.0,
+  "likeness": 0.72,
+  "pace": 1.26
+ },
+ "ila-liqa": {
+  "text": "إِلَى اللِّقَاءِ",
+  "ok": true,
+  "heard": "إلى اللقاء",
+  "error": 0.0,
+  "likeness": 0.65,
+  "pace": 1.11
+ },
+ "shu-ismak": {
+  "text": "شُو اسْمَك؟",
+  "ok": true,
+  "heard": "شو اسمك",
+  "error": 0.0,
+  "likeness": 0.8,
+  "pace": 0.57
+ },
+ "min-wen": {
+  "text": "مِن وَيْن إِنْتَ؟",
+  "ok": true,
+  "heard": "من وين انت؟",
+  "error": 0.0,
+  "likeness": 0.64,
+  "pace": 0.85
+ },
+ "dialog-a-1": {
+  "text": "مَرْحَبًا! اسْمِي بُودِي.",
+  "ok": true,
+  "heard": "مرحبا اسمي بودي",
+  "error": 0.0,
+  "likeness": 0.57,
+  "pace": 1.24
+ },
+ "dialog-a-2": {
+  "text": "اسْمِي بُودِي. مِنْ أَيْنَ أَنْتِ؟",
+  "ok": true,
+  "heard": "اسمي بودي مين أين أنت؟",
+  "error": 0.0,
+  "likeness": 0.53,
+  "pace": 1.12
+ },
+ "dialog-a": {
+  "text": "مَرْحَبًا! اسْمِي لَيَان. مَا اسْمُكَ؟",
+  "ok": true,
+  "heard": "مرحبا اسمي ليان ما اسمك؟",
+  "error": 0.0,
+  "likeness": 0.81,
+  "pace": 0.95
+ },
+ "dialog-b-1": {
+  "text": "أَنَا مِنْ إِنْدُونِيسِيَا.",
+  "ok": true,
+  "heard": "أنا من إندونيسيا",
+  "error": 0.0,
+  "likeness": 0.72,
+  "pace": 1.26
+ },
+ "dialog-b": {
+  "text": "مِنْ أَيْنَ أَنْتَ يَا بُودِي؟",
+  "ok": true,
+  "heard": "من أين أنت يا بودي؟",
+  "error": 0.0,
+  "likeness": 0.76,
+  "pace": 0.94
+ },
+ "dialog-c-1": {
+  "text": "أَنَا مِنْ إِنْدُونِيسِيَا.",
+  "ok": true,
+  "heard": "أنا من إندونيسيا",
+  "error": 0.0,
+  "likeness": 0.72,
+  "pace": 1.26
+ },
+ "dialog-c": {
+  "text": "أَنَا مِنْ لُبْنَانَ. وَأَنْتَ؟",
+  "ok": true,
+  "heard": "أنا من لبنان وأنت",
+  "error": 0.0,
+  "likeness": 0.84,
+  "pace": 1.18
+ },
+ "dialog-d-1": {
+  "text": "إِلَى اللِّقَاءِ!",
+  "ok": true,
+  "heard": "إلى اللقاء",
+  "error": 0.0,
+  "likeness": 0.6,
+  "pace": 1.22
+ },
+ "dialog-d": {
+  "text": "أَهْلًا وَسَهْلًا! بَدَأَ دَرْسِي. إِلَى اللِّقَاءِ!",
+  "ok": true,
+  "heard": "أهلا وسهلا بدأ درسي إلى اللقاء",
+  "error": 0.0,
+  "likeness": 0.84,
+  "pace": 1.09
+ },
+ "dialog-e": {
+  "text": "إِلَى اللِّقَاءِ يَا بُودِي!",
+  "ok": true,
+  "heard": "إلى اللقاء يا بودي",
+  "error": 0.0,
+  "likeness": 0.75,
+  "pace": 1.16
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "hello": {
+  "text": "Hello",
+  "ok": true,
+  "heard": "Hello?",
+  "error": 0.0,
+  "likeness": 0.72,
+  "pace": 0.58
+ },
+ "whats-your-name": {
+  "text": "What's your name?",
+  "ok": true,
+  "heard": "What's your name?",
+  "error": 0.0,
+  "likeness": 0.75,
+  "pace": 1.11
+ },
+ "my-name-is": {
+  "text": "My name is Arif.",
+  "ok": true,
+  "heard": "My name is Arif.",
+  "error": 0.0,
+  "likeness": 0.76,
+  "pace": 0.56
+ },
+ "where-from": {
+  "text": "Where are you from?",
+  "ok": true,
+  "heard": "Where are you from?",
+  "error": 0.0,
+  "likeness": 0.77,
+  "pace": 0.99
+ },
+ "im-from": {
+  "text": "I'm from Indonesia.",
+  "ok": true,
+  "heard": "I'm from Indonesia.",
+  "error": 0.0,
+  "likeness": 0.66,
+  "pace": 0.65
+ },
+ "nice-to-meet-you": {
+  "text": "Nice to meet you.",
+  "ok": true,
+  "heard": "Nice to meet you.",
+  "error": 0.0,
+  "likeness": 0.8,
+  "pace": 0.75
+ },
+ "see-you-later": {
+  "text": "See you later.",
+  "ok": true,
+  "heard": "See you later.",
+  "error": 0.0,
+  "likeness": 0.68,
+  "pace": 0.77
+ }
+}
