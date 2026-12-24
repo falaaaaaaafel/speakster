@@ -24,7 +24,7 @@ for line in plan["lines"]:
     unit, name = line["id"].split("/")
     folder = ROOT / "content/audio" / unit
     folder.mkdir(parents=True, exist_ok=True)
-    take = record(line["text"], line["direction"], varieties[line["voice"].split("_")[0]], ROOT / f"content/voices/{line['voice']}.flac", tries=10)
+    take = record(line["text"], line["direction"], varieties[line["voice"].split("_")[0]], ROOT / f"content/voices/{line['voice']}.flac")
     for ending, pace in (("", line["pace"]), ("-asli", {"stretch": 1, "pause_ms": 0})):
         file = folder / f"{name}{ending}.mp3"
         file.unlink(missing_ok=True)

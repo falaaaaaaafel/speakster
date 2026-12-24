@@ -1,0 +1,138 @@
+{
+ "bonjour": {
+  "text": "Bonjour",
+  "ok": true,
+  "heard": "Bonjour !",
+  "error": 0.0,
+  "likeness": 0.49,
+  "pace": 0.4
+ },
+ "tu-tappelles": {
+  "text": "Comment tu t'appelles ?",
+  "ok": true,
+  "heard": "Comment tu t'appelles ?",
+  "error": 0.0,
+  "likeness": 0.71,
+  "pace": 1.08
+ },
+ "vous-appelez": {
+  "text": "Comment vous appelez-vous ?",
+  "ok": true,
+  "heard": "Comment vous appelez-vous ?",
+  "error": 0.0,
+  "likeness": 0.72,
+  "pace": 1.16
+ },
+ "je-mappelle": {
+  "text": "Je m'appelle Budi.",
+  "ok": true,
+  "heard": "Je m'appelle Budi.",
+  "error": 0.0,
+  "likeness": 0.78,
+  "pace": 0.95
+ },
+ "tu-viens-dou": {
+  "text": "Tu viens d'où ?",
+  "ok": true,
+  "heard": "Tu viens d'où ?",
+  "error": 0.0,
+  "likeness": 0.7,
+  "pace": 0.36
+ },
+ "je-viens-dindonesie": {
+  "text": "Je viens d'Indonésie.",
+  "ok": true,
+  "heard": "Je viens d'Indonésie.",
+  "error": 0.0,
+  "likeness": 0.57,
+  "pace": 1.19
+ },
+ "au-revoir": {
+  "text": "Au revoir",
+  "ok": true,
+  "heard": "Au revoir.",
+  "error": 0.0,
+  "likeness": 0.46,
+  "pace": 0.77
+ },
+ "dialog-a-1": {
+  "text": "Bonjour ! Je m'appelle Budi.",
+  "ok": true,
+  "heard": "Bonjour, je m'appelle Budi.",
+  "error": 0.0,
+  "likeness": 0.81,
+  "pace": 1.03
+ },
+ "dialog-a-2": {
+  "text": "Je m'appelle Budi. Tu viens d'où ?",
+  "ok": true,
+  "heard": "Je m'appelle Budi. Tu viens d'où ?",
+  "error": 0.0,
+  "likeness": 0.81,
+  "pace": 1.11
+ },
+ "dialog-a": {
+  "text": "Bonjour ! Je m'appelle Camille. Comment tu t'appelles ?",
+  "ok": true,
+  "heard": "Bonjour, je m'appelle Camille. Comment tu t'appelles ?",
+  "error": 0.0,
+  "likeness": 0.81,
+  "pace": 1.02
+ },
+ "dialog-b-1": {
+  "text": "Je viens d'Indonésie.",
+  "ok": true,
+  "heard": "Je viens d'Indonésie.",
+  "error": 0.0,
+  "likeness": 0.57,
+  "pace": 1.19
+ },
+ "dialog-b": {
+  "text": "Tu viens d'où, Budi ?",
+  "ok": true,
+  "heard": "Tu viens d'où, Budi ?",
+  "error": 0.0,
+  "likeness": 0.77,
+  "pace": 1.02
+ },
+ "dialog-c-1": {
+  "text": "Je viens d'Indonésie.",
+  "ok": true,
+  "heard": "Je viens d'Indonésie.",
+  "error": 0.0,
+  "likeness": 0.57,
+  "pace": 1.19
+ },
+ "dialog-c": {
+  "text": "Je viens de Lyon. Et toi ?",
+  "ok": true,
+  "heard": "Je viens de Lyon, et toi ?",
+  "error": 0.0,
+  "likeness": 0.72,
+  "pace": 0.85
+ },
+ "dialog-d-1": {
+  "text": "Au revoir, Camille !",
+  "ok": true,
+  "heard": "Au revoir, Camille.",
+  "error": 0.0,
+  "likeness": 0.59,
+  "pace": 0.95
+ },
+ "dialog-d": {
+  "text": "Ah, super ! Mon cours va commencer. À plus tard !",
+  "ok": true,
+  "heard": "Ah, super ! Mon cours va commencer. À plus tard !",
+  "error": 0.0,
+  "likeness": 0.65,
+  "pace": 0.88
+ },
+ "dialog-e": {
+  "text": "Au revoir, Budi !",
+  "ok": true,
+  "heard": "Au revoir, Budi.",
+  "error": 0.0,
+  "likeness": 0.58,
+  "pace": 0.72
+ }
+}

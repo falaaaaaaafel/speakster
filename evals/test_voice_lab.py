@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from voice_lab import background, error, even, gaps, loudness, pitch, semitones, sentences, speed, to_level
+from voice_lab import background, error, even, gaps, loudness, pitch, said_once, semitones, sentences, speed, to_level
 
 RATE = 24_000
 
@@ -17,6 +17,13 @@ def tone(seconds, hertz=200):
 
 
 class VoiceLab(unittest.TestCase):
+    def test_a_word_said_twice_is_kept_once(self):
+        word, wait = tone(0.7), np.zeros(RATE)
+        twice = np.concatenate([word, wait, word])
+        self.assertAlmostEqual(len(said_once(twice, RATE, "مَرْحَبًا")) / RATE, 1.0, delta=0.05)
+        self.assertEqual(len(said_once(twice, RATE, "Hello! Hello!")), len(twice))
+        self.assertEqual(len(said_once(word, RATE, "Hello")), len(word))
+
     def test_lines_split_only_at_sentence_ends(self):
         for text, parts in {
             "Hello! I'm Maya. What's your name?": 3,

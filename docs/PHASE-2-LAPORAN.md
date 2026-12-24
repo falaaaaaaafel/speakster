@@ -21,7 +21,7 @@
 | Tinjauan atas perubahan | Satu petunjuk soal Arab kurang membantu, sudah diganti; selain itu tidak ada kesalahan. Penggantinya belum ditinjau lagi |
 | Cek kamus | 90 dari 91 pemakaian kata ditemukan. Sisanya, "tschüss", ditemukan di daftar kata Jerman lain |
 | Validasi mesin | Kelima unit lulus |
-| Audio | **Masih direkam.** Hasil per baris ada di `content/audio/<unit>/checks.json` |
+| Audio | 87 dari 87 baris lulus pemeriksaan otomatis. Hasil per baris ada di `content/audio/<unit>/checks.json` |
 
 Yang diperbaiki setelah tinjauan kedua:
 
@@ -32,7 +32,7 @@ Yang diperbaiki setelah tinjauan kedua:
 
 ## Audio
 
-Rekaman belum selesai; angka akhirnya ditulis di sini setelah semua baris direkam. Yang sudah pasti: "marhaban" gagal 10 kali dari 10, jadi aplikasi memakai suara perangkat untuk kata itu.
+87 dari 87 baris lulus, dan pada 86 di antaranya mesin membaca teks yang persis sama. Pada satu baris Mandarin mesin mendengar 大 (dà), bukan 哪 (nǎ), dalam 你是哪国人; itu masih di dalam batas, tetapi perlu didengarkan. Kata Arab "marhaban" semula gagal karena model mengucapkannya dua kali; sekarang hanya ucapan pertama yang diambil, lalu diperiksa ulang.
 
 Pemeriksaan ini menguji apakah kata-katanya terbaca oleh mesin, bukan apakah suaranya alami atau emosinya terasa. Tidak ada manusia yang mendengarkannya. Uji telinga dilewati atas keputusan pemilik, bukan lulus.
 

@@ -1,0 +1,138 @@
+{
+ "hallo": {
+  "text": "Hallo",
+  "ok": true,
+  "heard": "Hallo?",
+  "error": 0.0,
+  "likeness": 0.66,
+  "pace": 0.48
+ },
+ "wie-heisst-du": {
+  "text": "Wie heißt du?",
+  "ok": true,
+  "heard": "Wie heißt du?",
+  "error": 0.0,
+  "likeness": 0.6,
+  "pace": 0.91
+ },
+ "wie-heissen-sie": {
+  "text": "Wie heißen Sie?",
+  "ok": true,
+  "heard": "Wie heißen sie?",
+  "error": 0.0,
+  "likeness": 0.67,
+  "pace": 1.5
+ },
+ "ich-heisse": {
+  "text": "Ich heiße Dewi.",
+  "ok": true,
+  "heard": "Ich heiße Devi.",
+  "error": 0.0,
+  "likeness": 0.56,
+  "pace": 0.83
+ },
+ "woher": {
+  "text": "Woher kommst du?",
+  "ok": true,
+  "heard": "»Woher kommst du?«",
+  "error": 0.0,
+  "likeness": 0.67,
+  "pace": 1.18
+ },
+ "ich-komme-aus": {
+  "text": "Ich komme aus Indonesien.",
+  "ok": true,
+  "heard": "Ich komme aus Indonesien.",
+  "error": 0.0,
+  "likeness": 0.64,
+  "pace": 1.31
+ },
+ "tschuess": {
+  "text": "Tschüss!",
+  "ok": true,
+  "heard": "Tschüss.",
+  "error": 0.0,
+  "likeness": 0.58,
+  "pace": 0.91
+ },
+ "dialog-a-1": {
+  "text": "Hallo! Ich heiße Dewi.",
+  "ok": true,
+  "heard": "Hallo, ich heiße Divi.",
+  "error": 0.0,
+  "likeness": 0.6,
+  "pace": 1.24
+ },
+ "dialog-a-2": {
+  "text": "Ich heiße Dewi. Woher kommst du?",
+  "ok": true,
+  "heard": "ich heiße Devi, woher kommst du?",
+  "error": 0.0,
+  "likeness": 0.7,
+  "pace": 1.28
+ },
+ "dialog-a": {
+  "text": "Hallo! Ich heiße Jonas. Wie heißt du?",
+  "ok": true,
+  "heard": "Hallo, ich heiße Jonas. Wie heißt du?",
+  "error": 0.0,
+  "likeness": 0.75,
+  "pace": 1.52
+ },
+ "dialog-b-1": {
+  "text": "Ich komme aus Indonesien.",
+  "ok": true,
+  "heard": "Ich komme aus Indonesien.",
+  "error": 0.0,
+  "likeness": 0.64,
+  "pace": 1.31
+ },
+ "dialog-b": {
+  "text": "Hallo, Dewi! Woher kommst du?",
+  "ok": true,
+  "heard": "Hallo Divi, woher kommst du?",
+  "error": 0.0,
+  "likeness": 0.76,
+  "pace": 1.4
+ },
+ "dialog-c-1": {
+  "text": "Ich komme aus Indonesien.",
+  "ok": true,
+  "heard": "Ich komme aus Indonesien.",
+  "error": 0.0,
+  "likeness": 0.64,
+  "pace": 1.31
+ },
+ "dialog-c": {
+  "text": "Ich komme aus Berlin. Und du?",
+  "ok": true,
+  "heard": "Ich komme aus Berlin. Und du?",
+  "error": 0.0,
+  "likeness": 0.8,
+  "pace": 1.5
+ },
+ "dialog-d-1": {
+  "text": "Tschüss, Jonas!",
+  "ok": true,
+  "heard": "Tschüss, Jonas.",
+  "error": 0.0,
+  "likeness": 0.62,
+  "pace": 1.03
+ },
+ "dialog-d": {
+  "text": "Oh, schön! Mein Kurs beginnt gleich. Tschüss, Dewi!",
+  "ok": true,
+  "heard": "Oh ja, schön. Mein Kurs beginnt gleich. Tschüss, Divi.",
+  "error": 0.0,
+  "likeness": 0.77,
+  "pace": 1.32
+ },
+ "dialog-e": {
+  "text": "Bis später!",
+  "ok": true,
+  "heard": "Bis später!",
+  "error": 0.0,
+  "likeness": 0.48,
+  "pace": 0.75
+ }
+}

@@ -9,19 +9,19 @@
  },
  "marhaban": {
   "text": "مَرْحَبًا",
-  "ok": false,
-  "heard": "مرحبا مقا",
-  "error": 0.6,
-  "likeness": 0.69,
-  "pace": 0.53
+  "ok": true,
+  "heard": "مرحباً",
+  "error": 0.0,
+  "likeness": 0.64,
+  "pace": 0.77
  },
  "ma-ismuka": {
   "text": "مَا اسْمُكَ؟",
   "ok": true,
-  "heard": "ما اسمك",
+  "heard": "ما اسمك؟",
   "error": 0.0,
-  "likeness": 0.69,
-  "pace": 0.91
+  "likeness": 0.71,
+  "pace": 1.06
  },
  "ismi": {
   "text": "اسْمِي بُودِي.",
@@ -132,8 +132,8 @@
   "ok": true,
   "heard": "إلى اللقاء",
   "error": 0.0,
-  "likeness": 0.6,
-  "pace": 1.22
+  "likeness": 0.46,
+  "pace": 1.42
  },
  "dialog-d": {
   "text": "أَهْلًا وَسَهْلًا! بَدَأَ دَرْسِي. إِلَى اللِّقَاءِ!",

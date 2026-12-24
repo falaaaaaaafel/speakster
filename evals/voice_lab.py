@@ -86,6 +86,14 @@ def gaps(wave, rate, shortest=0.15):
     return sorted(found, key=lambda g: g[0] - g[1])
 
 
+def said_once(wave, rate, text):
+    """The model sometimes says a single word, waits, and says it again. Keeps the first saying."""
+    silent = gaps(wave, rate, shortest=0.8)
+    if len(sentences(text)) > 1 or not silent:
+        return wave
+    return wave[: min(silent)[0] + rate // 10]
+
+
 def to_level(wave, rate, text, stretch, pause_ms):
     """Slows a recorded line and lengthens the pauses between its sentences.
 
