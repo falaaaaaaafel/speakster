@@ -320,5 +320,7 @@ func _lesson(p: Lesson) -> void:
 			first = b
 	if clumsy and not _tried.has(key):
 		_tried[key] = true
-		first = bank.get_child(-1)
+		var others := bank.get_children().filter(func(b): return b.text.to_lower() != first.text.to_lower())
+		if others:
+			first = others[-1] # the last tile could happen to be the right one
 	first.pressed.emit()
